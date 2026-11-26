@@ -3,7 +3,7 @@
  * JSON-LD. Swap this to https://mangalamgaud.dev once the domain is live, and
  * mirror the change in index.html, public/sitemap.xml and public/robots.txt.
  */
-export const siteUrl = "https://mangalam-gaud.vercel.app";
+export const siteUrl = "https://mangalamgaud.vercel.app";
 
 export const profile = {
   name: "Mangalam Rajkeshkar Gaud",

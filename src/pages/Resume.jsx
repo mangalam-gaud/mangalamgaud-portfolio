@@ -52,7 +52,7 @@ export default function Resume() {
       profile.name,
       profile.title,
       `${profile.location} | ${profile.phone} | ${profile.email}`,
-      `https://mangalam-gaud.vercel.app | ${profile.github} | ${profile.linkedin}`,
+      `https://mangalamgaud.vercel.app | ${profile.github} | ${profile.linkedin}`,
       "",
       "PROFESSIONAL SUMMARY",
       profile.resumeSummary,
@@ -211,12 +211,12 @@ export default function Resume() {
               </p>
               <div className="mt-2 flex flex-wrap gap-3 font-mono text-xs text-zinc-700">
                 <a
-                  href="https://mangalam-gaud.vercel.app"
+                  href="https://mangalamgaud.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold underline hover:text-[#ff3d00]"
                 >
-                  mangalam-gaud.vercel.app
+                  mangalamgaud.vercel.app
                 </a>
                 <span>&bull;</span>
                 <a

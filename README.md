@@ -2,7 +2,7 @@
 
 **Systems, Security & Full-Stack Engineer** · B.Sc. Information Technology (Expected 2027) · Mumbai, India
 
-[Portfolio (`mangalam-gaud.vercel.app`)](https://mangalam-gaud.vercel.app) · [Résumé](https://mangalam-gaud.vercel.app/resume) · [GitHub](https://github.com/mangalam-gaud) · [LinkedIn](https://www.linkedin.com/in/mangalam-gaud-86a7ba31a) · [manglamgaud@gmail.com](mailto:manglamgaud@gmail.com)
+[Portfolio (`mangalamgaud.vercel.app`)](https://mangalamgaud.vercel.app) · [Résumé](https://mangalamgaud.vercel.app/resume) · [GitHub](https://github.com/mangalam-gaud) · [LinkedIn](https://www.linkedin.com/in/mangalam-gaud-86a7ba31a) · [manglamgaud@gmail.com](mailto:manglamgaud@gmail.com)
 
 ---
 
@@ -16,14 +16,14 @@ I build production web infrastructure, offensive wireless security tooling on Li
 
 | System | Focus | Key Engineering & Impact | Links |
 | :--- | :--- | :--- | :--- |
-| **Drishtipath** | Embedded IoT · Assistive Hardware | Wearable spatial navigation for visually impaired users (Divyangjan). Progressed from V1 (ESP32 BLE + ultrasonic) to V2 (3D-printed LoRa `SX127x` + `VL53L1X` ToF, `<15ms` guidance). **1st Place at CIIE AI Innovation** & **Avishkar 2025 Finalist**. | [Case Study & Video](https://mangalam-gaud.vercel.app/projects/drishtipath) · [GitHub](https://github.com/mangalam-gaud/drishtipath) |
-| **Stratavex** | Sub-GHz LoRa Mesh · PostGIS · Edge ML | Underground mine strata monitoring & early-warning platform (`SIH26025` Team Lead). Uses `RP2040` edge nodes on the `865–867 MHz` ISM band, Raspberry Pi 5 local ML risk scoring, 12V siren relay, and SQLite store-and-forward (`0%` packet loss). | [Live Demo](https://coal-crushers.vercel.app/) · [Video](https://youtu.be/h-IpWhzkaA0) · [Dossier](https://mangalam-gaud.vercel.app/projects/stratavex) |
-| **KES LMS** | Full-Stack · PostgreSQL · Redis | Institutional learning management platform serving **10,000+ daily active learners** across admin, faculty, and student portals with RBAC, automated backups, offline PWA support, and 25 automated tests. | [Architecture](https://mangalam-gaud.vercel.app/projects/kes-lms) |
-| **mg-fi** | Python · Kali Linux · Wireless Security | Automated 3-phase 802.11 wireless auditing suite (`bully`, `reaver`, handshake capture, `airodump-ng` target ranking, `ip link` MAC randomisation, and clean NetworkManager restoration). | [GitHub](https://github.com/mangalam-gaud/mg-fi) · [Dossier](https://mangalam-gaud.vercel.app/projects/mg-fi) |
-| **Mangaud Data Transfer** | React · Web Crypto (`AES-256-GCM`) | 100% client-side air-gapped optical file transfer using chunked, compressed QR streams, per-transfer `AES-256-GCM` encryption, and `CRC32` integrity checks. | [GitHub](https://github.com/mangalam-gaud/mangaud-datatransfer) · [Dossier](https://mangalam-gaud.vercel.app/projects/datatransfer) |
-| **MANGAUD Chat** | WebRTC · PeerJS · E2EE | Zero-persistence peer-to-peer encrypted messenger over direct WebRTC data channels with per-message random IVs and zero local storage. | [Dossier](https://mangalam-gaud.vercel.app/projects/mangaud-chatting) |
+| **Drishtipath** | Embedded IoT · Assistive Hardware | Wearable spatial navigation for visually impaired users (Divyangjan). Progressed from V1 (ESP32 BLE + ultrasonic) to V2 (3D-printed LoRa `SX127x` + `VL53L1X` ToF, `<15ms` guidance). **1st Place at CIIE AI Innovation** & **Avishkar 2025 Finalist**. | [Case Study & Video](https://mangalamgaud.vercel.app/projects/drishtipath) · [GitHub](https://github.com/mangalam-gaud/drishtipath) |
+| **Stratavex** | Sub-GHz LoRa Mesh · PostGIS · Edge ML | Underground mine strata monitoring & early-warning platform (`SIH26025` Team Lead). Uses `RP2040` edge nodes on the `865–867 MHz` ISM band, Raspberry Pi 5 local ML risk scoring, 12V siren relay, and SQLite store-and-forward (`0%` packet loss). | [Live Demo](https://coal-crushers.vercel.app/) · [Video](https://youtu.be/h-IpWhzkaA0) · [Dossier](https://mangalamgaud.vercel.app/projects/stratavex) |
+| **KES LMS** | Full-Stack · PostgreSQL · Redis | Institutional learning management platform serving **10,000+ daily active learners** across admin, faculty, and student portals with RBAC, automated backups, offline PWA support, and 25 automated tests. | [Architecture](https://mangalamgaud.vercel.app/projects/kes-lms) |
+| **mg-fi** | Python · Kali Linux · Wireless Security | Automated 3-phase 802.11 wireless auditing suite (`bully`, `reaver`, handshake capture, `airodump-ng` target ranking, `ip link` MAC randomisation, and clean NetworkManager restoration). | [GitHub](https://github.com/mangalam-gaud/mg-fi) · [Dossier](https://mangalamgaud.vercel.app/projects/mg-fi) |
+| **Mangaud Data Transfer** | React · Web Crypto (`AES-256-GCM`) | 100% client-side air-gapped optical file transfer using chunked, compressed QR streams, per-transfer `AES-256-GCM` encryption, and `CRC32` integrity checks. | [GitHub](https://github.com/mangalam-gaud/mangaud-datatransfer) · [Dossier](https://mangalamgaud.vercel.app/projects/datatransfer) |
+| **MANGAUD Chat** | WebRTC · PeerJS · E2EE | Zero-persistence peer-to-peer encrypted messenger over direct WebRTC data channels with per-message random IVs and zero local storage. | [Dossier](https://mangalamgaud.vercel.app/projects/mangaud-chatting) |
 
-All 13 engineered systems are documented at [mangalam-gaud.vercel.app/projects](https://mangalam-gaud.vercel.app/projects).
+All 12 engineered systems are documented at [mangalamgaud.vercel.app/projects](https://mangalamgaud.vercel.app/projects).
 
 ---
 
@@ -57,7 +57,7 @@ All 13 engineered systems are documented at [mangalam-gaud.vercel.app/projects](
 
 ## Portfolio Repository Setup
 
-This repository powers [mangalam-gaud.vercel.app](https://mangalam-gaud.vercel.app) — built with **Pure React 19 + JavaScript**, **Three.js (`@react-three/fiber`)**, **Tailwind CSS v4**, **jsPDF** (PDF résumé generator), and **Vite 8**.
+This repository powers [mangalamgaud.vercel.app](https://mangalamgaud.vercel.app) — built with **Pure React 19 + JavaScript**, **Three.js (`@react-three/fiber`)**, **Tailwind CSS v4**, **jsPDF** (PDF résumé generator), and **Vite 8**.
 
 ```bash
 npm install

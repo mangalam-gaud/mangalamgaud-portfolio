@@ -33,7 +33,7 @@ export default function ProjectDetail() {
     trackContactEmailInitiate("project_detail");
     const subject = encodeURIComponent(`Regarding ${project?.title ?? "Portfolio"} — Mangalam Gaud`);
     const body = encodeURIComponent(
-      `Hi Mangalam,\n\nI reviewed ${project?.title ?? "your project"} on mangalam-gaud.vercel.app and would like to discuss it.\n\nBest regards,\n[Your Name]`
+      `Hi Mangalam,\n\nI reviewed ${project?.title ?? "your project"} on mangalamgaud.vercel.app and would like to discuss it.\n\nBest regards,\n[Your Name]`
     );
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
   };

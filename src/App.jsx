@@ -308,7 +308,7 @@ function PortfolioShell() {
                     <div className="mx-auto flex min-h-dvh max-w-7xl flex-col justify-center px-5 sm:px-8">
                       <h1 className="type-h1 mt-3 font-bold text-[#121210]">Destination Not Found</h1>
                       <p className="mt-4 max-w-md text-[#474741]">
-                        This route does not exist on mangalam-gaud.vercel.app.
+                        This route does not exist on mangalamgaud.vercel.app.
                       </p>
                       <div className="mt-8">
                         <button
@@ -336,7 +336,7 @@ function PortfolioShell() {
             <div>
               <p className="font-display text-sm font-bold text-[#121210]">Mangalam Rajkeshkar Gaud</p>
               <p className="font-mono text-xs text-[#474741] mt-0.5">
-                mangalam-gaud.vercel.app · Mumbai, India
+                mangalamgaud.vercel.app · Mumbai, India
               </p>
             </div>
           </div>
