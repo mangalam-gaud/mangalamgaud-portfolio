@@ -73,7 +73,7 @@ export function ResumeDownloadModal({ open, onClose }) {
       className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#121210]/70 backdrop-blur-sm"
     >
       <div
-        className="relative w-full max-w-xl overflow-hidden rounded-[4px] border border-[#121210] bg-[#f2efe9] p-6 sm:p-8 shadow-[0_6px_0_#121210]"
+        className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-[4px] border border-[#121210] bg-[#f2efe9] p-6 sm:p-8 shadow-[0_6px_0_#121210]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

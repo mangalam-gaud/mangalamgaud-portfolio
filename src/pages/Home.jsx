@@ -211,7 +211,7 @@ function DrishtipathVisionLab() {
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#121210]">
-            Drishtipath · Assistive Spatial Perception HUD (Divyangjan)
+            Drishtipath · ToF &amp; BLE Proximity Simulator (Divyangjan)
           </span>
         </div>
 
@@ -263,11 +263,11 @@ function DrishtipathVisionLab() {
               RANGE: <strong className="text-[#f2efe9]">{telemetry.dist} m</strong>
             </span>
             <span className="hidden sm:inline">
-              CONF: <strong className="text-[#d4a359]">{telemetry.conf}%</strong>
+              SENSOR: <strong className="text-[#d4a359]">VL53L1X ToF</strong>
             </span>
           </div>
           <div>
-            SLA LATENCY: <strong className="text-[#ff3d00]">{telemetry.latency} ms</strong>
+            LINK: <strong className="text-[#ff3d00]">LoRa SX127x</strong>
           </div>
         </div>
       </div>
@@ -463,7 +463,7 @@ function StratavexMeshLab() {
             </span>
           </div>
           <div>
-            ENCRYPTION: <strong className="text-[#d4a359]">AES-256-GCM</strong>
+            BAND: <strong className="text-[#d4a359]">865–867 MHz · SF10–12</strong>
           </div>
         </div>
       </div>
@@ -654,54 +654,54 @@ const FLAGSHIP_SYSTEMS = [
   {
     index: "01",
     slug: "drishtipath",
-    title: "Drishtipath Assistive Vision",
-    category: "Spatial AI · Assistive Perception (Divyangjan)",
+    title: "Drishtipath",
+    category: "Assistive IoT · Divyangjan Navigation",
     badge: "CIIE 1st Place",
-    desc: "Autonomous spatial perception and obstacle guidance engine for visually impaired individuals. Dual stereoscopic depth cameras with low-latency edge inference and real-time audio-haptic navigational feedback.",
+    desc: "Assistive navigation platform for Divyangjan: wearable ESP32/LoRa nodes identify locations and guide users through unfamiliar public spaces — stations, campuses, and hospitals.",
     stats: [
-      { label: "Inference SLA", val: "<15 ms" },
+      { label: "Hardware", val: "ESP32-C3 + ToF" },
       { label: "Recognition", val: "CIIE 1st Place" },
     ],
-    pipeline: ["Stereo Camera Array", "Edge TensorRT (<15ms)", "3D Spatial Grid", "Audio-Haptic Transducer"],
+    pipeline: ["BLE Beacons (V1)", "LoRa SX127x (V2)", "VL53L1X ToF", "Wearable Buzzer Alerts"],
   },
   {
     index: "02",
     slug: "kes-lms",
-    title: "KES LMS Academic Core",
-    category: "High-Concurrency Cloud Architecture",
-    badge: "10,000+ Users",
-    desc: "Production enterprise learning management infrastructure serving 10,000+ daily institutional learners with 99.99% availability and real-time event analytics.",
+    title: "KES LMS",
+    category: "Full-Stack Institutional Platform",
+    badge: "10,000+ Learners",
+    desc: "Full-stack learning management system for K.E.S. Shroff College with separate admin, teacher, and student portals covering attendance, assignments, exams, and course material.",
     stats: [
-      { label: "Daily Active Users", val: "10,000+" },
-      { label: "Availability SLA", val: "99.99%" },
+      { label: "Daily Learners", val: "10,000+" },
+      { label: "Verified Suite", val: "25 Tests · PWA" },
     ],
-    pipeline: ["10k+ Daily Learners", "Cloudflare WAF", "Node/Express Cluster", "Redis Cache", "PostgreSQL HA"],
+    pipeline: ["React 18 + TS", "Express RBAC", "Redis Cache", "PostgreSQL Backups", "Debian Bare Metal"],
   },
   {
     index: "03",
     slug: "stratavex",
-    title: "Stratavex Sub-GHz Mesh",
-    category: "RF Communications · Subterranean IoT",
-    badge: "12km Range",
-    desc: "Zero-infrastructure underground communications array using custom LoRa mesh protocols and AES-256-GCM cipher suites for hazardous subterranean environments.",
+    title: "Stratavex",
+    category: "Sub-GHz LoRa · Underground Mine IoT",
+    badge: "SIH26025 · 165443",
+    desc: "Cyber-physical wireless mesh platform for underground coal mines: roof-anchored RP2040 nodes monitor convergence, micro-tilt, and gas, triggering a local 12 V siren relay via a Raspberry Pi 5 gateway.",
     stats: [
-      { label: "RF Range", val: "12 km" },
-      { label: "Cipher Suite", val: "AES-256" },
+      { label: "ISM Band", val: "865–867 MHz" },
+      { label: "Store & Forward", val: "0% Packet Loss" },
     ],
-    pipeline: ["Subterranean Node", "SX1276 LoRa RF", "Dynamic Mesh Hop (12km)", "AES-256-GCM", "Surface Gateway"],
+    pipeline: ["RP2040 Edge (15–40 mA)", "LoRa SF10–SF12", "RPi 5 Local ML", "SQLite + PostGIS"],
   },
   {
     index: "04",
     slug: "mg-fi",
-    title: "mg-fi Wireless Security Suite",
-    category: "Offensive Security · Telemetry Engine",
-    badge: "Zero False Pos",
-    desc: "Precision RF protocol auditor and deauthentication detector. Captures and decrypts 802.11 management frames in real time with hardware state validation.",
+    title: "mg-fi Wireless Auditing Suite",
+    category: "Offensive Security · Kali Linux",
+    badge: "3-Phase Loop",
+    desc: "Python auditing suite for authorised wireless penetration tests, taking a target from 60-second airodump-ng discovery to handshake capture and offline key recovery from one terminal UI.",
     stats: [
-      { label: "Audit Precision", val: "99.9%" },
-      { label: "Packet Capture", val: "Real-time" },
+      { label: "Discovery Scan", val: "60 Seconds" },
+      { label: "Tooling", val: "aircrack-ng + hashcat" },
     ],
-    pipeline: ["Monitor Interface", "802.11 Frame Auditor", "Deauth Detector", "Hardware State Validator", "Forensic Log"],
+    pipeline: ["ip link MAC Randomise", "60s airodump-ng Scan", "bully / reaver", "Handshake + hashcat"],
   },
 ];
 
@@ -819,28 +819,28 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
               First-Principles Systems Engineering
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#474741]">
-              Every system is engineered from hardware up: deterministic latency
-              profiles, zero-trust cryptographic boundaries, and resilient
-              cloud databases. Zero bloated abstractions, zero mock payloads.
+              Building and auditing software across web, Linux, and embedded hardware:
+              full-stack platforms with PostgreSQL and Redis, encrypted peer-to-peer
+              protocols, and Sub-GHz LoRa sensor networks.
             </p>
 
             <div className="mt-8 space-y-3 font-mono text-xs text-[#121210]">
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
                 <span>
-                  <strong>Academic Foundation:</strong> B.Sc. IT (9.01 SGPA, Rank 1)
+                  <strong>Academic Foundation:</strong> B.Sc. IT (Peak 9.01 SGPA, Rank 1 · 8.11 Avg)
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
                 <span>
-                  <strong>Proven Innovation:</strong> CIIE AI Champion Winner &amp; SIH Finalist
+                  <strong>Proven Innovation:</strong> CIIE 1st Place &amp; Avishkar 2025 Finalist
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
                 <span>
-                  <strong>Production Scale:</strong> Institutional LMS serving 10,000+ daily learners
+                  <strong>Production Scale:</strong> KES LMS serving 10,000+ daily learners
                 </span>
               </div>
             </div>
@@ -868,23 +868,23 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
             {[
               {
                 icon: Cpu,
-                title: "Autonomous Edge AI",
-                desc: "Stereoscopic vision, TensorRT, sub-15ms SLA",
+                title: "Assistive Hardware",
+                desc: "ESP32-C3, BLE beacons, VL53L1X ToF sensors",
               },
               {
                 icon: Server,
-                title: "Distributed Cloud",
-                desc: "10k+ concurrent users, 99.99% uptime",
+                title: "Full-Stack & Databases",
+                desc: "React 19, Express, PostgreSQL, PostGIS, Redis",
               },
               {
                 icon: Radio,
-                title: "Hardware & RF",
-                desc: "12km LoRa mesh, Sub-GHz SX1276 transceivers",
+                title: "Sub-GHz LoRa IoT",
+                desc: "RP2040, 865–867 MHz ISM, Raspberry Pi 5 gateway",
               },
               {
                 icon: Shield,
-                title: "Offensive Security",
-                desc: "802.11 frame audits, AES-256-GCM boundaries",
+                title: "Security & Crypto",
+                desc: "Kali/Python wireless audits, AES-256-GCM, WebRTC",
               },
             ].map((c) => (
               <div
@@ -941,9 +941,9 @@ export default function Home() {
             </p>
 
             <p className="max-w-2xl font-sans text-base leading-relaxed text-[#474741]">
-              Engineering resilient distributed backends, autonomous edge-AI perception systems
-              for assistive robotics, and hardened Sub-GHz mesh networks with first-principles
-              rigor and sub-15ms deterministic performance.
+              B.Sc. IT student (9.01 SGPA, Rank 1) building across web, Linux, and embedded
+              systems — architect of KES LMS (10,000+ daily learners), Python/Kali wireless
+              security tooling, and CIIE 1st Place assistive hardware Drishtipath.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -972,34 +972,34 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-4 border-t border-[#d5d0c5] pt-6 sm:grid-cols-4">
               <div>
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
-                  ACTIVE USERS
+                  DAILY LEARNERS
                 </span>
                 <span className="font-mono text-2xl font-bold text-[#121210]">
-                  10K+
+                  10,000+
                 </span>
               </div>
               <div>
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
-                  EDGE INFERENCE
+                  PEAK / AVG SGPA
                 </span>
                 <span className="font-mono text-2xl font-bold text-[#ff3d00]">
-                  &lt;15ms
+                  9.01 / 8.11
                 </span>
               </div>
               <div>
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
-                  MESH PROTOCOL
+                  LORA ISM BAND
                 </span>
                 <span className="font-mono text-2xl font-bold text-[#121210]">
-                  Sub-GHz
+                  865 MHz
                 </span>
               </div>
               <div>
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
-                  SLA STABILITY
+                  SYSTEMS BUILT
                 </span>
                 <span className="font-mono text-2xl font-bold text-[#121210]">
-                  99.99%
+                  12
                 </span>
               </div>
             </div>
@@ -1012,7 +1012,7 @@ export default function Home() {
               <div className="pointer-events-none flex items-center justify-between font-mono text-[9.5px] sm:text-[10px] tracking-widest text-[#d5d0c5]">
                 <span>+ RIG_01 // PCB</span>
                 <span className="rounded-[2px] border border-[#ff3d00]/50 bg-[#ff3d00]/15 px-2 py-0.5 text-[#ff3d00] font-bold">
-                  3D LORA + STEREO · 60 FPS
+                  3D LORA + TOF · RIG
                 </span>
                 <span className="hidden xs:inline sm:inline">SX1276 +</span>
               </div>

@@ -54,7 +54,7 @@ export default function Skills() {
           }`}
         >
           <span>All Disciplines</span>
-          <span className="font-mono text-[10px] text-[#787770]">({totalTools})</span>
+          <span className={`font-mono text-[10px] ${selected === null ? "text-white/90" : "text-[#787770]"}`}>({totalTools})</span>
         </button>
 
         {skills.map((cat) => {
@@ -75,7 +75,7 @@ export default function Skills() {
               }`}
             >
               <span>{cat.category}</span>
-              <span className={`font-mono text-[10px] ${active ? "text-black/70" : "text-[#787770]"}`}>
+              <span className={`font-mono text-[10px] ${active ? "text-white/90" : "text-[#787770]"}`}>
                 ({cat.items.length})
               </span>
             </button>

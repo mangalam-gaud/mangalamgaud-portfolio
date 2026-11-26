@@ -12,7 +12,7 @@ const PAGE_ITEMS = [
   { path: "/skills", label: "Capabilities Matrix", hint: "Systems, Security & Hardware", group: "Sections" },
   { path: "/about", label: "Philosophy & Bio", hint: "Honors, Academic Record & Awards", group: "Sections" },
   { path: "/experience", label: "Leadership & Impact", hint: "Hackathon Track Record & Roles", group: "Sections" },
-  { path: "/education", label: "Education & SGPA", hint: "B.Sc. IT (9.01/10 SGPA)", group: "Sections" },
+  { path: "/education", label: "Education & SGPA", hint: "B.Sc. IT (Peak 9.01 · Avg 8.11/10)", group: "Sections" },
   { path: "/resume", label: "Résumé", hint: "Download PDF & Printable Curriculum Vitae", group: "Sections" },
   { path: "/contact", label: "Executive Dossier & Channels", hint: "Direct Inquiries & Verified PDF", group: "Sections" },
 ];
@@ -85,7 +85,7 @@ export function CommandPalette({ open, onClose }) {
         aria-label="Command palette"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#d5d0c5] bg-[#09090d]/95 shadow-[0_32px_100px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-[4px] border border-[#121210] bg-[#f6f3ed] shadow-[0_6px_0_#121210]"
       >
         <div className="flex items-center gap-3 border-b border-[#d5d0c5] bg-[#f6f3ed] px-4 py-3">
           <Search className="h-4 w-4 shrink-0 text-[#ff3d00]" aria-hidden="true" />

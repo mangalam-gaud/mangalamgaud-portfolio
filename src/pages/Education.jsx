@@ -15,7 +15,7 @@ export default function Education() {
       className="mx-auto min-h-dvh w-full max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8 lg:pt-32"
     >
       <header className="max-w-3xl">
-        <div data-hero className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-medium text-[#ff3d00] backdrop-blur-md">
+        <div data-hero className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#121210]">
           <GraduationCap className="h-3.5 w-3.5 text-[#ff3d00]" />
           <span>Academic Foundation</span>
         </div>

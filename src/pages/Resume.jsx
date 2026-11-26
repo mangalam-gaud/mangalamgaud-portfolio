@@ -259,16 +259,16 @@ export default function Resume() {
           </p>
           <div className="mt-3 flex flex-wrap gap-2 font-mono text-[10.5px] font-bold text-zinc-800">
             <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
-              9.01 SGPA · Rank 1 (B.Sc. IT)
+              Peak 9.01 SGPA · 8.11 Avg · Rank 1 (B.Sc. IT)
             </span>
             <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
               10,000+ Daily LMS Learners
             </span>
             <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
-              &lt;15ms Edge AI Inference
+              Sub-GHz LoRa 865 MHz · ESP32 · RP2040
             </span>
             <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
-              CIIE 1st Place &amp; SIH Finalist
+              CIIE 1st Place &amp; Avishkar 2025 Finalist
             </span>
           </div>
         </section>
@@ -296,7 +296,7 @@ export default function Resume() {
           <div className="mt-3 space-y-4 print:space-y-2.5">
             {tailoredProjects.slice(0, 3).map((p, idx) => (
               <div key={p.id}>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h3 className="font-display text-xs font-bold text-zinc-950">
                     {p.title} &mdash; <span className="font-normal text-zinc-700">{p.subtitle}</span>
                   </h3>
@@ -323,7 +323,7 @@ export default function Resume() {
           <div className="mt-3 space-y-3 print:space-y-2">
             {experience.slice(0, 4).map((exp, idx) => (
               <div key={idx}>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h3 className="font-display text-xs font-bold text-zinc-950">
                     {exp.role} &bull; <span className="font-semibold text-zinc-700">{exp.org}</span>
                   </h3>
@@ -345,7 +345,7 @@ export default function Resume() {
           <div className="mt-3 space-y-2">
             {education.map((edu, idx) => (
               <div key={idx}>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h3 className="font-display text-xs font-bold text-zinc-950">
                     {edu.degree} &mdash; {edu.org}
                   </h3>

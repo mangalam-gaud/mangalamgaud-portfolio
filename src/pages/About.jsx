@@ -8,15 +8,15 @@ import { usePageChoreography } from "@/lib/motion.js";
 const PILLARS = [
   {
     key: "Cybersecurity & Cryptography",
-    body: "Wireless network auditing with aircrack-ng, Post-Quantum lattice cryptography, JWT/RBAC hardening, and AES-256-GCM protocols.",
+    body: "Wireless network auditing in Python with aircrack-ng and hashcat on Kali/Ubuntu, AES-256-GCM encryption, Web Crypto API, and JWT/RBAC hardening.",
   },
   {
     key: "Distributed Systems",
-    body: "High-concurrency microservices, Node.js, Express, PostgreSQL, and Redis caching tiers — built for resilience and zero downtime.",
+    body: "Full-stack platforms built with React 19, Node.js, Express, PostgreSQL, and Redis caching — including KES LMS serving 10,000+ daily learners.",
   },
   {
     key: "Embedded Systems & IoT",
-    body: "ESP32, RP2040, BLE beacons, and Sub-GHz LoRa mesh hardware, including the Drishtipath assistive navigation system.",
+    body: "ESP32-C3, RP2040, BLE beacons, VL53L0X/L1X ToF sensors, and Sub-GHz LoRa mesh hardware for Drishtipath and Stratavex.",
   },
 ];
 
@@ -100,7 +100,7 @@ export default function About() {
             <span className="font-mono text-xs text-[#787770]">({participation.length} Honors)</span>
           </div>
 
-          <ul className="mt-5 divide-y divide-white/10">
+          <ul className="mt-5 divide-y divide-[#d5d0c5]">
             {participation.map((item) => (
               <li key={item.event} className="py-4 first:pt-0 last:pb-0">
                 <p className="font-display text-sm font-bold text-[#121210]">{item.event}</p>
