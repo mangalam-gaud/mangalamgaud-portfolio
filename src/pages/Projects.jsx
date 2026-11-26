@@ -49,7 +49,7 @@ export default function Projects() {
           Selected Engineering Masterworks
         </h1>
         <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
-          Autonomous computer vision engines, enterprise platforms serving 10,000+ users, Sub-GHz mesh networks, and hardware security suites.
+          Assistive IoT hardware, KES LMS serving 10,000+ daily learners, Sub-GHz LoRa mine telemetry, and Python/Kali security suites.
         </p>
       </header>
 

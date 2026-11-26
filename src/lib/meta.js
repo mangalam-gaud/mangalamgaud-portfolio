@@ -4,12 +4,12 @@ import { projects, siteUrl } from "@/data.js";
 export const staticRoutes = {
   "/": {
     title: "Mangalam Gaud | Systems & Security Engineer — Distributed Systems · IoT · Full-Stack",
-    desc: "Portfolio of Mangalam Gaud — Software Engineer, Security Researcher & Systems Architect. Building resilient distributed architectures, embedded hardware and autonomous edge AI.",
+    desc: "Portfolio of Mangalam Gaud — B.Sc. IT developer in Mumbai building full-stack web systems, Kali/Python security tooling, and ESP32/LoRa IoT hardware.",
     type: "WebSite",
   },
   "/about": {
     title: "About & Engineering Philosophy | Mangalam Gaud",
-    desc: "B.Sc. Information Technology student with expertise in distributed systems, security auditing, edge AI, and embedded IoT. Team lead for Drishtipath (1st place CIIE AI Innovation).",
+    desc: "B.Sc. Information Technology student building full-stack platforms (KES LMS), security tooling (mg-fi), and embedded IoT. Team lead for Drishtipath (1st place CIIE AI Innovation).",
     type: "ProfilePage",
   },
   "/skills": {
@@ -19,7 +19,7 @@ export const staticRoutes = {
   },
   "/projects": {
     title: "Selected Engineering Masterworks | Mangalam Gaud",
-    desc: "Autonomous edge AI, distributed learning systems, wireless subsurface telemetry, and hardware security tooling.",
+    desc: "Assistive IoT hardware (Drishtipath), KES LMS (10,000+ daily learners), Sub-GHz LoRa mine telemetry (Stratavex), and Python wireless security tooling.",
     type: "CollectionPage",
   },
   "/experience": {

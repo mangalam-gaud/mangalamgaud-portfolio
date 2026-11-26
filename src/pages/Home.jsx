@@ -221,9 +221,9 @@ function DrishtipathVisionLab() {
           className="flex items-center gap-1.5 rounded border border-[#121210] bg-[#ebe8e2] p-1"
         >
           {[
-            { id: "rgb", label: "RGB FEED" },
-            { id: "lidar", label: "DEPTH LIDAR" },
-            { id: "thermal", label: "IR THERMAL" },
+            { id: "rgb", label: "VL53L1X TOF" },
+            { id: "lidar", label: "BLE RSSI" },
+            { id: "thermal", label: "LORA SX127X" },
           ].map((m) => (
             <button
               key={m.id}
