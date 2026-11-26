@@ -1,0 +1,157 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Search, ArrowUpRight, Compass, FolderGit2 } from "lucide-react";
+import { projects } from "@/data.js";
+import { trackCommandPalette } from "@/lib/analytics.js";
+
+const PAGE_ITEMS = [
+  { path: "/", label: "Overview", hint: "Executive Masterworks & Kinetic Core", group: "Sections" },
+  { path: "/projects", label: "Selected Works", hint: "All 12 Engineering Projects", group: "Sections" },
+  { path: "/skills", label: "Capabilities Matrix", hint: "Systems, Security & Hardware", group: "Sections" },
+  { path: "/about", label: "Philosophy & Bio", hint: "Honors, Academic Record & Awards", group: "Sections" },
+  { path: "/experience", label: "Leadership & Impact", hint: "Hackathon Track Record & Roles", group: "Sections" },
+  { path: "/education", label: "Education & SGPA", hint: "B.Sc. IT (9.01/10 SGPA)", group: "Sections" },
+  { path: "/resume", label: "Résumé", hint: "Download PDF & Printable Curriculum Vitae", group: "Sections" },
+  { path: "/contact", label: "Executive Dossier & Channels", hint: "Direct Inquiries & Verified PDF", group: "Sections" },
+];
+
+const PROJECT_ITEMS = projects.map((p) => ({
+  path: `/projects/${p.id}`,
+  label: p.title,
+  hint: p.subtitle,
+  group: "Projects",
+}));
+
+const ALL_ITEMS = [...PAGE_ITEMS, ...PROJECT_ITEMS];
+
+export function CommandPalette({ open, onClose }) {
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const navigate = useNavigate();
+  const inputRef = useRef(null);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return PAGE_ITEMS;
+    return ALL_ITEMS.filter((i) => `${i.label} ${i.hint} ${i.group}`.toLowerCase().includes(q));
+  }, [query]);
+
+  useEffect(() => {
+    if (open) {
+      setQuery("");
+      setActive(0);
+      inputRef.current?.focus();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    setActive(0);
+  }, [query]);
+
+  if (!open) return null;
+
+  const go = (path, label) => {
+    trackCommandPalette("select", label || path);
+    onClose();
+    navigate(path);
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      onClose();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive((a) => (results.length ? (a + 1) % results.length : 0));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((a) => (results.length ? (a - 1 + results.length) % results.length : 0));
+    } else if (e.key === "Enter" && results[active]) {
+      e.preventDefault();
+      go(results[active].path, results[active].label);
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[130] flex items-start justify-center bg-[#f2efe9]/95 px-4 pt-[14vh] backdrop-blur-xl"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={onKeyDown}
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#d5d0c5] bg-[#09090d]/95 shadow-[0_32px_100px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
+      >
+        <div className="flex items-center gap-3 border-b border-[#d5d0c5] bg-[#f6f3ed] px-4 py-3">
+          <Search className="h-4 w-4 shrink-0 text-[#ff3d00]" aria-hidden="true" />
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search systems, capabilities, or sections…"
+            aria-label="Search navigation"
+            className="h-10 w-full bg-transparent font-sans text-sm text-[#121210] placeholder:text-[#787770] focus:outline-none"
+          />
+          <kbd className="rounded-md border border-[#d5d0c5] bg-[#ebe8e2] px-2 py-0.5 font-mono text-[10px] text-[#474741]">
+            ESC
+          </kbd>
+        </div>
+
+        <ul role="listbox" aria-label="Destinations" className="max-h-[50vh] overflow-y-auto p-2">
+          {results.map((r, i) => {
+            const Icon = r.group === "Sections" ? Compass : FolderGit2;
+            const isSelected = i === active;
+            return (
+              <li key={r.path}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => go(r.path, r.label)}
+                  className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-all ${
+                    isSelected
+                      ? "bg-[#e3dec3] text-[#121210]"
+                      : "text-[#474741] hover:text-[#121210]"
+                  }`}
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${isSelected ? "text-[#ff3d00]" : "text-[#787770]"}`}
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate font-display text-sm font-medium">{r.label}</span>
+                      <span className="block truncate font-mono text-[11px] text-[#787770]">
+                        {r.hint}
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className={`h-3.5 w-3.5 shrink-0 ${isSelected ? "text-[#ff3d00]" : "opacity-0"}`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
+            );
+          })}
+          {results.length === 0 && (
+            <li className="px-4 py-8 text-center font-mono text-xs text-[#787770]">
+              No matching results
+            </li>
+          )}
+        </ul>
+
+        <div className="flex items-center justify-between border-t border-[#d5d0c5] bg-[#ebe8e2] px-4 py-2.5 text-[11px] text-[#787770] font-mono">
+          <span>Navigate with ↑↓ • Select with ↵</span>
+          <span>mangalam-gaud.vercel.app</span>
+        </div>
+      </div>
+    </div>
+  );
+}

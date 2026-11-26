@@ -23,8 +23,8 @@ const setLink = (html, rel, value) => {
 };
 
 const server = await createServer({ server: { middlewareMode: true }, appType: "custom" });
-const { buildMeta, prerenderPaths } = await server.ssrLoadModule("/src/lib/meta.ts");
-const { siteUrl } = await server.ssrLoadModule("/src/data.ts");
+const { buildMeta, prerenderPaths } = await server.ssrLoadModule("/src/lib/meta.js");
+const { siteUrl } = await server.ssrLoadModule("/src/data.js");
 await server.close();
 
 const template = await readFile("dist/index.html", "utf8");

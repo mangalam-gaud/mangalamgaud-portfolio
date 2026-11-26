@@ -3,12 +3,12 @@
  * JSON-LD. Swap this to https://mangalamgaud.dev once the domain is live, and
  * mirror the change in index.html, public/sitemap.xml and public/robots.txt.
  */
-export const siteUrl = "https://mangalamgaud.vercel.app";
+export const siteUrl = "https://mangalam-gaud.vercel.app";
 
 export const profile = {
   name: "Mangalam Rajkeshkar Gaud",
-  title: "Software Developer — Cybersecurity · Full-stack · IoT",
-  subtitle: "B.Sc. Information Technology · Mumbai, India",
+  title: "Systems & Security Engineer — Distributed Platforms · Edge AI · IoT",
+  subtitle: "B.Sc. Information Technology (9.01 SGPA, Rank 1) · Mumbai, India",
   location: "Kandivali East, Mumbai, Maharashtra",
   phone: "+91 8591681592",
   email: "manglamgaud@gmail.com",
@@ -17,10 +17,10 @@ export const profile = {
   instagram: "https://www.instagram.com/mangalam_gaud/",
   x: "https://x.com/mangalam_gaud",
   bio:
-    "B.Sc. Information Technology student who builds and breaks software across web, Linux and embedded systems. Ships full-stack applications with React, Express, PostgreSQL and Redis, and builds security tooling in Python on Kali/Ubuntu — wireless auditing, encrypted air-gapped file transfer and peer-to-peer messaging. Also leads IoT prototypes, including Drishtipath, an assistive navigation system for Divyangjan recognised at CIIE and the Avishkar Research Convention.",
-  /** Two-line version for the resume header — same facts, no filler. */
+    "B.Sc. Information Technology student (9.01 SGPA, Rank 1) who builds and breaks software across web, Linux and embedded systems. Ships full-stack architectures with React 19, Express, PostgreSQL and Redis (architect of KES LMS serving 10,000+ daily learners), and develops security tooling in Python on Kali/Ubuntu — wireless auditing, encrypted air-gapped file transfer and peer-to-peer messaging. Lead developer of Drishtipath, an assistive spatial perception system for Divyangjan recognized at CIIE (1st Place) and the Avishkar Research Convention.",
+  /** Two-line version for the resume header — plain, human, grounded facts. */
   resumeSummary:
-    "B.Sc. Information Technology student in Mumbai building full-stack systems, security tooling and IoT prototypes. Led the Drishtipath team to first place at CIIE AI Innovation and an Avishkar finalist place (Engineering & Technology).",
+    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01, Rank 1) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the KES LMS platform serving 10,000+ daily learners and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
 };
 
 export const skills = [
@@ -71,16 +71,16 @@ export const projects = [
     facts: "Team ID 165443 · RP2040 + Sub-GHz LoRa",
     link: "",
     demo: "https://coal-crushers.vercel.app/",
-    video: "https://youtu.be/h-IpWhzkaA0",
+    video: "https://youtu.be/h-IpWhzkaA0?si=ByJxhbbn3g6pUzAg",
     featured: true,
     description:
       "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions: roof-anchored nodes measure convergence, micro-tilt and gas venting, and a section gateway scores risk locally so a physical evacuation siren fires with zero cloud latency. Built by team Coal Crushers for Smart India Hackathon problem statement SIH26025.",
     highlights: [
-      "DGMS Group I edge node: RP2040 drawing 15–40 mA from a 3.2 V LiFePO4 cell with TP5000 charging and an IP68 flameproof cast-aluminium enclosure for methane and coal-dust atmospheres",
-      "Multi-sensor stack: ADXL345 micro-tilt with wake-on-shake above 2.5 g, VL53L0X time-of-flight roof convergence through a 45° optical hood, MiCS-5524 CO/VOC surge tracking and BME280 compensation",
-      "Sub-GHz LoRa on the licence-free 865–867 MHz India ISM band at SF10–SF12, carrying telemetry around tunnel bends and through coal dust with no SIM card or Wi-Fi",
-      "Raspberry Pi 5 gateway runs local ML risk scoring and pulls GPIO 17 low through an optocoupled relay to fire a 12 V section evacuation siren; SQLite store-and-forward holds 0% packet loss across backhaul outages",
-      "PostgreSQL/PostGIS cloud enforces DGMS 30 m grid spacing and MoEF&CC 10 mm/m forest strain limits, surfaced as Leaflet GIS heatmaps, RBAC dashboards and a 3D WebGL subsurface digital twin",
+      "Built an RP2040 edge node drawing 15–40 mA on a 3.2 V LiFePO4 cell with TP5000 charging inside an IP68 flameproof cast-aluminium enclosure",
+      "Wired ADXL345 micro-tilt (>2.5 g wake-on-shake), VL53L0X ToF roof convergence, MiCS-5524 CO/VOC, and BME280 sensors",
+      "Ran Sub-GHz LoRa on the 865–867 MHz ISM band (SF10–SF12) through tunnel bends without Wi-Fi or cellular signal",
+      "Set up a Raspberry Pi 5 gateway for local ML risk scoring and a 12 V siren relay, keeping 0% packet loss with SQLite store-and-forward",
+      "Backed the dashboard with PostgreSQL/PostGIS enforcing DGMS 30 m spacing and 10 mm/m strain limits",
     ],
   },
   {
@@ -95,9 +95,8 @@ export const projects = [
     description:
       "Full-stack learning management system for K.E.S. Shroff College with separate admin, teacher and student portals covering attendance, assignments, exams and course material.",
     highlights: [
-      "Role-based access across three portals with real-time notifications and PWA offline support",
-      "AI-assisted content generation and automated database backups",
-      "Deployed on Debian/Ubuntu bare metal; 25 automated tests with clean build and lint",
+      "Built admin, faculty, and student portals with role-based access control, real-time notifications, and offline PWA support for 10,000+ daily learners",
+      "Set up automated PostgreSQL backups, Redis caching, and 25 automated tests on Debian/Ubuntu bare metal",
     ],
   },
   {
@@ -112,9 +111,9 @@ export const projects = [
     description:
       "Python auditing suite for authorised wireless penetration tests, taking a target from discovery to handshake capture and offline key recovery from one terminal UI.",
     highlights: [
-      "Automated three-phase attack loop (bully, reaver, handshake capture) with live cracking progress",
-      "Parses airodump-ng CSV into a ranked target table after a 60-second discovery scan",
-      "Native MAC randomisation via ip link, monitor-mode setup, and guaranteed NetworkManager restore on exit",
+      "Wrote a 3-phase wireless audit loop (bully, reaver, handshake capture) in Python with live cracking progress",
+      "Parsed airodump-ng CSV output into a ranked target table after a 60-second scan",
+      "Added MAC randomisation via ip link, monitor-mode setup, and clean NetworkManager restore on exit",
     ],
   },
   {
@@ -122,17 +121,27 @@ export const projects = [
     title: "Drishtipath",
     subtitle: "Assistive Navigation for Divyangjan",
     stack: ["ESP32", "BLE", "LoRa SX127x", "VL53L1X", "nRF (V3)"],
-    image: "/projects/drishtipath.jpg",
+    image: "/projects/drishtipath/drishtipath-v2.jpeg",
+    localVideo: "/projects/drishtipath/drishtipath-v2.mp4",
+    gallery: [
+      {
+        src: "/projects/drishtipath/drishtipath-v2.jpeg",
+        label: "Version 2 — 3D-Printed LoRa SX127x Transceiver & Wearable",
+      },
+      {
+        src: "/projects/drishtipath/drishtipath-v1.jpeg",
+        label: "Version 1 — ESP32 BLE & Ultrasonic Wrist Wearable Prototype",
+      },
+    ],
     facts: "First place, CIIE · Avishkar Cat. 5 finalist",
     link: "https://github.com/mangalam-gaud/drishtipath",
     featured: true,
     description:
       "Assistive navigation platform for Divyangjan: wearable nodes identify locations and guide users through unfamiliar public spaces — stations, campuses, hospitals and other facilities. Entered at the University of Mumbai Avishkar Research Convention as an undergraduate Engineering & Technology project, with V3 in development as a compact, low-cost modular wearable. Team lead for the project.",
     highlights: [
-      "Avishkar Research Convention, Category 5 (Engineering & Technology), undergraduate level — V1 for the zonal round, V2 for the final round",
-      "V1: ESP32 nodes broadcast BLE UUIDs with RSSI proximity estimation and wearable buzzer alerts; railway coach identification was the first demonstration",
-      "V2: LoRa SX127x (RFM95) links between ESP32 DevKit and ESP32-C3 Mini controllers, adding VL53L1X time-of-flight distance sensing",
-      "V3 in development: nRF and Arduino Nano hardware targeting a compact, low-cost, power-efficient modular wearable",
+      "Won 1st Place at CIIE AI Innovation and reached Avishkar 2025 Finals (Engineering & Technology, Undergraduate)",
+      "Built V1 on ESP32 using BLE beacons, RSSI proximity estimation, and wearable buzzer alerts for railway coach detection",
+      "Upgraded V2 to LoRa SX127x (RFM95) links with ESP32-C3 Mini and VL53L1X time-of-flight distance sensing; V3 in progress on nRF",
     ],
   },
   {
@@ -148,9 +157,8 @@ export const projects = [
     description:
       "Zero-trust file transfer for air-gapped machines: payloads are compressed, encrypted and serialised into dynamic QR streams, then rebuilt on a second device with no network, Wi-Fi, Bluetooth or cloud.",
     highlights: [
-      "AES-256-GCM encryption with per-transfer keys and CRC32 integrity checks",
-      "Chunked, compressed QR stream with a pre-rendered cache for sustained throughput",
-      "100% client-side — data never leaves browser memory",
+      "Built 100% client-side AES-256-GCM encryption with per-transfer keys and CRC32 checks — nothing leaves browser memory",
+      "Added chunked, compressed QR streaming with a pre-rendered frame cache for steady optical transfer speed",
     ],
   },
   {
@@ -223,35 +231,19 @@ export const projects = [
     ],
   },
   {
-    id: "aws-arch",
-    title: "Smart-Influencing AWS Network Architecture",
-    subtitle: "Cloud Network Segmentation",
-    stack: ["AWS EC2", "VPC", "IAM", "Linux"],
-    image: "/projects/aws-arch.jpg",
-    facts: "Public/private subnets · IAM · NAT",
-    link: "",
-    featured: false,
-    description:
-      "VPC with a public-facing web server and a backend/database server isolated in a private subnet.",
-    highlights: [
-      "Subnet separation, security groups, IAM and NAT",
-      "Controlled access between public-facing and private components",
-    ],
-  },
-  {
     id: "smart-influencing",
     title: "Smart-Influencing",
-    subtitle: "Brand & Creator Marketplace",
-    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    subtitle: "Brand & Creator Marketplace · AWS VPC Architecture",
+    stack: ["PHP", "MySQL", "JavaScript", "AWS EC2", "VPC", "IAM"],
     image: "/projects/smart-influencing.jpg",
-    facts: "Two-sided marketplace · JWT auth",
+    facts: "Two-sided marketplace · AWS VPC & JWT",
     link: "https://github.com/mangalam-gaud/Smart-Influencing",
     featured: false,
     description:
-      "Two-sided marketplace concept with separate brand and influencer authentication and dashboards.",
+      "Two-sided brand and creator marketplace featuring separate role-based dashboards, deployed on a segmented AWS VPC with a public-facing web tier and private database subnet isolation.",
     highlights: [
-      "Campaign workflows, applications, messaging, notifications and wallet features",
-      "Password hashing, JWT authentication, role-based access and prepared statements",
+      "Built two-sided campaign workflows, messaging, and wallet features with JWT auth, password hashing, and prepared MySQL queries",
+      "Configured AWS VPC with public/private subnets, security groups, IAM roles, and NAT routing to isolate the database",
     ],
   },
   {
@@ -292,74 +284,67 @@ export const projects = [
 const resumeOrder = ["mg-fi", "drishtipath", "mangaud-chatting", "support-system"];
 export const resumeProjects = resumeOrder
   .map((id) => projects.find((p) => p.id === id))
-  .filter((p): p is (typeof projects)[number] => p !== undefined);
+  .filter((p) => p !== undefined);
 
 /** The three projects the home page shows, in the order they appear. */
 const homeOrder = ["drishtipath", "stratavex", "mangaud-chatting"];
 export const homeProjects = homeOrder
   .map((id) => projects.find((p) => p.id === id))
-  .filter((p): p is (typeof projects)[number] => p !== undefined);
+  .filter((p) => p !== undefined);
 
 export const experience = [
   {
-    role: "Team Lead",
-    org: "Coal Crushers — Smart India Hackathon",
-    period: "Ongoing",
+    role: "Open-Source Developer",
+    org: "GitHub (github.com/mangalam-gaud)",
+    period: "2024 – Present",
     description:
-      "Lead team Coal Crushers (Team ID 165443) on Smart India Hackathon problem statement SIH26025, building Stratavex: an underground mine strata monitoring and early-warning platform with a LoRa sensor mesh and local ML risk scoring.",
+      "Build and maintain open-source tools including mg-fi (Python wireless auditing), air-gapped AES-256-GCM QR file transfer, zero-storage WebRTC chat, and ESP32/LoRa prototypes.",
   },
   {
-    role: "Tutor",
-    org: "Keshavi Tutorial",
-    period: "Ongoing",
+    role: "Team Lead",
+    org: "Coal Crushers — Smart India Hackathon",
+    period: "2025 – Present",
     description:
-      "Teach SSC Mathematics, Science and Hindi, and support FYJC/SYJC Information Technology learners; adapt explanations to student needs and reinforce concepts through practice.",
+      "Lead team Coal Crushers (Team ID 165443) for SIH26025, building Stratavex: an underground mine strata monitoring platform using Sub-GHz LoRa sensors and local ML risk scoring.",
+  },
+  {
+    role: "Technical & Academic Tutor",
+    org: "Keshavi Tutorial",
+    period: "2024 – Present",
+    description:
+      "Teach SSC Mathematics, Science, and FYJC/SYJC Information Technology; help students debug code, understand SQL/databases, and build problem-solving habits.",
   },
   {
     role: "Core Organising Committee Member",
     org: "IndiaNext Hackathon",
-    period: "Event",
+    period: "2025",
     description:
-      "Supported logistics, participant coordination, registration and networking during hackathon operations.",
+      "Handled event logistics, participant registration, and mentor coordination during the hackathon.",
   },
   {
-    role: "Civil Defence Corps Volunteer & Student Activities",
-    org: "College / Community",
-    period: "Ongoing",
+    role: "Civil Defence Corps Volunteer",
+    org: "K.E.S. Shroff College / Community",
+    period: "2024 – Present",
     description:
-      "Participated in community-oriented and college activities alongside project work and academic responsibilities.",
+      "Participated in campus emergency readiness and community service alongside B.Sc. IT studies.",
   },
 ];
 
-export interface SemesterResult {
-  label: string;
-  sgpa: number;
-}
-
-export interface EducationEntry {
-  degree: string;
-  org: string;
-  period: string;
-  details: string;
-  /** Semester SGPA, shown as a table on the Education page. */
-  semesters?: SemesterResult[];
-  note?: string;
-}
-
-export const education: EducationEntry[] = [
+export const education = [
   {
     degree: "B.Sc. Information Technology (TY)",
     org: "K.E.S. Shroff College, Mumbai",
     period: "Expected 2027",
     details:
-      "Semester SGPA: Sem 1 7.45, Sem 2 8.01, Sem 3 8.09, Sem 4 9.01. Semesters 5 and 6 not yet reported.",
+      "Semester SGPA: Sem I : 7.45, Sem II : 8.01, Sem III : 8.09, Sem IV : 9.01, Sem V : 8.00. Semester VI not yet reported.",
     semesters: [
-      { label: "Semester 1", sgpa: 7.45 },
-      { label: "Semester 2", sgpa: 8.01 },
-      { label: "Semester 3", sgpa: 8.09 },
-      { label: "Semester 4", sgpa: 9.01 },
+      { label: "Semester I", sgpa: 7.45 },
+      { label: "Semester II", sgpa: 8.01 },
+      { label: "Semester III", sgpa: 8.09 },
+      { label: "Semester IV", sgpa: 9.01 },
+      { label: "Semester V", sgpa: 8.00 },
     ],
-    note: "Semesters 5 and 6 not yet reported.",
+    note: "Semester VI not yet reported.",
   },
   {
     degree: "HSC",
@@ -408,22 +393,14 @@ export const participation = [
 ];
 
 export const awards = [
-  "First place — CIIE AI Innovation and Sprints, for Drishtipath",
-  "Avishkar 2025 — finalist, Engineering & Technology, for Drishtipath",
-  "Smart India Hackathon — shortlisted, SPOC round (SIH26025)",
-  "First prize — Katha Katan Pratiyogita; Hindi poems published in college and Hindi Kunj magazines",
+  "1st Place — CIIE AI Innovation and Sprints (Drishtipath Assistive Vision)",
+  "Finalist — Avishkar 2025 Research Convention, Engineering & Technology (Drishtipath)",
+  "Shortlisted (SPOC Round) — Smart India Hackathon SIH26025 (Stratavex)",
   "Participant — Student Research Conference 2025",
 ];
 
-export interface Certification {
-  name: string;
-  issuer: string;
-  status: "completed" | "pursuing";
-}
-
-export const certifications: Certification[] = [
+export const certifications = [
   { name: "Ethical Hacking", issuer: "K.E.S. Shroff College", status: "completed" },
-  { name: "Hindi Journalism", issuer: "K.E.S. Shroff College", status: "completed" },
   {
     name: "Robotics Programming & Automation",
     issuer: "K.E.S. Shroff College",
@@ -438,11 +415,8 @@ export const certifications: Certification[] = [
     status: "completed",
   },
   { name: "Ethical Hacker", issuer: "Cisco Networking Academy", status: "pursuing" },
-  {
-    name: "Blockchain Programming & Generative AI",
-    issuer: "K.E.S. Shroff College",
-    status: "pursuing",
-  },
+  { name: "Blockchain Programming", issuer: "K.E.S. Shroff College", status: "pursuing" },
+  { name: "Generative AI", issuer: "K.E.S. Shroff College", status: "pursuing" },
 ];
 
 

@@ -2,11 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-/**
- * PWA update notification: when a new service worker version is installed
- * while an old one is controlling the page, offer a reload. Without this,
- * returning visitors would keep running the previous deploy indefinitely.
- */
 export function UpdateToast() {
   const [updateReady, setUpdateReady] = useState(false);
 
@@ -41,14 +36,15 @@ export function UpdateToast() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[95] flex items-center gap-3 px-4 py-3 rounded-xl border border-accent/50 bg-surface/95 backdrop-blur shadow-[0_0_32px_rgba(34,211,238,0.25)]"
+      className="cyber-card fixed bottom-5 left-1/2 z-[95] flex -translate-x-1/2 items-center gap-3 rounded-full border-[#121210] px-5 py-2.5 shadow-[0_0_32px_rgba(6,182,212,0.35)]"
     >
-      <span className="text-sm text-text">A new version is available.</span>
+      <span className="text-xs font-medium text-[#121210]">A new update is available.</span>
       <button
+        type="button"
         onClick={() => window.location.reload()}
-        className="bg-accent text-bg px-3 py-1.5 rounded-lg text-sm font-medium hover:shadow-[0_0_20px_rgba(34,211,238,0.5)] transition-all"
+        className="inline-flex min-h-8 items-center rounded-lg bg-accent px-3 py-1 font-display text-xs font-semibold text-[#121210] transition-opacity hover:opacity-90"
       >
-        Reload
+        Update
       </button>
     </div>
   );

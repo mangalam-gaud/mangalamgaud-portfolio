@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { profile, siteUrl } from "@/data";
-import { buildMeta, isKnownPath } from "@/lib/meta";
+import { profile, siteUrl } from "@/data.js";
+import { buildMeta, isKnownPath } from "@/lib/meta.js";
 
-export function SEOHead({ pathname }: { pathname: string }) {
+export function SEOHead({ pathname }) {
   const { title, desc, type, image, imageWidth, imageHeight } = buildMeta(pathname);
   const isKnownRoute = isKnownPath(pathname);
 
@@ -17,24 +17,22 @@ export function SEOHead({ pathname }: { pathname: string }) {
     url: `${siteUrl}${pathname}`,
     image,
     sameAs: [profile.github, profile.linkedin, profile.instagram, profile.x],
-    jobTitle: "Software Developer",
+    jobTitle: "Software Engineer & Security Researcher",
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "K.E.S. Shroff College",
     },
     knowsAbout: [
-      "Java", "Python", "C", "C++", "JavaScript", "TypeScript", "SQL", "PL/SQL",
-      "React", "Node.js", "Express.js", "PHP", "JSP", "Servlets", "JDBC",
-      "MySQL", "PostgreSQL", "MongoDB", "Oracle SQL",
-      "AWS EC2", "VPC", "IAM", "NAT", "Linux",
-      "ESP32", "ESP32-C3", "Arduino", "BLE", "LoRa",
+      "Java", "Python", "C", "C++", "JavaScript", "SQL",
+      "React", "Node.js", "Express.js", "PostgreSQL", "Redis",
+      "AWS", "Linux", "ESP32", "LoRa", "Cybersecurity",
     ],
   });
 
   useEffect(() => {
     document.title = title;
 
-    const setMeta = (name: string, content: string, attr: "name" | "property" = "name") => {
+    const setMeta = (name, content, attr = "name") => {
       let el = document.querySelector(`meta[${attr}="${name}"]`);
       if (!el) {
         el = document.createElement("meta");
@@ -46,8 +44,7 @@ export function SEOHead({ pathname }: { pathname: string }) {
 
     setMeta("description", desc);
     setMeta("author", "Mangalam Rajkeshkar Gaud");
-    setMeta("theme-color", "#07080a");
-    // Soft 404: keep unknown paths out of the index.
+    setMeta("theme-color", "#040406");
     setMeta("robots", isKnownRoute ? "index,follow" : "noindex,follow");
     setMeta("og:type", "website", "property");
     setMeta("og:site_name", "Mangalam Gaud", "property");
@@ -64,7 +61,7 @@ export function SEOHead({ pathname }: { pathname: string }) {
     setMeta("twitter:image", image);
     setMeta("twitter:image:alt", `${profile.name} — ${profile.title}`);
 
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.rel = "canonical";
