@@ -918,7 +918,7 @@ export default function Home() {
   return (
     <div
       ref={containerRef}
-      className="relative z-10 min-h-screen px-4 pt-28 pb-24 sm:px-6 lg:px-8 space-y-28"
+      className="relative z-10 min-h-screen px-4 pt-28 pb-24 sm:px-6 lg:px-8 space-y-20 sm:space-y-28"
     >
       {/* ── SECTION 1: HERO HARDWARE-EDITORIAL SPLIT ── */}
       <section className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-7xl flex-col justify-center">
