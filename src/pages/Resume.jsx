@@ -29,6 +29,14 @@ import {
 import { playClick } from "@/lib/sound.js";
 import { ResumeDownloadModal } from "@/components/ResumeDownloadModal.jsx";
 
+const SHORT_ROLE_LABELS = {
+  general: "General",
+  security: "Security",
+  fullstack: "Full-Stack",
+  iot: "IoT & Embedded",
+  database: "Database",
+};
+
 export default function Resume() {
   const [roleFocus, setRoleFocus] = useState("general");
   const [includePhoto, setIncludePhoto] = useState(false);
@@ -106,133 +114,136 @@ export default function Resume() {
   return (
     <div className="mx-auto min-h-dvh w-full max-w-4xl px-4 pb-28 pt-28 sm:px-6 lg:pt-32">
       {/* Top Controls Bar (Hidden during print) */}
-      <div className="print:hidden mb-8 flex flex-col gap-4 rounded-[4px] border border-[#121210] bg-[#f6f3ed] p-4 sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          to="/"
-          className="flex items-center gap-2 font-mono text-xs font-bold text-[#121210] transition-colors hover:text-[#ff3d00]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Return to Overview</span>
-        </Link>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="btn-putty flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold"
+      <div className="print:hidden mb-6 space-y-3 rounded-[4px] border border-[#121210] bg-[#f6f3ed] p-4 shadow-[0_2px_0_#121210]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5d0c5] pb-3">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#121210] transition-colors hover:text-[#ff3d00]"
           >
-            <Printer className="h-4 w-4" />
-            <span>Print / Save PDF</span>
-          </button>
+            <ArrowLeft className="h-4 w-4" />
+            <span>Return to Overview</span>
+          </Link>
 
-          <button
-            type="button"
-            onClick={handleQuickDownload}
-            disabled={downloading}
-            className="btn-signal flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold disabled:opacity-50"
-          >
-            <Download className="h-4 w-4" />
-            <span>{downloading ? "Generating..." : "Download PDF"}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                playClick();
+                setIncludePhoto((p) => !p);
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 font-mono text-[11px] font-bold transition-all ${
+                includePhoto
+                  ? "border-[#121210] bg-[#ff3d00] text-white"
+                  : "border-[#d5d0c5] bg-[#ebe8e2] text-[#474741] hover:border-[#121210] hover:text-[#121210]"
+              }`}
+            >
+              <UserCheck className="h-3.5 w-3.5" />
+              <span>{includePhoto ? "Photo: ON" : "Photo: OFF"}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              playClick();
-              setIncludePhoto((p) => !p);
-            }}
-            className={`flex items-center gap-1.5 rounded-[4px] border px-3 py-2 font-mono text-xs font-bold transition-all ${
-              includePhoto
-                ? "border-[#121210] bg-[#ff3d00] text-white"
-                : "border-[#d5d0c5] bg-[#ebe8e2] text-[#474741] hover:text-[#121210]"
-            }`}
-          >
-            <UserCheck className="h-3.5 w-3.5" />
-            <span>{includePhoto ? "Photo: ON" : "Photo: OFF"}</span>
-          </button>
+            <button
+              type="button"
+              onClick={handleCopyPlainText}
+              className="btn-putty inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold"
+            >
+              {copied ? <Check className="h-3.5 w-3.5 text-[#ff3d00]" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copied ? "Copied" : "Copy Text"}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={handleCopyPlainText}
-            className="btn-putty flex items-center gap-1.5 px-3 py-2 font-mono text-xs font-bold"
-          >
-            {copied ? <Check className="h-3.5 w-3.5 text-[#ff3d00]" /> : <Copy className="h-3.5 w-3.5" />}
-            <span>{copied ? "Copied Text" : "Copy Plain Text"}</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              className="btn-putty px-3 py-1.5 font-mono text-[11px] font-bold"
+            >
+              More Formats
+            </button>
+          </div>
+        </div>
 
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="btn-putty px-3 py-2 font-mono text-xs font-bold"
-          >
-            Format Options
-          </button>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#787770]">
+              Role:
+            </span>
+            {Object.keys(ROLE_METADATA).map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  playClick();
+                  setRoleFocus(key);
+                }}
+                className={`rounded-[3px] px-2.5 py-1 font-mono text-[11px] font-bold transition-all ${
+                  roleFocus === key
+                    ? "bg-[#121210] text-[#f2efe9]"
+                    : "border border-[#d5d0c5] bg-[#ebe8e2] text-[#474741] hover:border-[#121210] hover:text-[#121210]"
+                }`}
+              >
+                {SHORT_ROLE_LABELS[key] || ROLE_METADATA[key].label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="btn-putty inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-bold"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>Print</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleQuickDownload}
+              disabled={downloading}
+              className="btn-signal inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-bold disabled:opacity-50"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>{downloading ? "Generating..." : "Download PDF"}</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Role Switcher Pill Bar (Hidden during print) */}
-      <div className="print:hidden mb-8 flex flex-wrap items-center gap-2 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] p-2">
-        <span className="px-2 font-mono text-[11px] uppercase tracking-wider text-[#474741] font-bold">
-          Role Lens:
-        </span>
-        {Object.entries(ROLE_METADATA).map(([key, meta]) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => {
-              playClick();
-              setRoleFocus(key);
-            }}
-            className={`rounded-[3px] px-3.5 py-1.5 font-mono text-xs font-bold transition-all ${
-              roleFocus === key
-                ? "bg-[#121210] text-[#f2efe9]"
-                : "text-[#474741] hover:text-[#121210] hover:bg-[#e3dec3]"
-            }`}
-          >
-            {meta.label}
-          </button>
-        ))}
-      </div>
-
       {/* The Printable ATS Document Sheet */}
-      <article className="rounded-[4px] border border-[#121210] bg-white text-zinc-900 p-5 sm:p-12 shadow-[0_4px_0_#121210] break-words print:border-none print:p-0 print:shadow-none print:bg-transparent">
+      <article className="rounded-[4px] border border-[#121210] bg-white text-zinc-900 p-6 sm:p-10 md:p-12 shadow-[0_4px_0_#121210] break-words print:border-none print:p-0 print:shadow-none print:bg-transparent">
         {/* Header */}
-        <header className="border-b-2 border-zinc-900 pb-5">
-          <div className="flex items-start justify-between">
-            <div>
-              <h1 className="font-display text-3xl font-black tracking-tight text-zinc-950 sm:text-4xl">
+        <header className="border-b-2 border-[#121210] pb-4">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="font-display text-2xl font-black tracking-tight text-[#121210] sm:text-3xl">
                 {profile.name}
               </h1>
-              <p className="mt-1 font-mono text-sm font-bold uppercase tracking-wider text-[#cc3100]">
+              <p className="mt-1 font-mono text-xs font-bold uppercase tracking-wider text-[#cc3100] sm:text-[13px]">
                 {profile.title}
               </p>
-              <p className="mt-1.5 font-mono text-xs text-zinc-600">
-                {profile.location} &bull; {profile.phone} &bull; {profile.email}
+              <p className="mt-2 font-mono text-[11.5px] leading-relaxed text-zinc-600">
+                {profile.location} &middot; {profile.phone} &middot; {profile.email}
               </p>
-              <div className="mt-2 flex flex-wrap gap-3 font-mono text-xs text-zinc-700">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11.5px] text-zinc-700">
                 <a
                   href="https://mangalamgaud.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold underline hover:text-[#ff3d00]"
+                  className="font-semibold underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00]"
                 >
                   mangalamgaud.vercel.app
                 </a>
-                <span>&bull;</span>
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-[#ff3d00]"
+                  className="underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00]"
                 >
                   github.com/mangalam-gaud
                 </a>
-                <span>&bull;</span>
                 <a
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-[#ff3d00]"
+                  className="underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00]"
                 >
                   linkedin.com/in/mangalam-gaud
                 </a>
@@ -243,67 +254,53 @@ export default function Resume() {
               <img
                 src="/avatar.png"
                 alt={profile.name}
-                className="h-20 w-20 rounded-lg border border-zinc-400 object-cover shrink-0 print:h-16 print:w-16"
+                className="h-20 w-20 rounded-[4px] border border-[#121210] object-cover shrink-0 print:h-16 print:w-16"
               />
             )}
           </div>
         </header>
 
-        {/* 1. Summary & Key Impact */}
-        <section className="mt-6">
-          <h2 className="border-b-2 border-[#ff3d00] pb-1 font-mono text-xs font-bold uppercase tracking-wider text-zinc-950">
+        {/* 1. Summary */}
+        <section className="mt-5">
+          <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
             Summary
           </h2>
-          <p className="mt-2.5 font-sans text-[13px] leading-relaxed text-zinc-800 print:text-[11px] print:leading-snug">
+          <p className="mt-2 font-sans text-[13px] leading-relaxed text-zinc-800 print:text-[11px] print:leading-snug">
             {ROLE_SUMMARIES[roleFocus] || profile.resumeSummary}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2 font-mono text-[10.5px] font-bold text-zinc-800">
-            <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
-              Peak 9.01 SGPA · 8.11 Avg (B.Sc. IT)
-            </span>
-            <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
-              10,000+ Daily LMS Learners
-            </span>
-            <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
-              Sub-GHz LoRa 865 MHz · ESP32 · RP2040
-            </span>
-            <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
-              CIIE 1st Place &amp; Avishkar 2025 Finalist
-            </span>
-          </div>
         </section>
 
         {/* 2. Technical Skills */}
-        <section className="mt-6">
-          <h2 className="border-b border-zinc-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-zinc-950">
-            Technical Skills ({roleFocus.toUpperCase()} Focus)
+        <section className="mt-5">
+          <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
+            Technical Skills
           </h2>
-          <div className="mt-2 space-y-1.5 text-xs text-zinc-800">
+          <dl className="mt-2.5 space-y-1.5 text-[12.5px] leading-snug text-zinc-800">
             {orderedSkills.map((grp) => (
-              <div key={grp.category} className="flex flex-wrap gap-1">
-                <span className="font-bold font-mono text-zinc-950">{grp.category}:</span>
-                <span className="text-zinc-700">{grp.items.join(", ")}</span>
+              <div key={grp.category} className="grid grid-cols-1 gap-0.5 sm:grid-cols-[155px_1fr] sm:gap-3">
+                <dt className="font-mono text-[11.5px] font-bold text-[#121210]">{grp.category}</dt>
+                <dd className="text-zinc-700">{grp.items.join(", ")}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
         {/* 3. Projects */}
-        <section className="mt-6">
-          <h2 className="border-b border-zinc-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-zinc-950">
-            Projects
+        <section className="mt-5">
+          <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
+            Selected Projects
           </h2>
-          <div className="mt-3 space-y-4 print:space-y-2.5">
+          <div className="mt-2.5 space-y-3.5 print:space-y-2.5">
             {tailoredProjects.slice(0, 3).map((p, idx) => (
               <div key={p.id}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h3 className="font-display text-xs font-bold text-zinc-950">
-                    {p.title} &mdash; <span className="font-normal text-zinc-700">{p.subtitle}</span>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <h3 className="font-display text-[13px] font-bold text-[#121210]">
+                    {p.title} <span className="font-normal text-zinc-600">&mdash; {p.subtitle}</span>
                   </h3>
-                  <span className="font-mono text-[10px] text-zinc-500 font-semibold">{p.facts}</span>
+                  <span className="font-mono text-[10.5px] font-medium text-zinc-500">{p.facts}</span>
                 </div>
-                <p className="font-mono text-[10.5px] text-zinc-600">
-                  {p.stack.join(", ")}
+                <p className="mt-0.5 font-mono text-[10.5px] text-zinc-500">
+                  {p.stack.join(" · ")}
                 </p>
                 <ul className="mt-1.5 space-y-1 list-disc pl-4 text-[12.5px] leading-relaxed text-zinc-800 print:text-[10.5px] print:leading-snug">
                   {p.highlights.slice(0, idx === 0 ? 3 : 2).map((h, i) => (
@@ -316,20 +313,20 @@ export default function Resume() {
         </section>
 
         {/* 4. Experience */}
-        <section className="mt-6">
-          <h2 className="border-b border-zinc-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-zinc-950">
+        <section className="mt-5">
+          <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
             Experience
           </h2>
-          <div className="mt-3 space-y-3 print:space-y-2">
+          <div className="mt-2.5 space-y-2.5 print:space-y-2">
             {experience.slice(0, 4).map((exp, idx) => (
               <div key={idx}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h3 className="font-display text-xs font-bold text-zinc-950">
-                    {exp.role} &bull; <span className="font-semibold text-zinc-700">{exp.org}</span>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <h3 className="font-display text-[13px] font-bold text-[#121210]">
+                    {exp.role} <span className="font-normal text-zinc-600">&middot; {exp.org}</span>
                   </h3>
-                  <span className="font-mono text-[10px] text-zinc-500">{exp.period}</span>
+                  <span className="font-mono text-[10.5px] text-zinc-500">{exp.period}</span>
                 </div>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-zinc-700 print:text-[10.5px] print:leading-snug">
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-zinc-700 print:text-[10.5px] print:leading-snug">
                   {exp.description}
                 </p>
               </div>
@@ -337,24 +334,24 @@ export default function Resume() {
           </div>
         </section>
 
-        {/* 5. Education & Academic Honors */}
-        <section className="mt-6">
-          <h2 className="border-b border-zinc-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-zinc-950">
+        {/* 5. Education */}
+        <section className="mt-5">
+          <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
             Education
           </h2>
-          <div className="mt-3 space-y-2">
+          <div className="mt-2.5 space-y-2">
             {education.map((edu, idx) => (
               <div key={idx}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <h3 className="font-display text-xs font-bold text-zinc-950">
-                    {edu.degree} &mdash; {edu.org}
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <h3 className="font-display text-[13px] font-bold text-[#121210]">
+                    {edu.degree} <span className="font-normal text-zinc-600">&mdash; {edu.org}</span>
                   </h3>
-                  <span className="font-mono text-[10px] text-zinc-500">{edu.period}</span>
+                  <span className="font-mono text-[10.5px] text-zinc-500">{edu.period}</span>
                 </div>
-                <p className="mt-0.5 font-mono text-[11px] text-zinc-700">
+                <p className="mt-0.5 font-mono text-[11px] text-zinc-600">
                   {edu.semesters
-                    ? `SGPA — ${edu.semesters.map((s) => `${s.label.replace("Semester", "Sem")} : ${s.sgpa.toFixed(2)}`).join("  ·  ")}${
-                        edu.note ? `  ·  ${edu.note}` : ""
+                    ? `SGPA: ${edu.semesters.map((s) => `${s.label.replace("Semester", "Sem")} ${s.sgpa.toFixed(2)}`).join(" · ")}${
+                        edu.note ? ` · ${edu.note}` : ""
                       }`
                     : edu.details}
                 </p>
@@ -363,32 +360,33 @@ export default function Resume() {
           </div>
         </section>
 
-        {/* 6. Awards & Recognition */}
-        <section className="mt-6">
-          <h2 className="border-b border-zinc-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-zinc-950">
-            Awards &amp; Recognition
-          </h2>
-          <ul className="mt-2 list-disc pl-4 text-[12.5px] leading-relaxed text-zinc-800 space-y-1">
-            {awards.map((a, i) => (
-              <li key={i}>{a}</li>
-            ))}
-          </ul>
-        </section>
+        {/* 6. Awards & Certifications */}
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <section>
+            <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
+              Awards &amp; Recognition
+            </h2>
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-[12px] leading-relaxed text-zinc-800">
+              {awards.map((a, i) => (
+                <li key={i}>{a}</li>
+              ))}
+            </ul>
+          </section>
 
-        {/* 7. Certifications */}
-        <section className="mt-6">
-          <h2 className="border-b border-zinc-300 pb-1 font-mono text-xs font-bold uppercase tracking-wider text-zinc-950">
-            Certifications
-          </h2>
-          <ul className="mt-2 list-disc pl-4 text-[12.5px] leading-relaxed text-zinc-800 space-y-1">
-            {certifications.map((c, i) => (
-              <li key={i}>
-                <strong>{c.name}</strong> &mdash; {c.issuer}
-                {c.status === "pursuing" ? " (pursuing)" : ""}
-              </li>
-            ))}
-          </ul>
-        </section>
+          <section>
+            <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
+              Certifications
+            </h2>
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-[12px] leading-relaxed text-zinc-800">
+              {certifications.map((c, i) => (
+                <li key={i}>
+                  <span className="font-semibold text-[#121210]">{c.name}</span> &mdash; {c.issuer}
+                  {c.status === "pursuing" ? " (pursuing)" : ""}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </article>
 
       <ResumeDownloadModal open={modalOpen} onClose={() => setModalOpen(false)} />
