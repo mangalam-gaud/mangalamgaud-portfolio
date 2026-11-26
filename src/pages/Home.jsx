@@ -924,7 +924,7 @@ export default function Home() {
       <section className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-7xl flex-col justify-center">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Typographic Identity Column */}
-          <div className="space-y-6 lg:col-span-7">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210]">
               <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
               <span>00 // MUMBAI · 9.01 SGPA · RANK 1</span>

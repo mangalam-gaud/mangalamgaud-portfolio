@@ -119,10 +119,16 @@
 @layer components {
   .type-hero {
     font-family: var(--font-display);
-    font-size: clamp(1.85rem, 8.2vw, 5.25rem);
+    font-size: clamp(1.85rem, 8.2vw, 4.25rem);
     line-height: 0.98;
     letter-spacing: -0.04em;
     font-weight: 800;
+  }
+
+  @media (min-width: 1024px) {
+    .type-hero {
+      font-size: clamp(2.5rem, 4.6vw, 4.35rem);
+    }
   }
 
   .type-h1 {
