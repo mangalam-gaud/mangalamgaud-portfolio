@@ -20,7 +20,7 @@ export const ROLE_PROJECT_IDS = {
 
 export const ROLE_SUMMARIES = {
   general:
-    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01, Rank 1) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the KES LMS platform serving 10,000+ daily learners and led Drishtipath hardware to 1st Place at CIIE AI Innovation.",
+    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the KES LMS platform serving 10,000+ daily learners and led Drishtipath hardware to 1st Place at CIIE AI Innovation.",
   security:
     "Final-year B.Sc. IT student and open-source security developer (Kali Linux, Python, AES-256-GCM, WebRTC, JWT/RBAC). Built mg-fi (automated 802.11 wireless auditing suite), 100% client-side encrypted QR file transfer, and zero-storage P2P chat.",
   fullstack:

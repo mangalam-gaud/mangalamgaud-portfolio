@@ -29,7 +29,7 @@ export const staticRoutes = {
   },
   "/education": {
     title: "Academic Honors & SGPA | Mangalam Gaud",
-    desc: "B.Sc. Information Technology at K.E.S. Shroff College, Mumbai. Peak 9.01 SGPA (Rank 1) and 8.11 / 10 cumulative average across Semesters I–V.",
+    desc: "B.Sc. Information Technology at K.E.S. Shroff College, Mumbai. Peak 9.01 SGPA and 8.11 / 10 cumulative average across Semesters I–V.",
     type: "ProfilePage",
   },
   "/contact": {

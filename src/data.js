@@ -8,7 +8,7 @@ export const siteUrl = "https://mangalamgaud.vercel.app";
 export const profile = {
   name: "Mangalam Rajkeshkar Gaud",
   title: "Systems & Security Engineer — Distributed Platforms · Edge AI · IoT",
-  subtitle: "B.Sc. Information Technology (9.01 SGPA, Rank 1) · Mumbai, India",
+  subtitle: "B.Sc. Information Technology (Peak 9.01 SGPA) · Mumbai, India",
   location: "Kandivali East, Mumbai, Maharashtra",
   phone: "+91 8591681592",
   email: "manglamgaud@gmail.com",
@@ -17,10 +17,10 @@ export const profile = {
   instagram: "https://www.instagram.com/mangalam_gaud/",
   x: "https://x.com/mangalam_gaud",
   bio:
-    "B.Sc. Information Technology student (9.01 SGPA, Rank 1) who builds and breaks software across web, Linux and embedded systems. Ships full-stack architectures with React 19, Express, PostgreSQL and Redis (architect of KES LMS serving 10,000+ daily learners), and develops security tooling in Python on Kali/Ubuntu — wireless auditing, encrypted air-gapped file transfer and peer-to-peer messaging. Lead developer of Drishtipath, an assistive spatial perception system for Divyangjan recognized at CIIE (1st Place) and the Avishkar Research Convention.",
+    "B.Sc. Information Technology student (Peak 9.01 SGPA) who builds and breaks software across web, Linux and embedded systems. Ships full-stack architectures with React 19, Express, PostgreSQL and Redis (architect of KES LMS serving 10,000+ daily learners), and develops security tooling in Python on Kali/Ubuntu — wireless auditing, encrypted air-gapped file transfer and peer-to-peer messaging. Lead developer of Drishtipath, an assistive spatial perception system for Divyangjan recognized at CIIE (1st Place) and the Avishkar Research Convention.",
   /** Two-line version for the resume header — plain, human, grounded facts. */
   resumeSummary:
-    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01, Rank 1) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the KES LMS platform serving 10,000+ daily learners and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
+    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the KES LMS platform serving 10,000+ daily learners and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
 };
 
 export const skills = [

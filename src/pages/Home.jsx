@@ -828,7 +828,7 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
                 <span>
-                  <strong>Academic Foundation:</strong> B.Sc. IT (Peak 9.01 SGPA, Rank 1 · 8.11 Avg)
+                  <strong>Academic Foundation:</strong> B.Sc. IT (Peak 9.01 SGPA · 8.11 Avg)
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -927,7 +927,7 @@ export default function Home() {
           <div className="min-w-0 space-y-6 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210]">
               <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
-              <span>00 // MUMBAI · 9.01 SGPA · RANK 1</span>
+              <span>00 // MUMBAI · PEAK 9.01 SGPA · 8.11 AVG</span>
             </div>
 
             <h1 className="type-hero font-display font-black tracking-tight text-[#121210]">
@@ -941,7 +941,7 @@ export default function Home() {
             </p>
 
             <p className="max-w-2xl font-sans text-base leading-relaxed text-[#474741]">
-              B.Sc. IT student (9.01 SGPA, Rank 1) building across web, Linux, and embedded
+              B.Sc. IT student (Peak 9.01 SGPA) building across web, Linux, and embedded
               systems — architect of KES LMS (10,000+ daily learners), Python/Kali wireless
               security tooling, and CIIE 1st Place assistive hardware Drishtipath.
             </p>

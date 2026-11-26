@@ -259,7 +259,7 @@ export default function Resume() {
           </p>
           <div className="mt-3 flex flex-wrap gap-2 font-mono text-[10.5px] font-bold text-zinc-800">
             <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
-              Peak 9.01 SGPA · 8.11 Avg · Rank 1 (B.Sc. IT)
+              Peak 9.01 SGPA · 8.11 Avg (B.Sc. IT)
             </span>
             <span className="rounded-[2px] border border-zinc-300 bg-zinc-100 px-2 py-0.5">
               10,000+ Daily LMS Learners
