@@ -814,10 +814,21 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
       <div className="chassis-card p-8 sm:p-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <span className="eyebrow">03 // Technical Creed &amp; Dossier</span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#121210] sm:text-4xl">
-              First-Principles Systems Engineering
-            </h2>
+            <div className="flex items-center gap-4">
+              <img
+                src="/avatar.png"
+                alt="Mangalam Rajkeshkar Gaud"
+                width={64}
+                height={64}
+                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"
+              />
+              <div>
+                <span className="eyebrow">03 // Technical Creed &amp; Dossier</span>
+                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#121210] sm:text-4xl">
+                  First-Principles Systems Engineering
+                </h2>
+              </div>
+            </div>
             <p className="mt-4 text-base leading-relaxed text-[#474741]">
               Building and auditing software across web, Linux, and embedded hardware:
               full-stack platforms with PostgreSQL and Redis, encrypted peer-to-peer

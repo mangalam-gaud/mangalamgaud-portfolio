@@ -178,13 +178,24 @@ export default function Contact() {
               </div>
             </div>
 
-            <h2 className="mt-5 font-display text-2xl font-bold text-[#121210]">
-              Open to High-Impact Software Engineering Roles
-            </h2>
-            <p className="mt-2 text-base leading-relaxed text-[#474741]">
-              Targeting Software Engineer, Distributed Systems Architect, and Cybersecurity Analyst positions.
-              Ready to deliver robust, high-performance systems and production architectures.
-            </p>
+            <div className="mt-5 flex items-start gap-4">
+              <img
+                src="/avatar.png"
+                alt={profile.name}
+                width={64}
+                height={64}
+                className="h-16 w-16 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"
+              />
+              <div>
+                <h2 className="font-display text-2xl font-bold text-[#121210]">
+                  Open to High-Impact Software Engineering Roles
+                </h2>
+                <p className="mt-2 text-base leading-relaxed text-[#474741]">
+                  Targeting Software Engineer, Distributed Systems Architect, and Cybersecurity Analyst positions.
+                  Ready to deliver robust, high-performance systems and production architectures.
+                </p>
+              </div>
+            </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-[#d5d0c5] bg-[#f6f3ed] p-3.5">

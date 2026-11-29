@@ -56,7 +56,16 @@ export default function About() {
             </div>
           </div>
 
-          <p className="mt-5 text-base leading-relaxed text-[#474741]">{profile.bio}</p>
+          <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
+            <img
+              src="/avatar.png"
+              alt={profile.name}
+              width={96}
+              height={96}
+              className="h-24 w-24 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"
+            />
+            <p className="text-base leading-relaxed text-[#474741]">{profile.bio}</p>
+          </div>
 
           <div className="mt-6 flex flex-wrap gap-2">
             {[
