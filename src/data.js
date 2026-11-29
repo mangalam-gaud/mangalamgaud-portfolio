@@ -74,7 +74,7 @@ export const projects = [
     video: "https://youtu.be/h-IpWhzkaA0?si=ByJxhbbn3g6pUzAg",
     featured: true,
     description:
-      "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions: roof-anchored nodes measure convergence, micro-tilt and gas venting, and a section gateway scores risk locally so a physical evacuation siren fires with zero cloud latency. Built by team Coal Crushers for Smart India Hackathon problem statement SIH26025.",
+      "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions: roof-anchored nodes measure convergence, micro-tilt and gas venting, and a section gateway scores risk locally so a physical evacuation siren fires with zero cloud latency. Built by team Coal Crushers for Smart India Hackathon 2026 problem statement SIH26025.",
     highlights: [
       "Built an RP2040 edge node drawing 15–40 mA on a 3.2 V LiFePO4 cell with TP5000 charging inside an IP68 flameproof cast-aluminium enclosure",
       "Wired ADXL345 micro-tilt (>2.5 g wake-on-shake), VL53L0X ToF roof convergence, MiCS-5524 CO/VOC, and BME280 sensors",
@@ -302,10 +302,10 @@ export const experience = [
   },
   {
     role: "Team Lead",
-    org: "Coal Crushers — Smart India Hackathon",
-    period: "2025 – Present",
+    org: "Coal Crushers — Smart India Hackathon 2026",
+    period: "2026 – Present",
     description:
-      "Lead team Coal Crushers (Team ID 165443) for SIH26025, building Stratavex: an underground mine strata monitoring platform using Sub-GHz LoRa sensors and local ML risk scoring.",
+      "Lead team Coal Crushers (Team ID 165443) for Smart India Hackathon 2026 (SIH26025), building Stratavex: an underground mine strata monitoring platform using Sub-GHz LoRa sensors and local ML risk scoring. Shortlisted in the SPOC round; idea submitted and awaiting results.",
   },
   {
     role: "Technical & Academic Tutor",
@@ -366,8 +366,8 @@ export const education = [
  */
 export const participation = [
   {
-    event: "Smart India Hackathon",
-    outcome: "Shortlisted — SPOC round",
+    event: "Smart India Hackathon 2026",
+    outcome: "Shortlisted — SPOC round · Idea submitted (awaiting results)",
     note: "SIH26025",
   },
   {
@@ -395,7 +395,7 @@ export const participation = [
 export const awards = [
   "1st Place — CIIE AI Innovation and Sprints (Drishtipath Assistive Vision)",
   "Finalist — Avishkar 2025 Research Convention, Engineering & Technology (Drishtipath)",
-  "Shortlisted (SPOC Round) — Smart India Hackathon SIH26025 (Stratavex)",
+  "Shortlisted (SPOC Round · Idea Submitted, Awaiting Results) — Smart India Hackathon 2026 SIH26025 (Stratavex)",
   "Participant — Student Research Conference 2025",
 ];
 

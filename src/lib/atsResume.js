@@ -26,7 +26,7 @@ export const ROLE_SUMMARIES = {
   fullstack:
     "Final-year B.Sc. IT student and full-stack developer (React 19, Node.js, Express, PostgreSQL, Redis, MySQL). Built the KES LMS platform serving 10,000+ daily learners with RBAC, offline PWA support, and automated backups.",
   iot:
-    "Final-year B.Sc. IT student and embedded hardware lead (ESP32, RP2040, Sub-GHz LoRa SX1276, VL53L0X/L1X ToF). Built Drishtipath assistive wearable (1st Place CIIE, Avishkar 2025 Finalist) and Stratavex subterranean LoRa mine mesh (SIH26025).",
+    "Final-year B.Sc. IT student and embedded hardware lead (ESP32, RP2040, Sub-GHz LoRa SX1276, VL53L0X/L1X ToF). Built Drishtipath assistive wearable (1st Place CIIE, Avishkar 2025 Finalist) and Stratavex subterranean LoRa mine mesh (SIH 2026 — SIH26025, SPOC Shortlisted).",
   database:
     "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Redis, MySQL, MongoDB, Oracle SQL). Built high-concurrency data layers for KES LMS (10,000+ daily users) and Stratavex spatial mine telemetry.",
 };
