@@ -69,7 +69,7 @@ export const projects = [
     stack: ["RP2040", "LoRa 865 MHz", "ADXL345", "VL53L0X", "Raspberry Pi 5", "PostGIS"],
     image: "/projects/stratavex.jpg",
     facts: "Team ID 165443 · RP2040 + Sub-GHz LoRa",
-    link: "",
+    link: "https://github.com/mangalam-gaud/Stratavex",
     demo: "https://coal-crushers.vercel.app/",
     video: "https://youtu.be/h-IpWhzkaA0?si=ByJxhbbn3g6pUzAg",
     featured: true,

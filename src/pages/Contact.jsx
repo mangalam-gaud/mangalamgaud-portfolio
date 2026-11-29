@@ -11,12 +11,23 @@ import {
   FileText,
   Copy,
   Check,
+  MessageCircle,
 } from "lucide-react";
 import { profile, education, certifications } from "@/data.js";
 import { usePageChoreography } from "@/lib/motion.js";
 import { trackContactClick, trackContactEmailInitiate, trackResumeDownload } from "@/lib/analytics.js";
 
+const DEFAULT_WA_TEXT =
+  "Hi Mangalam, I reviewed your portfolio on mangalamgaud.vercel.app and would like to discuss an opportunity.";
+
 const CHANNELS = [
+  {
+    label: "WhatsApp Chat",
+    value: profile.phone,
+    href: `https://wa.me/918591681592?text=${encodeURIComponent(DEFAULT_WA_TEXT)}`,
+    external: true,
+    Icon: MessageCircle,
+  },
   {
     label: "Direct Email",
     value: profile.email,
@@ -77,6 +88,19 @@ export default function Contact() {
   const cumulativeAvg = semesters.length
     ? (semesters.reduce((sum, s) => sum + s.sgpa, 0) / semesters.length).toFixed(2)
     : "8.11";
+
+  const whatsappHref = (() => {
+    const parts = [];
+    if (senderName.trim()) parts.push(`Hi Mangalam, I'm ${senderName.trim()}.`);
+    else parts.push("Hi Mangalam,");
+    if (message.trim()) {
+      parts.push(message.trim());
+    } else {
+      parts.push("I reviewed your portfolio on mangalamgaud.vercel.app and would like to discuss an opportunity.");
+    }
+    if (senderEmail.trim()) parts.push(`Reply-to: ${senderEmail.trim()}`);
+    return `https://wa.me/918591681592?text=${encodeURIComponent(parts.join(" "))}`;
+  })();
 
   const downloadPdf = async () => {
     trackResumeDownload("pdf", "general", "direct");
@@ -244,14 +268,16 @@ export default function Contact() {
 
           {/* Verified Comms Channels Grid */}
           <div data-reveal className="grid gap-3 sm:grid-cols-2">
-            {CHANNELS.map(({ label, value, href, external, Icon }) => (
+            {CHANNELS.map(({ label, value, href, external, Icon }, idx) => (
               <a
                 key={label}
                 href={href}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
                 onClick={() => trackContactClick(label, value)}
-                className="cyber-card group flex items-center justify-between p-4 transition-all hover:border-[#121210]"
+                className={`cyber-card group flex items-center justify-between p-4 transition-all hover:border-[#121210] ${
+                  idx === 0 ? "sm:col-span-2" : ""
+                }`}
               >
                 <div className="min-w-0">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[#787770] block">
@@ -337,7 +363,7 @@ export default function Contact() {
               </div>
             )}
 
-            <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
+            <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap">
               <button
                 type="submit"
                 disabled={sending}
@@ -346,6 +372,16 @@ export default function Contact() {
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span>{sending ? "Sending..." : "Send Inquiry"}</span>
               </button>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackContactClick("WhatsApp Console", profile.phone)}
+                className="inline-flex min-h-11 items-center justify-center gap-2 btn-putty px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider"
+              >
+                <MessageCircle className="h-4 w-4 text-[#ff3d00]" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
