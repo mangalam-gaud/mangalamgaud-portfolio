@@ -135,17 +135,19 @@ export default function Contact() {
           message,
           _subject: `Portfolio Inquiry from ${senderName || "Visitor"}`,
           _template: "table",
+          _captcha: "false",
         }),
       });
 
-      if (res.ok) {
+      const data = await res.json().catch(() => null);
+      if (res.ok && (data?.success === "true" || data?.success === true)) {
         setSentStatus("sent");
         setSenderName("");
         setSenderEmail("");
         setMessage("");
         return;
       }
-      throw new Error("FormSubmit rejected");
+      throw new Error(data?.message || "FormSubmit delivery unavailable");
     } catch {
       setSentStatus("fallback");
       const subject = encodeURIComponent(`Engineering Inquiry from ${senderName || "Portfolio Visitor"}`);

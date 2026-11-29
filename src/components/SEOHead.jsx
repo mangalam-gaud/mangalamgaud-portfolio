@@ -44,7 +44,7 @@ export function SEOHead({ pathname }) {
 
     setMeta("description", desc);
     setMeta("author", "Mangalam Rajkeshkar Gaud");
-    setMeta("theme-color", "#040406");
+    setMeta("theme-color", "#f2efe9");
     setMeta("robots", isKnownRoute ? "index,follow" : "noindex,follow");
     setMeta("og:type", "website", "property");
     setMeta("og:site_name", "Mangalam Gaud", "property");
