@@ -102,6 +102,14 @@ export default function Contact() {
     return `https://wa.me/918591681592?text=${encodeURIComponent(parts.join(" "))}`;
   })();
 
+  const mailtoHref = (() => {
+    const subject = encodeURIComponent(`Engineering Inquiry from ${senderName || "Portfolio Visitor"}`);
+    const body = encodeURIComponent(
+      `Hi Mangalam,\n\n${message || "I reviewed your portfolio on mangalamgaud.vercel.app."}\n\nFrom: ${senderName || "Visitor"}\nContact: ${senderEmail || "Not provided"}`
+    );
+    return `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  })();
+
   const downloadPdf = async () => {
     trackResumeDownload("pdf", "general", "direct");
     setDownloading(true);
@@ -150,11 +158,7 @@ export default function Contact() {
       throw new Error(data?.message || "FormSubmit delivery unavailable");
     } catch {
       setSentStatus("fallback");
-      const subject = encodeURIComponent(`Engineering Inquiry from ${senderName || "Portfolio Visitor"}`);
-      const body = encodeURIComponent(
-        `Hi Mangalam,\n\n${message}\n\nFrom: ${senderName}\nContact: ${senderEmail}`
-      );
-      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoHref;
     } finally {
       setSending(false);
     }
@@ -360,8 +364,27 @@ export default function Contact() {
               </div>
             )}
             {sentStatus === "fallback" && (
-              <div className="rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] px-3.5 py-2.5 font-mono text-xs text-[#474741]">
-                Opening your email client to send directly to {profile.email}.
+              <div className="space-y-2 rounded-[4px] border border-[#121210] bg-[#ebe8e2] px-3.5 py-3 font-mono text-xs text-[#121210]">
+                <p>
+                  Direct email relay is awaiting activation — send immediately via your email app or WhatsApp:
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={mailtoHref}
+                    className="underline font-bold text-[#ff3d00] hover:text-[#121210]"
+                  >
+                    Open Email App
+                  </a>
+                  <span>&middot;</span>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline font-bold text-[#121210] hover:text-[#ff3d00]"
+                  >
+                    Send via WhatsApp
+                  </a>
+                </div>
               </div>
             )}
 
