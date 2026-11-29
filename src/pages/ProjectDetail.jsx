@@ -181,6 +181,28 @@ export default function ProjectDetail() {
             <h2 className="font-display text-xl font-bold text-[#121210]">System Architecture &amp; Overview</h2>
             <p className="mt-4 text-base leading-relaxed text-[#474741]">{project.description}</p>
 
+            {Array.isArray(project.pipeline) && project.pipeline.length > 0 && (
+              <div className="mt-6 rounded-[4px] border border-[#d5d0c5] bg-[#f2efe9] p-4">
+                <span className="mb-2.5 block font-mono text-[10px] font-bold uppercase tracking-wider text-[#121210]">
+                  Architecture &amp; Signal Flow
+                </span>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                  {project.pipeline.map((step, i) => (
+                    <span key={step} className="flex items-center gap-2">
+                      <span className="rounded-[3px] border border-[#121210] bg-[#f6f3ed] px-2.5 py-1 font-medium text-[#121210]">
+                        {step}
+                      </span>
+                      {i < project.pipeline.length - 1 && (
+                        <span className="font-bold text-[#ff3d00]" aria-hidden="true">
+                          &rarr;
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <h3 className="font-display text-lg font-bold text-[#121210] mt-8 border-t border-[#d5d0c5] pt-6">
               Engineering Achievements &amp; Solved Challenges
             </h3>

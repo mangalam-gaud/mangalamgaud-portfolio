@@ -73,6 +73,12 @@ export const projects = [
     demo: "https://coal-crushers.vercel.app/",
     video: "https://youtu.be/h-IpWhzkaA0?si=ByJxhbbn3g6pUzAg",
     featured: true,
+    pipeline: [
+      "RP2040 Edge Node (ADXL345 · VL53L0X · MiCS-5524 · BME280)",
+      "Sub-GHz LoRa 865–867 MHz (SF10–SF12)",
+      "Raspberry Pi 5 Gateway (Local ML + 12 V Siren + SQLite)",
+      "PostgreSQL / PostGIS Dashboard",
+    ],
     description:
       "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions: roof-anchored nodes measure convergence, micro-tilt and gas venting, and a section gateway scores risk locally so a physical evacuation siren fires with zero cloud latency. Built by team Coal Crushers for Smart India Hackathon 2026 problem statement SIH26025.",
     highlights: [
@@ -92,6 +98,12 @@ export const projects = [
     facts: "3 portals · 25 tests · offline PWA",
     link: "https://github.com/mangalam-gaud/kes-lms",
     featured: true,
+    pipeline: [
+      "React 18 + TypeScript PWA (Admin · Teacher · Student)",
+      "Express.js API + Role-Based Access Control",
+      "Redis Caching Tier",
+      "PostgreSQL (Automated Backups on Debian/Ubuntu)",
+    ],
     description:
       "Full-stack learning management system for K.E.S. Shroff College with separate admin, teacher and student portals covering attendance, assignments, exams and course material.",
     highlights: [
@@ -108,6 +120,12 @@ export const projects = [
     facts: "3-phase attack loop · 60s discovery scan",
     link: "https://github.com/mangalam-gaud/mg-fi",
     featured: true,
+    pipeline: [
+      "ip link MAC Randomisation + Monitor Mode",
+      "60s airodump-ng CSV Discovery & Ranking",
+      "3-Phase Loop (bully · reaver · Handshake Capture)",
+      "aircrack-ng / hashcat + NetworkManager Restore",
+    ],
     description:
       "Python auditing suite for authorised wireless penetration tests, taking a target from discovery to handshake capture and offline key recovery from one terminal UI.",
     highlights: [
@@ -136,6 +154,11 @@ export const projects = [
     facts: "First place, CIIE · Avishkar Cat. 5 finalist",
     link: "https://github.com/mangalam-gaud/drishtipath",
     featured: true,
+    pipeline: [
+      "V1: ESP32 BLE Beacons + RSSI + Buzzer Alerts",
+      "V2: ESP32-C3 Mini + LoRa SX127x (RFM95) + VL53L1X ToF",
+      "V3: Compact Modular Wearable on nRF (In Progress)",
+    ],
     description:
       "Assistive navigation platform for Divyangjan: wearable nodes identify locations and guide users through unfamiliar public spaces — stations, campuses, hospitals and other facilities. Entered at the University of Mumbai Avishkar Research Convention as an undergraduate Engineering & Technology project, with V3 in development as a compact, low-cost modular wearable. Team lead for the project.",
     highlights: [
@@ -154,6 +177,12 @@ export const projects = [
     link: "https://github.com/mangalam-gaud/mangaud-datatransfer",
     demo: "https://mangaud-datatransfer.vercel.app/",
     featured: true,
+    pipeline: [
+      "Browser Memory Compression + CRC32 Integrity",
+      "AES-256-GCM Per-Transfer Encryption",
+      "Chunked QR Stream Pre-Rendered Frame Cache",
+      "Optical Camera Reconstruction (Zero Network)",
+    ],
     description:
       "Zero-trust file transfer for air-gapped machines: payloads are compressed, encrypted and serialised into dynamic QR streams, then rebuilt on a second device with no network, Wi-Fi, Bluetooth or cloud.",
     highlights: [
@@ -170,6 +199,12 @@ export const projects = [
     facts: "JWT + RBAC · 3 MB uploads",
     link: "https://github.com/mangalam-gaud/support-system",
     featured: false,
+    pipeline: [
+      "React Student / Worker / Admin Portals (3 MB Uploads)",
+      "Express + JWT + RBAC + CSRF + Rate Limiting",
+      "Groq / Llama 3.3 Assistant + Offline FAQ Fallback",
+      "MongoDB Persistent Ticket & Chat Storage",
+    ],
     description:
       "MERN support-desk platform where students raise tickets with image attachments and staff resolve them through role-based worker and admin portals.",
     highlights: [
@@ -188,6 +223,12 @@ export const projects = [
     link: "https://github.com/mangalam-gaud/mangaud-chatting",
     demo: "https://mangaud-chatting.vercel.app/",
     featured: false,
+    pipeline: [
+      "Web Crypto API (AES-256-GCM + Per-Message Random IV)",
+      "PeerJS Direct WebRTC Data Channels",
+      "STUN / TURN NAT Traversal + Host Controls",
+      "Ephemeral Tab Memory (Zero Storage)",
+    ],
     description:
       "Serverless peer-to-peer messenger with AES-256-GCM message encryption, multi-guest rooms and zero persistence.",
     highlights: [
@@ -205,6 +246,12 @@ export const projects = [
     facts: "10 modules · role-based access",
     link: "https://github.com/mangalam-gaud/collegeHub",
     featured: false,
+    pipeline: [
+      "JSP / Servlets Multi-Role UI (10 Academic Modules)",
+      "Session Protections + CSRF + Login Rate Limiting",
+      "JDBC Prepared Statements -> MySQL Database",
+      "Apache Tomcat WAR Build & Health Check",
+    ],
     description:
       "Multi-role college management application with modules covering academics, attendance, marks, fees, library, hostel, transport, leave, messaging and grievances.",
     highlights: [
@@ -222,6 +269,12 @@ export const projects = [
     facts: "6 domains · audit logging",
     link: "https://github.com/mangalam-gaud/mangaud-banking-console",
     featured: false,
+    pipeline: [
+      "React + TypeScript Role Dashboards (6 Domains)",
+      "Node.js / Express + JWT + Request Validation",
+      "Audit Logging + Automated Test/Build Workflows",
+      "MongoDB Persistence (Demo Only)",
+    ],
     description:
       "Full-stack banking demonstration with role-specific dashboards and workflows for accounts, cards, loans, deposits, payments and notifications.",
     highlights: [
@@ -239,6 +292,12 @@ export const projects = [
     facts: "Two-sided marketplace · AWS VPC & JWT",
     link: "https://github.com/mangalam-gaud/Smart-Influencing",
     featured: false,
+    pipeline: [
+      "Two-Sided Brand & Creator Dashboards (PHP / JS)",
+      "AWS EC2 Public Web Tier + IAM + Security Groups",
+      "JWT Auth + Prepared Queries + NAT Routing",
+      "MySQL Isolated in Private VPC Subnet",
+    ],
     description:
       "Two-sided brand and creator marketplace featuring separate role-based dashboards, deployed on a segmented AWS VPC with a public-facing web tier and private database subnet isolation.",
     highlights: [
@@ -253,9 +312,13 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript"],
     image: "/projects/keshavi.jpg",
     facts: "Live site · community project",
-    link: "",
+    link: "https://github.com/mangalam-gaud/keshavi-tutorial",
     demo: "https://keshavi-tutorial.netlify.app/pages/",
     featured: false,
+    pipeline: [
+      "Static HTML5 + CSS3 + Vanilla JavaScript",
+      "Multi-Page Navigation -> Netlify Hosting",
+    ],
     description:
       "Tutorial-class website built and deployed as a college community-engagement project.",
     highlights: ["Lightweight front end", "Clear navigation using core web technologies"],
@@ -267,9 +330,14 @@ export const projects = [
     stack: ["HTML", "CSS", "JavaScript", "GSAP"],
     image: "/projects/age-calculator.jpg",
     facts: "Live · planet ages · share cards",
-    link: "",
+    link: "https://github.com/mangalam-gaud/age-calculator",
     demo: "https://agecalculator-mangaud.netlify.app/",
     featured: false,
+    pipeline: [
+      "Vanilla JS Real-Time Age & Life-Progress Engine",
+      "GSAP Motion + Web Speech API Multi-Language",
+      "HTML5 Canvas Shareable Milestone Card Export",
+    ],
     description:
       "Static age calculator that reports exact age down to the second, plus life statistics, planetary ages, milestone cards and a countdown to the next birthday.",
     highlights: [
