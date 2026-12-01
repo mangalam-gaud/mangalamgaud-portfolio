@@ -934,9 +934,18 @@ export default function Home() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Typographic Identity Column */}
           <div className="min-w-0 space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210]">
-              <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
-              <span>00 // MUMBAI · PEAK 9.01 SGPA · 8.11 AVG</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <img
+                src="/mangalam-gaud.webp"
+                alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
+                width={44}
+                height={44}
+                className="h-11 w-11 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"
+              />
+              <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210]">
+                <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
+                <span>00 // MUMBAI · PEAK 9.01 SGPA · 8.11 AVG</span>
+              </div>
             </div>
 
             <h1 className="type-hero font-display font-black tracking-tight text-[#121210]">
