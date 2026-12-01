@@ -70,6 +70,13 @@ const CHANNELS = [
     external: true,
     Icon: ArrowUpRight,
   },
+  {
+    label: "YouTube",
+    value: "@mangalam_gaud",
+    href: profile.youtube,
+    external: true,
+    Icon: ArrowUpRight,
+  },
 ];
 
 export default function Contact() {
@@ -274,16 +281,14 @@ export default function Contact() {
 
           {/* Verified Comms Channels Grid */}
           <div data-reveal className="grid gap-3 sm:grid-cols-2">
-            {CHANNELS.map(({ label, value, href, external, Icon }, idx) => (
+            {CHANNELS.map(({ label, value, href, external, Icon }) => (
               <a
                 key={label}
                 href={href}
                 target={external ? "_blank" : undefined}
                 rel={external ? "noopener noreferrer" : undefined}
                 onClick={() => trackContactClick(label, value)}
-                className={`cyber-card group flex items-center justify-between p-4 transition-all hover:border-[#121210] ${
-                  idx === 0 ? "sm:col-span-2" : ""
-                }`}
+                className="cyber-card group flex items-center justify-between p-4 transition-all hover:border-[#121210]"
               >
                 <div className="min-w-0">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[#787770] block">

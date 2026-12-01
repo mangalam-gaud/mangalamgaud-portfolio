@@ -15,6 +15,7 @@ export const profile = {
   github: "https://github.com/mangalam-gaud",
   linkedin: "https://www.linkedin.com/in/mangalam-gaud-86a7ba31a",
   instagram: "https://www.instagram.com/mangalam_gaud/",
+  youtube: "https://www.youtube.com/@mangalam_gaud",
   x: "https://x.com/mangalam_gaud",
   bio:
     "B.Sc. Information Technology student (Peak 9.01 SGPA) who builds and breaks software across web, Linux and embedded systems. Ships full-stack architectures with React 19, Express, PostgreSQL and Redis (architect of KES LMS serving 10,000+ daily learners), and develops security tooling in Python on Kali/Ubuntu — wireless auditing, encrypted air-gapped file transfer and peer-to-peer messaging. Lead developer of Drishtipath, an assistive spatial perception system for Divyangjan recognized at CIIE (1st Place) and the Avishkar Research Convention.",

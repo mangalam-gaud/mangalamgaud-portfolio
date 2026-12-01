@@ -373,6 +373,14 @@ function PortfolioShell() {
             >
               Instagram <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
+            <a
+              href={profile.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-[#ff3d00]"
+            >
+              YouTube <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </footer>

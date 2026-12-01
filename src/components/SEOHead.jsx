@@ -21,7 +21,7 @@ export function SEOHead({ pathname }) {
       width: 600,
       height: 600,
     },
-    sameAs: [profile.github, profile.linkedin, profile.instagram, profile.x],
+    sameAs: [profile.github, profile.linkedin, profile.youtube, profile.instagram, profile.x],
     jobTitle: "Software Engineer & Security Researcher",
     address: {
       "@type": "PostalAddress",
