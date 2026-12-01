@@ -657,7 +657,7 @@ const FLAGSHIP_SYSTEMS = [
     title: "Drishtipath",
     category: "Assistive IoT · Divyangjan Navigation",
     badge: "CIIE 1st Place",
-    desc: "Assistive navigation platform for Divyangjan: wearable ESP32/LoRa nodes identify locations and guide users through unfamiliar public spaces — stations, campuses, and hospitals.",
+    desc: "Wearable ESP32/LoRa assistive navigation for Divyangjan across stations, campuses, and hospitals.",
     stats: [
       { label: "Hardware", val: "ESP32-C3 + ToF" },
       { label: "Recognition", val: "CIIE 1st Place" },
@@ -670,7 +670,7 @@ const FLAGSHIP_SYSTEMS = [
     title: "KES LMS",
     category: "Full-Stack Institutional Platform",
     badge: "10,000+ Learners",
-    desc: "Full-stack learning management system for K.E.S. Shroff College with separate admin, teacher, and student portals covering attendance, assignments, exams, and course material.",
+    desc: "Admin, faculty, and student LMS portals for K.E.S. Shroff College with RBAC, Redis, and offline PWA.",
     stats: [
       { label: "Daily Learners", val: "10,000+" },
       { label: "Verified Suite", val: "25 Tests · PWA" },
@@ -683,7 +683,7 @@ const FLAGSHIP_SYSTEMS = [
     title: "Stratavex",
     category: "Sub-GHz LoRa · Underground Mine IoT",
     badge: "SIH26025 · 165443",
-    desc: "Cyber-physical wireless mesh platform for underground coal mines: roof-anchored RP2040 nodes monitor convergence, micro-tilt, and gas, triggering a local 12 V siren relay via a Raspberry Pi 5 gateway.",
+    desc: "Sub-GHz LoRa mine strata monitoring mesh with RP2040 edge nodes and a Raspberry Pi 5 local siren gateway.",
     stats: [
       { label: "ISM Band", val: "865–867 MHz" },
       { label: "Store & Forward", val: "0% Packet Loss" },
@@ -696,7 +696,7 @@ const FLAGSHIP_SYSTEMS = [
     title: "mg-fi Wireless Auditing Suite",
     category: "Offensive Security · Kali Linux",
     badge: "3-Phase Loop",
-    desc: "Python auditing suite for authorised wireless penetration tests, taking a target from 60-second airodump-ng discovery to handshake capture and offline key recovery from one terminal UI.",
+    desc: "Python/Kali wireless pentesting suite automating discovery, handshake capture, and offline key recovery.",
     stats: [
       { label: "Discovery Scan", val: "60 Seconds" },
       { label: "Tooling", val: "aircrack-ng + hashcat" },
@@ -816,8 +816,8 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
           <div>
             <div className="flex items-center gap-4">
               <img
-                src="/avatar.png"
-                alt="Mangalam Rajkeshkar Gaud"
+                src="/mangalam-gaud.webp"
+                alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
                 width={64}
                 height={64}
                 className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"
@@ -825,14 +825,12 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
               <div>
                 <span className="eyebrow">03 // Technical Creed &amp; Dossier</span>
                 <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#121210] sm:text-4xl">
-                  First-Principles Systems Engineering
+                  First-Principles Engineering
                 </h2>
               </div>
             </div>
             <p className="mt-4 text-base leading-relaxed text-[#474741]">
-              Building and auditing software across web, Linux, and embedded hardware:
-              full-stack platforms with PostgreSQL and Redis, encrypted peer-to-peer
-              protocols, and Sub-GHz LoRa sensor networks.
+              Full-stack PostgreSQL/Redis platforms, encrypted P2P protocols, and Sub-GHz LoRa hardware.
             </p>
 
             <div className="mt-8 space-y-3 font-mono text-xs text-[#121210]">
@@ -951,10 +949,8 @@ export default function Home() {
               Systems &amp; Security Engineer &mdash; Distributed Platforms &middot; Edge AI &middot; IoT
             </p>
 
-            <p className="max-w-2xl font-sans text-base leading-relaxed text-[#474741]">
-              B.Sc. IT student (Peak 9.01 SGPA) building across web, Linux, and embedded
-              systems — architect of KES LMS (10,000+ daily learners), Python/Kali wireless
-              security tooling, and CIIE 1st Place assistive hardware Drishtipath.
+            <p className="max-w-xl font-sans text-base leading-relaxed text-[#474741]">
+              B.Sc. IT developer in Mumbai building KES LMS (10,000+ learners), Python/Kali security tools, and Drishtipath IoT hardware.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">

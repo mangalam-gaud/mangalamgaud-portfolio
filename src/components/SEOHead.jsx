@@ -1,33 +1,53 @@
 "use client";
 
 import { useEffect } from "react";
-import { profile, siteUrl } from "@/data.js";
+import { profile, siteUrl, faqItems } from "@/data.js";
 import { buildMeta, isKnownPath } from "@/lib/meta.js";
 
 export function SEOHead({ pathname }) {
   const { title, desc, type, image, imageWidth, imageHeight } = buildMeta(pathname);
   const isKnownRoute = isKnownPath(pathname);
 
-  const jsonLd = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": type,
-    name: "Mangalam Rajkeshkar Gaud",
-    title,
-    description: desc,
-    url: `${siteUrl}${pathname}`,
-    image,
-    sameAs: [profile.github, profile.linkedin, profile.instagram, profile.x],
-    jobTitle: "Software Engineer & Security Researcher",
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "K.E.S. Shroff College",
+  const schemaGraph = [
+    {
+      "@context": "https://schema.org",
+      "@type": type,
+      name: "Mangalam Rajkeshkar Gaud",
+      title,
+      description: desc,
+      url: `${siteUrl}${pathname}`,
+      image: `${siteUrl}/mangalam-gaud.webp`,
+      primaryImageOfPage: image,
+      sameAs: [profile.github, profile.linkedin, profile.instagram, profile.x],
+      jobTitle: "Software Engineer & Security Researcher",
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "K.E.S. Shroff College",
+      },
+      knowsAbout: [
+        "Java", "Python", "C", "C++", "JavaScript", "SQL",
+        "React", "Node.js", "Express.js", "PostgreSQL", "Redis",
+        "AWS", "Linux", "ESP32", "LoRa", "Cybersecurity",
+      ],
     },
-    knowsAbout: [
-      "Java", "Python", "C", "C++", "JavaScript", "SQL",
-      "React", "Node.js", "Express.js", "PostgreSQL", "Redis",
-      "AWS", "Linux", "ESP32", "LoRa", "Cybersecurity",
-    ],
-  });
+  ];
+
+  if (pathname === "/" || pathname === "/about") {
+    schemaGraph.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    });
+  }
+
+  const jsonLd = JSON.stringify(schemaGraph.length === 1 ? schemaGraph[0] : schemaGraph);
 
   useEffect(() => {
     document.title = title;

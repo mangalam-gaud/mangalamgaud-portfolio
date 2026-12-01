@@ -210,8 +210,8 @@ export default function Contact() {
 
             <div className="mt-5 flex items-start gap-4">
               <img
-                src="/avatar.png"
-                alt={profile.name}
+                src="/mangalam-gaud.webp"
+                alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
                 width={64}
                 height={64}
                 className="h-16 w-16 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"

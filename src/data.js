@@ -80,7 +80,7 @@ export const projects = [
       "PostgreSQL / PostGIS Dashboard",
     ],
     description:
-      "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions: roof-anchored nodes measure convergence, micro-tilt and gas venting, and a section gateway scores risk locally so a physical evacuation siren fires with zero cloud latency. Built by team Coal Crushers for Smart India Hackathon 2026 problem statement SIH26025.",
+      "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions under Smart India Hackathon 2026 (problem statement SIH26025, Team Coal Crushers — Team ID 165443). Roof-anchored RP2040 nodes monitor strata convergence, micro-tilt, CO/VOC gas venting, and temperature/humidity, transmitting over Sub-GHz 865–867 MHz LoRa to a Raspberry Pi 5 section gateway. The gateway scores risk locally with zero cloud dependency to trigger a physical 12 V evacuation siren, while persisting telemetry in SQLite and syncing to a PostgreSQL/PostGIS compliance dashboard.",
     highlights: [
       "Built an RP2040 edge node drawing 15–40 mA on a 3.2 V LiFePO4 cell with TP5000 charging inside an IP68 flameproof cast-aluminium enclosure",
       "Wired ADXL345 micro-tilt (>2.5 g wake-on-shake), VL53L0X ToF roof convergence, MiCS-5524 CO/VOC, and BME280 sensors",
@@ -105,7 +105,7 @@ export const projects = [
       "PostgreSQL (Automated Backups on Debian/Ubuntu)",
     ],
     description:
-      "Full-stack learning management system for K.E.S. Shroff College with separate admin, teacher and student portals covering attendance, assignments, exams and course material.",
+      "Full-stack institutional learning management system engineered for K.E.S. Shroff College, serving 10,000+ daily learners across dedicated Admin, Faculty, and Student portals. Covers attendance tracking, assignment workflows, online examinations, and course material distribution with role-based access control, real-time notifications, offline PWA support, Redis caching, and automated PostgreSQL backups on Debian/Ubuntu bare metal.",
     highlights: [
       "Built admin, faculty, and student portals with role-based access control, real-time notifications, and offline PWA support for 10,000+ daily learners",
       "Set up automated PostgreSQL backups, Redis caching, and 25 automated tests on Debian/Ubuntu bare metal",
@@ -127,7 +127,7 @@ export const projects = [
       "aircrack-ng / hashcat + NetworkManager Restore",
     ],
     description:
-      "Python auditing suite for authorised wireless penetration tests, taking a target from discovery to handshake capture and offline key recovery from one terminal UI.",
+      "Python wireless security auditing suite built on Kali Linux for authorised penetration testing, orchestrating discovery, handshake capture, and offline key recovery from a single terminal interface. Automates monitor-mode setup and MAC randomisation via ip link, ranks nearby access points from 60-second airodump-ng CSV scans, executes a 3-phase audit loop (bully, reaver, handshake capture) with hashcat/aircrack-ng, and cleanly restores NetworkManager on exit.",
     highlights: [
       "Wrote a 3-phase wireless audit loop (bully, reaver, handshake capture) in Python with live cracking progress",
       "Parsed airodump-ng CSV output into a ranked target table after a 60-second scan",
@@ -160,7 +160,7 @@ export const projects = [
       "V3: Compact Modular Wearable on nRF (In Progress)",
     ],
     description:
-      "Assistive navigation platform for Divyangjan: wearable nodes identify locations and guide users through unfamiliar public spaces — stations, campuses, hospitals and other facilities. Entered at the University of Mumbai Avishkar Research Convention as an undergraduate Engineering & Technology project, with V3 in development as a compact, low-cost modular wearable. Team lead for the project.",
+      "Assistive spatial navigation platform for Divyangjan (persons with disabilities) designed to help users identify locations and navigate unfamiliar public spaces such as railway stations, campuses, and hospitals independently. Led from V1 (ESP32 BLE beacons, RSSI proximity estimation, wearable buzzer alerts) to V2 (ESP32-C3 Mini, LoRa SX127x RFM95 transceivers, VL53L1X time-of-flight distance sensing), with V3 in development on nRF. Won 1st Place at CIIE AI Innovation and reached the Avishkar 2025 Research Convention Finals.",
     highlights: [
       "Won 1st Place at CIIE AI Innovation and reached Avishkar 2025 Finals (Engineering & Technology, Undergraduate)",
       "Built V1 on ESP32 using BLE beacons, RSSI proximity estimation, and wearable buzzer alerts for railway coach detection",
@@ -184,7 +184,7 @@ export const projects = [
       "Optical Camera Reconstruction (Zero Network)",
     ],
     description:
-      "Zero-trust file transfer for air-gapped machines: payloads are compressed, encrypted and serialised into dynamic QR streams, then rebuilt on a second device with no network, Wi-Fi, Bluetooth or cloud.",
+      "Zero-trust optical file transfer system designed for air-gapped machines where Wi-Fi, Bluetooth, USB drives, and cloud relays are unavailable or prohibited. Payloads are compressed in browser memory, encrypted client-side with per-transfer AES-256-GCM keys and CRC32 integrity checks, serialised into a pre-rendered animated QR stream, and reconstructed optically by a second device's camera.",
     highlights: [
       "Built 100% client-side AES-256-GCM encryption with per-transfer keys and CRC32 checks — nothing leaves browser memory",
       "Added chunked, compressed QR streaming with a pre-rendered frame cache for steady optical transfer speed",
@@ -206,7 +206,7 @@ export const projects = [
       "MongoDB Persistent Ticket & Chat Storage",
     ],
     description:
-      "MERN support-desk platform where students raise tickets with image attachments and staff resolve them through role-based worker and admin portals.",
+      "MERN-stack student support-desk platform enabling students to raise tickets with image attachments (up to 3 MB) and staff to resolve them through role-based Worker and Admin portals with completion proof. Hardened with JWT authentication, RBAC, bcrypt password hashing, CSRF checks, Helmet headers, rate limiting, and 15-minute idle logout, plus a Groq/Llama 3.3 assistant with an offline FAQ fallback.",
     highlights: [
       "JWT auth, RBAC, bcrypt hashing, CSRF checks, Helmet headers, rate limiting and 15-minute idle logout",
       "AI chatbot (Groq / Llama 3.3) with an offline FAQ fallback and persistent conversation history",
@@ -230,7 +230,7 @@ export const projects = [
       "Ephemeral Tab Memory (Zero Storage)",
     ],
     description:
-      "Serverless peer-to-peer messenger with AES-256-GCM message encryption, multi-guest rooms and zero persistence.",
+      "Serverless encrypted peer-to-peer messenger built with WebRTC (PeerJS) and the browser Web Crypto API for private, ephemeral rooms with zero server-side persistence. Every message is encrypted end-to-end with AES-256-GCM and a per-message random IV over direct STUN/TURN-traversed data channels, keeping zero localStorage, IndexedDB, or cookie history so closing the tab permanently clears the session.",
     highlights: [
       "Direct WebRTC data channels via PeerJS with STUN/TURN NAT traversal",
       "Per-message random IVs; no localStorage, IndexedDB or cookies — closing the tab destroys history",
@@ -485,6 +485,34 @@ export const certifications = [
   { name: "Ethical Hacker", issuer: "Cisco Networking Academy", status: "pursuing" },
   { name: "Blockchain Programming", issuer: "K.E.S. Shroff College", status: "pursuing" },
   { name: "Generative AI", issuer: "K.E.S. Shroff College", status: "pursuing" },
+];
+
+export const faqItems = [
+  {
+    lang: "EN",
+    q: "Who is Mangalam Gaud and what roles is he looking for?",
+    a: "Mangalam Rajkeshkar Gaud is a final-year B.Sc. IT student in Mumbai (Peak 9.01 SGPA, 8.11 Avg) building full-stack platforms (React, Node.js, PostgreSQL, Redis), Kali/Python security tooling, and ESP32/RP2040 LoRa IoT hardware. He is open to entry-level Software Engineer, Full-Stack, Security, Database, and IoT roles.",
+  },
+  {
+    lang: "EN",
+    q: "What are Mangalam Gaud's flagship engineering projects?",
+    a: "Key projects include Drishtipath (1st Place at CIIE, Avishkar 2025 Finalist assistive wearable), KES LMS (serving 10,000+ daily learners), Stratavex (SIH 2026 SPOC shortlisted Sub-GHz LoRa mine monitoring mesh), and mg-fi (automated Python/Kali wireless auditing suite).",
+  },
+  {
+    lang: "HI",
+    q: "मंगलम गौड़ कौन हैं और वे किस तरह के प्रोजेक्ट्स बनाते हैं?",
+    a: "मंगलम राजकेश्कर गौड़ मुंबई में B.Sc. IT (Peak 9.01 SGPA) के छात्र और सॉफ्टवेयर, सिक्योरिटी व IoT डेवलपर हैं। उन्होंने 10,000+ छात्रों के लिए KES LMS, दृष्टिपथ (CIIE 1st Place) और Stratavex (SIH 2026 SPOC शॉर्टलिस्टेड) जैसे प्रोजेक्ट्स बनाए हैं।",
+  },
+  {
+    lang: "Hinglish",
+    q: "Mangalam Gaud ka resume aur contact kaise milega?",
+    a: "Aap /resume page se role-specific ATS-friendly PDF (General, Security, Full-Stack, IoT, Database) download kar sakte hain, ya /contact page par direct email (manglamgaud@gmail.com) aur WhatsApp chat ke through connect kar sakte hain.",
+  },
+  {
+    lang: "Hinglish",
+    q: "Kya Mangalam internship ya full-time software developer roles ke liye available hain?",
+    a: "Haan, Mangalam Mumbai aur remote Software Developer, Full-Stack Engineer, Cybersecurity Analyst, aur Embedded/IoT roles ke liye immediately available hain.",
+  },
 ];
 
 

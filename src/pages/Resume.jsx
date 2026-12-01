@@ -252,8 +252,8 @@ export default function Resume() {
 
             {includePhoto && (
               <img
-                src="/avatar.png"
-                alt={profile.name}
+                src="/mangalam-gaud.webp"
+                alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
                 className="h-20 w-20 rounded-[4px] border border-[#121210] object-cover shrink-0 print:h-16 print:w-16"
               />
             )}

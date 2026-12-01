@@ -1,6 +1,6 @@
 // Network-first for page navigations (users get new deploys), cache fallback offline.
 // Assets: cache-first with background revalidate (fast, eventually-fresh).
-const CACHE_NAME = "mangalam-portfolio-v3";
+const CACHE_NAME = "mangalam-portfolio-v4";
 const ASSETS = [
   "/",
   "/about",
@@ -14,7 +14,8 @@ const ASSETS = [
   "/favicon.svg",
   "/icon-192.png",
   "/manifest.json",
-  // The resume builders embed this portrait; offline previews need it cached.
+  // The resume builders & profile cards embed this portrait; offline previews need it cached.
+  "/mangalam-gaud.webp",
   "/avatar.png",
 ];
 
