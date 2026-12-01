@@ -271,7 +271,7 @@ export default function Contact() {
         </div>
 
         {/* Right Column: Direct Dispatch Console (5 cols) */}
-        <div data-reveal className="cyber-card flex flex-col p-6 sm:p-8 lg:col-span-5">
+        <div data-reveal className="cyber-card flex flex-col p-6 sm:p-8 lg:col-span-5 lg:self-start">
           <div className="flex items-center justify-between border-b border-[#d5d0c5] pb-4">
             <h2 className="font-display text-lg font-bold text-[#121210]">Direct Dispatch Console</h2>
             <span className="font-mono text-xs text-[#ff3d00] font-semibold">DIRECT INQUIRY</span>
@@ -281,7 +281,7 @@ export default function Contact() {
             Compose your inquiry below — it formats cleanly with your details and opens directly in WhatsApp.
           </p>
 
-          <form onSubmit={handleWhatsAppDispatch} className="mt-6 flex flex-1 flex-col justify-between gap-5">
+          <form onSubmit={handleWhatsAppDispatch} className="mt-6 flex flex-col gap-5">
             <div className="space-y-4">
               <div>
                 <label htmlFor="sender-name" className="block font-mono text-xs uppercase tracking-wider text-[#474741]">
