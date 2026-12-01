@@ -17,7 +17,6 @@ import {
 import { HeroSingularityCanvas } from "@/components/ThreeSceneProvider.jsx";
 import { ResumeDownloadModal } from "@/components/ResumeDownloadModal.jsx";
 import { RotaryEncoder } from "@/components/RotaryEncoder.jsx";
-import { faqItems } from "@/data.js";
 import { usePageChoreography } from "@/lib/motion.js";
 import {
   playClick,
@@ -1053,42 +1052,6 @@ export default function Home() {
       {/* ── SECTION 4: TECHNICAL CREED & EXECUTIVE DOSSIER ── */}
       <section className="scroll-mt-28">
         <TechnicalCreedAndDossier onOpenResume={() => setResumeModalOpen(true)} />
-      </section>
-
-      {/* ── SECTION 5: COMPACT MULTILINGUAL FAQ (EN · हिन्दी · HINGLISH) ── */}
-      <section className="mx-auto w-full max-w-7xl scroll-mt-28">
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#121210] pb-3">
-          <span className="eyebrow">04 // Quick Answers (EN · हिन्दी · Hinglish)</span>
-          <Link
-            to="/about"
-            className="font-mono text-xs font-bold uppercase tracking-wider text-[#ff3d00] hover:text-[#121210]"
-          >
-            Full Profile &rarr;
-          </Link>
-        </div>
-        <div className="space-y-2">
-          {faqItems.map((item) => (
-            <details
-              key={item.q}
-              className="group rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] px-4 py-3 open:border-[#121210]"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-display text-sm font-bold text-[#121210]">
-                <span className="flex items-center gap-2.5">
-                  <span className="rounded-[2px] border border-[#121210] bg-[#e3dec3] px-1.5 py-0.5 font-mono text-[9.5px] font-bold uppercase text-[#121210]">
-                    {item.lang}
-                  </span>
-                  <span>{item.q}</span>
-                </span>
-                <span className="font-mono text-xs text-[#ff3d00] transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-2.5 border-t border-[#d5d0c5] pt-2.5 text-xs leading-relaxed text-[#474741]">
-                {item.a}
-              </p>
-            </details>
-          ))}
-        </div>
       </section>
 
       <ResumeDownloadModal

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { profile, siteUrl, faqItems } from "@/data.js";
+import { profile, siteUrl } from "@/data.js";
 import { buildMeta, isKnownPath } from "@/lib/meta.js";
 
 export function SEOHead({ pathname }) {
@@ -13,7 +13,7 @@ export function SEOHead({ pathname }) {
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
     name: "Mangalam Rajkeshkar Gaud",
-    alternateName: ["Mangalam Gaud", "मंगलम गौड़"],
+    alternateName: ["Mangalam Gaud", "मंगलम गौड़", "mangalam gaud kaun hai"],
     url: siteUrl,
     image: {
       "@type": "ImageObject",
@@ -55,22 +55,7 @@ export function SEOHead({ pathname }) {
     },
   ];
 
-  if (pathname === "/" || pathname === "/about") {
-    schemaGraph.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqItems.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.a,
-        },
-      })),
-    });
-  }
-
-  const jsonLd = JSON.stringify(schemaGraph.length === 1 ? schemaGraph[0] : schemaGraph);
+  const jsonLd = JSON.stringify(schemaGraph);
 
   useEffect(() => {
     document.title = title;

@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { User, Award, HelpCircle } from "lucide-react";
-import { profile, education, participation, certifications, faqItems } from "@/data.js";
+import { User, Award } from "lucide-react";
+import { profile, education, participation, certifications } from "@/data.js";
 import { usePageChoreography } from "@/lib/motion.js";
 
 const PILLARS = [
@@ -148,31 +148,6 @@ export default function About() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Multilingual FAQ (English / Hindi / Hinglish) */}
-      <section data-reveal className="mt-12">
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-t border-[#d5d0c5] pt-8">
-          <div className="flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-[#ff3d00]" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-[#121210]">
-              Common Questions (EN · हिन्दी · Hinglish)
-            </h2>
-          </div>
-          <span className="font-mono text-xs text-[#787770]">Multilingual Quick Answers</span>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {faqItems.map((item) => (
-            <article key={item.q} className="cyber-card p-5">
-              <span className="inline-block rounded-[2px] border border-[#121210] bg-[#e3dec3] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#121210]">
-                {item.lang}
-              </span>
-              <h3 className="mt-2.5 font-display text-sm font-bold text-[#121210]">{item.q}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#474741]">{item.a}</p>
-            </article>
-          ))}
-        </div>
       </section>
     </div>
   );

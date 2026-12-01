@@ -109,13 +109,18 @@ export default function Contact() {
     return `https://wa.me/918591681592?text=${encodeURIComponent(parts.join(" "))}`;
   })();
 
-  const mailtoHref = (() => {
-    const subject = encodeURIComponent(`Engineering Inquiry from ${senderName || "Portfolio Visitor"}`);
-    const body = encodeURIComponent(
-      `Hi Mangalam,\n\n${message || "I reviewed your portfolio on mangalamgaud.vercel.app."}\n\nFrom: ${senderName || "Visitor"}\nContact: ${senderEmail || "Not provided"}`
-    );
-    return `mailto:${profile.email}?subject=${subject}&body=${body}`;
-  })();
+  const mailSubject = `Engineering Inquiry from ${senderName || "Portfolio Visitor"}`;
+  const mailBody = `Hi Mangalam,\n\n${
+    message || "I reviewed your portfolio on mangalamgaud.vercel.app."
+  }\n\nFrom: ${senderName || "Visitor"}\nContact: ${senderEmail || "Not provided"}`;
+
+  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(
+    mailSubject
+  )}&body=${encodeURIComponent(mailBody)}`;
+
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    profile.email
+  )}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
   const downloadPdf = async () => {
     trackResumeDownload("pdf", "general", "direct");
@@ -165,7 +170,6 @@ export default function Contact() {
       throw new Error(data?.message || "FormSubmit delivery unavailable");
     } catch {
       setSentStatus("fallback");
-      window.location.href = mailtoHref;
     } finally {
       setSending(false);
     }
@@ -377,10 +381,19 @@ export default function Contact() {
                 <p>
                   Direct email relay is awaiting activation — send immediately via your email app or WhatsApp:
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={gmailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline font-bold text-[#ff3d00] hover:text-[#121210]"
+                  >
+                    Send via Gmail
+                  </a>
+                  <span>&middot;</span>
                   <a
                     href={mailtoHref}
-                    className="underline font-bold text-[#ff3d00] hover:text-[#121210]"
+                    className="underline font-bold text-[#121210] hover:text-[#ff3d00]"
                   >
                     Open Email App
                   </a>
