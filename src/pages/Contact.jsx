@@ -377,34 +377,32 @@ export default function Contact() {
               </div>
             )}
             {sentStatus === "fallback" && (
-              <div className="space-y-2 rounded-[4px] border border-[#121210] bg-[#ebe8e2] px-3.5 py-3 font-mono text-xs text-[#121210]">
-                <p>
-                  Direct email relay is awaiting activation — send immediately via your email app or WhatsApp:
+              <div className="space-y-2.5 rounded-[4px] border border-[#121210] bg-[#ebe8e2] px-4 py-3 font-mono text-xs text-[#121210]">
+                <p className="font-semibold">
+                  Your message is pre-filled and ready — send directly via:
                 </p>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2">
                   <a
                     href={gmailHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline font-bold text-[#ff3d00] hover:text-[#121210]"
+                    className="btn-signal inline-flex items-center px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider"
                   >
                     Send via Gmail
                   </a>
-                  <span>&middot;</span>
                   <a
                     href={mailtoHref}
-                    className="underline font-bold text-[#121210] hover:text-[#ff3d00]"
+                    className="btn-putty inline-flex items-center px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider"
                   >
-                    Open Email App
+                    Email App
                   </a>
-                  <span>&middot;</span>
                   <a
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline font-bold text-[#121210] hover:text-[#ff3d00]"
+                    className="btn-putty inline-flex items-center px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider"
                   >
-                    Send via WhatsApp
+                    WhatsApp
                   </a>
                 </div>
               </div>
