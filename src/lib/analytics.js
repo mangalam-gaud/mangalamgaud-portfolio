@@ -3,7 +3,6 @@
  */
 
 export const GA_MEASUREMENT_ID = "G-D09HR9DHP2";
-export const GTM_CONTAINER_ID = "GTM-WRGL4PDT";
 
 /**
  * Universal safe event dispatcher to both gtag and dataLayer.
@@ -81,27 +80,6 @@ export function trackResumeDownload(method = "pdf", role = "general", context = 
   });
 }
 
-export function trackResumePreview(kind) {
-  trackEvent("resume_preview_open", {
-    preview_format: kind,
-  });
-}
-
-export function trackResumeAnalysis(role, score, matchedCount) {
-  trackEvent("resume_analysis_computed", {
-    role,
-    match_score: score,
-    matched_skills_count: matchedCount,
-  });
-}
-
-export function trackResumeCopyBrief(role, score) {
-  trackEvent("resume_copy_brief", {
-    role,
-    match_score: score,
-  });
-}
-
 export function trackProjectClick(projectId, projectTitle, linkType) {
   trackEvent("project_interaction", {
     project_id: projectId,
@@ -129,22 +107,9 @@ export function trackContactEmailInitiate(context) {
   });
 }
 
-export function trackModeChange(mode) {
-  trackEvent("discipline_mode_change", {
-    selected_mode: mode,
-  });
-}
-
 export function trackCommandPalette(action, itemOrQuery) {
   trackEvent("command_palette_action", {
     action,
     item_or_query: itemOrQuery || "",
-  });
-}
-
-export function trackBootSequence(action, durationMs = 0) {
-  trackEvent("boot_calibration", {
-    action,
-    duration_ms: durationMs,
   });
 }

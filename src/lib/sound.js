@@ -63,19 +63,6 @@ export function toggleSound() {
   return soundEnabled;
 }
 
-export function setSoundEnabled(val) {
-  soundEnabled = Boolean(val);
-  if (typeof window !== "undefined") {
-    try {
-      window.localStorage?.setItem("mg_sound_enabled", String(soundEnabled));
-    } catch {
-      // Storage unavailable
-    }
-  }
-  notifyListeners();
-  if (soundEnabled) getContext();
-}
-
 /**
  * Crisp physical tactile click (relay micro-switch)
  */

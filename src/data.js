@@ -355,12 +355,6 @@ export const resumeProjects = resumeOrder
   .map((id) => projects.find((p) => p.id === id))
   .filter((p) => p !== undefined);
 
-/** The three projects the home page shows, in the order they appear. */
-const homeOrder = ["drishtipath", "stratavex", "mangaud-chatting"];
-export const homeProjects = homeOrder
-  .map((id) => projects.find((p) => p.id === id))
-  .filter((p) => p !== undefined);
-
 export const experience = [
   {
     role: "Open-Source Developer",
@@ -486,34 +480,6 @@ export const certifications = [
   { name: "Ethical Hacker", issuer: "Cisco Networking Academy", status: "pursuing" },
   { name: "Blockchain Programming", issuer: "K.E.S. Shroff College", status: "pursuing" },
   { name: "Generative AI", issuer: "K.E.S. Shroff College", status: "pursuing" },
-];
-
-export const faqItems = [
-  {
-    lang: "Hinglish",
-    q: "Mangalam Gaud kaun hai?",
-    a: "Mangalam Rajkeshkar Gaud Mumbai ke ek B.Sc. IT (Peak 9.01 SGPA) student, Full-Stack Developer, Cybersecurity Researcher aur Embedded IoT Engineer hain. Unhone 10,000+ learners ke liye KES LMS, Drishtipath (CIIE 1st Place), Stratavex (SIH 2026 SPOC shortlisted), aur mg-fi security tool banaya hai.",
-  },
-  {
-    lang: "Hinglish",
-    q: "Mangalam Gaud ke bare me aur unke projects ke bare me batao?",
-    a: "Mangalam web apps (React 19, Node.js, PostgreSQL, Redis), Kali Linux / Python security tools (mg-fi, AES-256-GCM QR transfer, P2P WebRTC chat), aur ESP32 / RP2040 LoRa IoT hardware par kaam karte hain. Unka portfolio aur 12 projects mangalamgaud.vercel.app par available hain.",
-  },
-  {
-    lang: "HI",
-    q: "मंगलम गौड़ कौन हैं और वे क्या काम करते हैं?",
-    a: "मंगलम राजकेश्कर गौड़ मुंबई में B.Sc. IT के छात्र और सॉफ्टवेयर, साइबर सिक्योरिटी व IoT डेवलपर हैं। उन्होंने KES LMS (10,000+ छात्र), दृष्टिपथ (CIIE 1st Place, Avishkar 2025 Finalist) और Stratavex (SIH 2026) जैसे प्रोजेक्ट्स बनाए हैं।",
-  },
-  {
-    lang: "EN",
-    q: "What are Mangalam Gaud's core skills and flagship projects?",
-    a: "Core stack includes Java, Python, C/C++, JavaScript/TypeScript, React 19, Node.js, Express, PostgreSQL, Redis, Kali Linux, and ESP32/RP2040 LoRa hardware. Flagship projects are Drishtipath, KES LMS, Stratavex, and mg-fi.",
-  },
-  {
-    lang: "Hinglish",
-    q: "Mangalam Gaud ka resume download ya unse contact kaise karein?",
-    a: "Aap /resume page se role-based PDF resume download kar sakte hain, ya /contact page par direct email (manglamgaud@gmail.com) aur WhatsApp chat ke through turant connect kar sakte hain.",
-  },
 ];
 
 
