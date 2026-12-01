@@ -19,7 +19,7 @@ export const staticRoutes = {
   },
   "/projects": {
     title: "Selected Engineering Masterworks | Mangalam Gaud",
-    desc: "Assistive IoT hardware (Drishtipath), KES LMS (10,000+ daily learners), Sub-GHz LoRa mine telemetry (Stratavex), and Python wireless security tooling.",
+    desc: "Assistive IoT hardware (Drishtipath), 3-portal KES LMS, Sub-GHz LoRa mine telemetry (Stratavex), and Python wireless security tooling.",
     type: "CollectionPage",
   },
   "/experience": {

@@ -669,10 +669,10 @@ const FLAGSHIP_SYSTEMS = [
     slug: "kes-lms",
     title: "KES LMS",
     category: "Full-Stack Institutional Platform",
-    badge: "10,000+ Learners",
+    badge: "3 Portals · PWA",
     desc: "Admin, faculty, and student LMS portals for K.E.S. Shroff College with RBAC, Redis, and offline PWA.",
     stats: [
-      { label: "Daily Learners", val: "10,000+" },
+      { label: "Architecture", val: "3 Role Portals" },
       { label: "Verified Suite", val: "25 Tests · PWA" },
     ],
     pipeline: ["React 18 + TS", "Express RBAC", "Redis Cache", "PostgreSQL Backups", "Debian Bare Metal"],
@@ -849,7 +849,7 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
                 <span>
-                  <strong>Production Scale:</strong> KES LMS serving 10,000+ daily learners
+                  <strong>Full-Stack Platform:</strong> 3-portal KES LMS (RBAC, Redis, PostgreSQL, 25 tests)
                 </span>
               </div>
             </div>
@@ -959,7 +959,7 @@ export default function Home() {
             </p>
 
             <p className="max-w-xl font-sans text-base leading-relaxed text-[#474741]">
-              B.Sc. IT developer in Mumbai building KES LMS (10,000+ learners), Python/Kali security tools, and Drishtipath IoT hardware.
+              B.Sc. IT developer in Mumbai building KES LMS (3-portal RBAC &amp; PWA), Python/Kali security tools, and Drishtipath IoT hardware.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -988,10 +988,10 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-4 border-t border-[#d5d0c5] pt-6 sm:grid-cols-4">
               <div>
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
-                  DAILY LEARNERS
+                  KES LMS PORTALS
                 </span>
                 <span className="font-mono text-2xl font-bold text-[#121210]">
-                  10,000+
+                  3 Roles · PWA
                 </span>
               </div>
               <div>

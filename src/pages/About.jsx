@@ -12,7 +12,7 @@ const PILLARS = [
   },
   {
     key: "Distributed Systems",
-    body: "Full-stack platforms built with React 19, Node.js, Express, PostgreSQL, and Redis caching — including KES LMS serving 10,000+ daily learners.",
+    body: "Full-stack platforms built with React, TypeScript, Node.js, Express, PostgreSQL, and Redis caching — including the 3-portal KES LMS with offline PWA.",
   },
   {
     key: "Embedded Systems & IoT",

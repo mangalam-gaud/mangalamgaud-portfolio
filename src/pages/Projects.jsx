@@ -49,7 +49,7 @@ export default function Projects() {
           Selected Engineering Masterworks
         </h1>
         <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
-          Assistive IoT hardware, KES LMS serving 10,000+ daily learners, Sub-GHz LoRa mine telemetry, and Python/Kali security suites.
+          Assistive IoT hardware, 3-portal KES LMS, Sub-GHz LoRa mine telemetry, and Python/Kali security suites.
         </p>
       </header>
 

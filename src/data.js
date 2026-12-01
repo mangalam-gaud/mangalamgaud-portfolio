@@ -18,10 +18,10 @@ export const profile = {
   youtube: "https://www.youtube.com/@mangalam_gaud",
   x: "https://x.com/mangalam_gaud",
   bio:
-    "B.Sc. Information Technology student (Peak 9.01 SGPA) who builds and breaks software across web, Linux and embedded systems. Ships full-stack architectures with React 19, Express, PostgreSQL and Redis (architect of KES LMS serving 10,000+ daily learners), and develops security tooling in Python on Kali/Ubuntu — wireless auditing, encrypted air-gapped file transfer and peer-to-peer messaging. Lead developer of Drishtipath, an assistive spatial perception system for Divyangjan recognized at CIIE (1st Place) and the Avishkar Research Convention.",
+    "B.Sc. Information Technology student (Peak 9.01 SGPA) who builds and breaks software across web, Linux and embedded systems. Ships full-stack architectures with React, TypeScript, Express, PostgreSQL and Redis (architect of KES LMS with 3 role portals and offline PWA), and develops security tooling in Python on Kali/Ubuntu — wireless auditing, encrypted air-gapped file transfer and peer-to-peer messaging. Lead developer of Drishtipath, an assistive spatial perception system for Divyangjan recognized at CIIE (1st Place) and the Avishkar Research Convention.",
   /** Two-line version for the resume header — plain, human, grounded facts. */
   resumeSummary:
-    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the KES LMS platform serving 10,000+ daily learners and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
+    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the 3-portal KES LMS platform (RBAC, Redis, PostgreSQL, 25 automated tests) and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
 };
 
 export const skills = [
@@ -106,9 +106,9 @@ export const projects = [
       "PostgreSQL (Automated Backups on Debian/Ubuntu)",
     ],
     description:
-      "Full-stack institutional learning management system engineered for K.E.S. Shroff College, serving 10,000+ daily learners across dedicated Admin, Faculty, and Student portals. Covers attendance tracking, assignment workflows, online examinations, and course material distribution with role-based access control, real-time notifications, offline PWA support, Redis caching, and automated PostgreSQL backups on Debian/Ubuntu bare metal.",
+      "Full-stack institutional learning management system engineered for K.E.S. Shroff College across dedicated Admin, Faculty, and Student portals. Covers attendance tracking, assignment workflows, online examinations, and course material distribution with role-based access control, real-time notifications, offline PWA support, Redis caching, and automated PostgreSQL backups on Debian/Ubuntu bare metal.",
     highlights: [
-      "Built admin, faculty, and student portals with role-based access control, real-time notifications, and offline PWA support for 10,000+ daily learners",
+      "Built admin, faculty, and student portals with role-based access control, real-time notifications, and offline PWA support",
       "Set up automated PostgreSQL backups, Redis caching, and 25 automated tests on Debian/Ubuntu bare metal",
     ],
   },

@@ -20,15 +20,15 @@ export const ROLE_PROJECT_IDS = {
 
 export const ROLE_SUMMARIES = {
   general:
-    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the KES LMS platform serving 10,000+ daily learners and led Drishtipath hardware to 1st Place at CIIE AI Innovation.",
+    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the 3-portal KES LMS platform (RBAC, Redis, PostgreSQL, 25 automated tests) and led Drishtipath hardware to 1st Place at CIIE AI Innovation.",
   security:
     "Final-year B.Sc. IT student and open-source security developer (Kali Linux, Python, AES-256-GCM, WebRTC, JWT/RBAC). Built mg-fi (automated 802.11 wireless auditing suite), 100% client-side encrypted QR file transfer, and zero-storage P2P chat.",
   fullstack:
-    "Final-year B.Sc. IT student and full-stack developer (React 19, Node.js, Express, PostgreSQL, Redis, MySQL). Built the KES LMS platform serving 10,000+ daily learners with RBAC, offline PWA support, and automated backups.",
+    "Final-year B.Sc. IT student and full-stack developer (React, TypeScript, Node.js, Express, PostgreSQL, Redis, MySQL). Built the 3-portal KES LMS platform with RBAC, offline PWA support, 25 automated tests, and automated PostgreSQL backups.",
   iot:
     "Final-year B.Sc. IT student and embedded hardware lead (ESP32, RP2040, Sub-GHz LoRa SX1276, VL53L0X/L1X ToF). Built Drishtipath assistive wearable (1st Place CIIE, Avishkar 2025 Finalist) and Stratavex subterranean LoRa mine mesh (SIH 2026 — SIH26025, SPOC Shortlisted).",
   database:
-    "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Redis, MySQL, MongoDB, Oracle SQL). Built high-concurrency data layers for KES LMS (10,000+ daily users) and Stratavex spatial mine telemetry.",
+    "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Redis, MySQL, MongoDB, Oracle SQL). Built data layers and automated backups for KES LMS (3 portals) and Stratavex spatial mine telemetry.",
 };
 
 export const ROLE_SKILL_ORDER = {
@@ -50,7 +50,7 @@ export const ROLE_METADATA = {
   },
   fullstack: {
     label: "Full-Stack & Cloud Architecture",
-    subtitle: "React 19, Node.js, PostgreSQL, Redis & high concurrency (10k+ users)",
+    subtitle: "React, TypeScript, Node.js, PostgreSQL, Redis & offline PWA",
   },
   iot: {
     label: "IoT & Embedded Robotics",
