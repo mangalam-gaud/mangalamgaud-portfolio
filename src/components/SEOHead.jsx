@@ -8,27 +8,50 @@ export function SEOHead({ pathname }) {
   const { title, desc, type, image, imageWidth, imageHeight } = buildMeta(pathname);
   const isKnownRoute = isKnownPath(pathname);
 
+  const personEntity = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${siteUrl}/#person`,
+    name: "Mangalam Rajkeshkar Gaud",
+    alternateName: ["Mangalam Gaud", "मंगलम गौड़"],
+    url: siteUrl,
+    image: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/mangalam-gaud.webp`,
+      width: 600,
+      height: 600,
+    },
+    sameAs: [profile.github, profile.linkedin, profile.instagram, profile.x],
+    jobTitle: "Software Engineer & Security Researcher",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "K.E.S. Shroff College",
+    },
+    knowsAbout: [
+      "Java", "Python", "C", "C++", "JavaScript", "SQL",
+      "React", "Node.js", "Express.js", "PostgreSQL", "Redis",
+      "AWS", "Linux", "ESP32", "LoRa", "Cybersecurity",
+    ],
+  };
+
   const schemaGraph = [
+    personEntity,
     {
       "@context": "https://schema.org",
       "@type": type,
-      name: "Mangalam Rajkeshkar Gaud",
-      title,
+      name: title,
       description: desc,
       url: `${siteUrl}${pathname}`,
       image: `${siteUrl}/mangalam-gaud.webp`,
       primaryImageOfPage: image,
-      sameAs: [profile.github, profile.linkedin, profile.instagram, profile.x],
-      jobTitle: "Software Engineer & Security Researcher",
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "K.E.S. Shroff College",
-      },
-      knowsAbout: [
-        "Java", "Python", "C", "C++", "JavaScript", "SQL",
-        "React", "Node.js", "Express.js", "PostgreSQL", "Redis",
-        "AWS", "Linux", "ESP32", "LoRa", "Cybersecurity",
-      ],
+      mainEntity: { "@id": `${siteUrl}/#person` },
+      author: { "@id": `${siteUrl}/#person` },
     },
   ];
 

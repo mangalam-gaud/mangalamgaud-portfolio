@@ -311,6 +311,7 @@ export default function Contact() {
           </p>
 
           <form onSubmit={handleTransmit} className="mt-6 flex flex-1 flex-col justify-between gap-5">
+            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <div className="space-y-4">
               <div>
                 <label htmlFor="sender-name" className="block font-mono text-xs uppercase tracking-wider text-[#474741]">
@@ -320,6 +321,7 @@ export default function Contact() {
                   id="sender-name"
                   type="text"
                   required
+                  maxLength={100}
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   placeholder="e.g. Elena Rostova / Acme Systems"
@@ -335,6 +337,7 @@ export default function Contact() {
                   id="sender-email"
                   type="email"
                   required
+                  maxLength={150}
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
                   placeholder="name@company.com"
@@ -349,6 +352,7 @@ export default function Contact() {
                 <textarea
                   id="message"
                   required
+                  maxLength={2000}
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
