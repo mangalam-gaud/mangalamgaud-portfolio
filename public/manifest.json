@@ -2,6 +2,7 @@
   "name": "Mangalam Gaud — Software Engineer Portfolio",
   "short_name": "Mangalam Gaud",
   "description": "B.Sc. IT student in Mumbai building security tooling, full-stack systems and IoT prototypes.",
+  "id": "/",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f2efe9",

@@ -69,7 +69,7 @@ export const projects = [
     subtitle: "Wireless Mine Strata Monitoring & Early Warning",
     stack: ["RP2040", "LoRa 865 MHz", "ADXL345", "VL53L0X", "Raspberry Pi 5", "PostGIS"],
     image: "/projects/stratavex.jpg",
-    facts: "Team ID 165443 · RP2040 + Sub-GHz LoRa",
+    facts: "SIH 2026 · RP2040 + Sub-GHz LoRa",
     link: "https://github.com/mangalam-gaud/Stratavex",
     demo: "https://coal-crushers.vercel.app/",
     video: "https://youtu.be/h-IpWhzkaA0?si=ByJxhbbn3g6pUzAg",
@@ -81,7 +81,7 @@ export const projects = [
       "PostgreSQL / PostGIS Dashboard",
     ],
     description:
-      "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions under Smart India Hackathon 2026 (problem statement SIH26025, Team Coal Crushers — Team ID 165443). Roof-anchored RP2040 nodes monitor strata convergence, micro-tilt, CO/VOC gas venting, and temperature/humidity, transmitting over Sub-GHz 865–867 MHz LoRa to a Raspberry Pi 5 section gateway. The gateway scores risk locally with zero cloud dependency to trigger a physical 12 V evacuation siren, while persisting telemetry in SQLite and syncing to a PostgreSQL/PostGIS compliance dashboard.",
+      "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions under Smart India Hackathon 2026 (problem statement SIH26025, Team Coal Crushers). Roof-anchored RP2040 nodes monitor strata convergence, micro-tilt, CO/VOC gas venting, and temperature/humidity, transmitting over Sub-GHz 865–867 MHz LoRa to a Raspberry Pi 5 section gateway. The gateway scores risk locally with zero cloud dependency to trigger a physical 12 V evacuation siren, while persisting telemetry in SQLite and syncing to a PostgreSQL/PostGIS compliance dashboard.",
     highlights: [
       "Built an RP2040 edge node drawing 15–40 mA on a 3.2 V LiFePO4 cell with TP5000 charging inside an IP68 flameproof cast-aluminium enclosure",
       "Wired ADXL345 micro-tilt (>2.5 g wake-on-shake), VL53L0X ToF roof convergence, MiCS-5524 CO/VOC, and BME280 sensors",
@@ -374,7 +374,7 @@ export const experience = [
     org: "Coal Crushers — Smart India Hackathon 2026",
     period: "2026 – Present",
     description:
-      "Lead team Coal Crushers (Team ID 165443) for Smart India Hackathon 2026 (SIH26025), building Stratavex: an underground mine strata monitoring platform using Sub-GHz LoRa sensors and local ML risk scoring. Shortlisted in the SPOC round; idea submitted and awaiting results.",
+      "Lead team Coal Crushers for Smart India Hackathon 2026 (SIH26025), building Stratavex: an underground mine strata monitoring platform using Sub-GHz LoRa sensors and local ML risk scoring. Shortlisted in the SPOC round; idea submitted and awaiting results.",
   },
   {
     role: "Technical & Academic Tutor",

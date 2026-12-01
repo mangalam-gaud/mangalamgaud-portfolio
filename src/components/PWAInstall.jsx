@@ -5,7 +5,20 @@ import { X, Download } from "lucide-react";
 
 export function PWAInstall() {
   const [deferredEvent, setDeferredEvent] = useState(null);
-  const [isInstalled, setIsInstalled] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return (
+      window.matchMedia?.("(display-mode: standalone)")?.matches ||
+      window.navigator?.standalone === true
+    );
+  });
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return window.sessionStorage?.getItem("mg_pwa_dismissed") === "1";
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (e) => {
@@ -32,7 +45,17 @@ export function PWAInstall() {
     setDeferredEvent(null);
   };
 
-  if (isInstalled || !deferredEvent) return null;
+  const dismiss = () => {
+    try {
+      window.sessionStorage?.setItem("mg_pwa_dismissed", "1");
+    } catch {
+      // Ignore storage error
+    }
+    setDismissed(true);
+    setDeferredEvent(null);
+  };
+
+  if (isInstalled || dismissed || !deferredEvent) return null;
 
   return (
     <div
@@ -54,7 +77,7 @@ export function PWAInstall() {
         </button>
         <button
           type="button"
-          onClick={() => setDeferredEvent(null)}
+          onClick={dismiss}
           aria-label="Dismiss banner"
           className="rounded p-1 text-[#474741] hover:text-[#121210]"
         >

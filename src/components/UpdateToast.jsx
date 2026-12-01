@@ -1,16 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function UpdateToast() {
   const [updateReady, setUpdateReady] = useState(false);
+  const [updating, setUpdating] = useState(false);
+  const regRef = useRef(null);
 
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
     let cancelled = false;
+    let reloading = false;
+
+    const onControllerChange = () => {
+      if (reloading) return;
+      reloading = true;
+      window.location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
     navigator.serviceWorker.getRegistration?.().then((reg) => {
       if (cancelled || !reg) return;
+      regRef.current = reg;
       const announce = () => {
         if (reg.waiting && navigator.serviceWorker.controller) setUpdateReady(true);
       };
@@ -27,10 +38,23 @@ export function UpdateToast() {
 
     return () => {
       cancelled = true;
+      navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
     };
   }, []);
 
   if (!updateReady) return null;
+
+  const applyUpdate = () => {
+    setUpdating(true);
+    const waiting = regRef.current?.waiting;
+    if (waiting) {
+      waiting.postMessage({ type: "SKIP_WAITING" });
+      // Fallback reload if controllerchange does not fire within 1.2s
+      setTimeout(() => window.location.reload(), 1200);
+    } else {
+      window.location.reload();
+    }
+  };
 
   return (
     <div
@@ -41,10 +65,11 @@ export function UpdateToast() {
       <span className="font-mono text-xs font-bold text-[#121210]">A new update is available.</span>
       <button
         type="button"
-        onClick={() => window.location.reload()}
-        className="btn-signal inline-flex min-h-8 items-center px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider"
+        onClick={applyUpdate}
+        disabled={updating}
+        className="btn-signal inline-flex min-h-8 items-center px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider disabled:opacity-60"
       >
-        Update
+        {updating ? "Updating..." : "Update"}
       </button>
     </div>
   );

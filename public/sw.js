@@ -1,6 +1,6 @@
 // Network-first for page navigations (users get new deploys), cache fallback offline.
 // Assets: cache-first with background revalidate (fast, eventually-fresh).
-const CACHE_NAME = "mangalam-portfolio-v4";
+const CACHE_NAME = "mangalam-portfolio-v5";
 const ASSETS = [
   "/",
   "/about",
@@ -13,6 +13,7 @@ const ASSETS = [
   "/favicon.ico",
   "/favicon.svg",
   "/icon-192.png",
+  "/icon-512.png",
   "/manifest.json",
   // The resume builders & profile cards embed this portrait; offline previews need it cached.
   "/mangalam-gaud.webp",
@@ -21,6 +22,12 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {

@@ -683,7 +683,7 @@ const FLAGSHIP_SYSTEMS = [
     slug: "stratavex",
     title: "Stratavex",
     category: "Sub-GHz LoRa · Underground Mine IoT",
-    badge: "SIH26025 · 165443",
+    badge: "SIH 2026 · SPOC",
     desc: "Sub-GHz LoRa mine strata monitoring mesh with RP2040 edge nodes and a Raspberry Pi 5 local siren gateway.",
     stats: [
       { label: "ISM Band", val: "865–867 MHz" },
