@@ -6,7 +6,6 @@ import {
   Phone,
   ArrowUpRight,
   Download,
-  Send,
   ShieldCheck,
   FileText,
   Copy,
@@ -15,10 +14,13 @@ import {
 } from "lucide-react";
 import { profile, education, certifications } from "@/data.js";
 import { usePageChoreography } from "@/lib/motion.js";
-import { trackContactClick, trackContactEmailInitiate, trackResumeDownload } from "@/lib/analytics.js";
+import { trackContactClick, trackResumeDownload } from "@/lib/analytics.js";
 
-const DEFAULT_WA_TEXT =
-  "Hi Mangalam, I reviewed your portfolio on mangalamgaud.vercel.app and would like to discuss an opportunity.";
+const DEFAULT_WA_TEXT = [
+  "*Portfolio Inquiry — mangalamgaud.vercel.app*",
+  "",
+  "Hi Mangalam, I reviewed your portfolio and would like to connect regarding an opportunity.",
+].join("\n");
 
 const CHANNELS = [
   {
@@ -85,8 +87,7 @@ export default function Contact() {
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
   const [downloading, setDownloading] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [sentStatus, setSentStatus] = useState("idle"); // idle | sent | fallback
+  const [dispatched, setDispatched] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   usePageChoreography(scopeRef);
@@ -97,30 +98,23 @@ export default function Contact() {
     : "8.11";
 
   const whatsappHref = (() => {
-    const parts = [];
-    if (senderName.trim()) parts.push(`Hi Mangalam, I'm ${senderName.trim()}.`);
-    else parts.push("Hi Mangalam,");
-    if (message.trim()) {
-      parts.push(message.trim());
-    } else {
-      parts.push("I reviewed your portfolio on mangalamgaud.vercel.app and would like to discuss an opportunity.");
+    const lines = [
+      "*Portfolio Inquiry — mangalamgaud.vercel.app*",
+      "",
+      `*Name / Organization:* ${senderName.trim() || "Portfolio Visitor"}`,
+    ];
+    if (senderEmail.trim()) {
+      lines.push(`*Email:* ${senderEmail.trim()}`);
     }
-    if (senderEmail.trim()) parts.push(`Reply-to: ${senderEmail.trim()}`);
-    return `https://wa.me/918591681592?text=${encodeURIComponent(parts.join(" "))}`;
+    lines.push(
+      "",
+      "*Message:*",
+      message.trim() || "Hi Mangalam, I reviewed your portfolio and would like to discuss an opportunity.",
+      "",
+      "— Sent via Mangalam Gaud Portfolio"
+    );
+    return `https://wa.me/918591681592?text=${encodeURIComponent(lines.join("\n"))}`;
   })();
-
-  const mailSubject = `Engineering Inquiry from ${senderName || "Portfolio Visitor"}`;
-  const mailBody = `Hi Mangalam,\n\n${
-    message || "I reviewed your portfolio on mangalamgaud.vercel.app."
-  }\n\nFrom: ${senderName || "Visitor"}\nContact: ${senderEmail || "Not provided"}`;
-
-  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(
-    mailSubject
-  )}&body=${encodeURIComponent(mailBody)}`;
-
-  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-    profile.email
-  )}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
   const downloadPdf = async () => {
     trackResumeDownload("pdf", "general", "direct");
@@ -136,43 +130,11 @@ export default function Contact() {
     }
   };
 
-  const handleTransmit = async (e) => {
+  const handleWhatsAppDispatch = (e) => {
     e.preventDefault();
-    trackContactEmailInitiate("contact_page");
-    setSending(true);
-    setSentStatus("idle");
-
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: senderName || "Portfolio Visitor",
-          email: senderEmail,
-          message,
-          _subject: `Portfolio Inquiry from ${senderName || "Visitor"}`,
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
-
-      const data = await res.json().catch(() => null);
-      if (res.ok && (data?.success === "true" || data?.success === true)) {
-        setSentStatus("sent");
-        setSenderName("");
-        setSenderEmail("");
-        setMessage("");
-        return;
-      }
-      throw new Error(data?.message || "FormSubmit delivery unavailable");
-    } catch {
-      setSentStatus("fallback");
-    } finally {
-      setSending(false);
-    }
+    trackContactClick("WhatsApp Form", profile.phone);
+    window.open(whatsappHref, "_blank", "noopener,noreferrer");
+    setDispatched(true);
   };
 
   const handleCopyEmail = async () => {
@@ -316,11 +278,10 @@ export default function Contact() {
           </div>
 
           <p className="mt-4 text-sm leading-relaxed text-[#474741]">
-            Send a direct message regarding full-time opportunities, team roles, or project collaborations.
+            Compose your inquiry below — it formats cleanly with your details and opens directly in WhatsApp.
           </p>
 
-          <form onSubmit={handleTransmit} className="mt-6 flex flex-1 flex-col justify-between gap-5">
-            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+          <form onSubmit={handleWhatsAppDispatch} className="mt-6 flex flex-1 flex-col justify-between gap-5">
             <div className="space-y-4">
               <div>
                 <label htmlFor="sender-name" className="block font-mono text-xs uppercase tracking-wider text-[#474741]">
@@ -340,12 +301,11 @@ export default function Contact() {
 
               <div>
                 <label htmlFor="sender-email" className="block font-mono text-xs uppercase tracking-wider text-[#474741]">
-                  Return Communication Email
+                  Return Email (Optional)
                 </label>
                 <input
                   id="sender-email"
                   type="email"
-                  required
                   maxLength={150}
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
@@ -371,62 +331,29 @@ export default function Contact() {
               </div>
             </div>
 
-            {sentStatus === "sent" && (
+            {dispatched && (
               <div className="rounded-[4px] border border-[#121210] bg-[#e3dec3] px-3.5 py-2.5 font-mono text-xs font-bold text-[#121210]">
-                ● Inquiry transmitted directly to {profile.email}. Thank you for reaching out.
-              </div>
-            )}
-            {sentStatus === "fallback" && (
-              <div className="space-y-2.5 rounded-[4px] border border-[#121210] bg-[#ebe8e2] px-4 py-3 font-mono text-xs text-[#121210]">
-                <p className="font-semibold">
-                  Your message is pre-filled and ready — send directly via:
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href={gmailHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-signal inline-flex items-center px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider"
-                  >
-                    Send via Gmail
-                  </a>
-                  <a
-                    href={mailtoHref}
-                    className="btn-putty inline-flex items-center px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider"
-                  >
-                    Email App
-                  </a>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-putty inline-flex items-center px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider"
-                  >
-                    WhatsApp
-                  </a>
-                </div>
+                ● Formatted WhatsApp message opened. You can also{" "}
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline text-[#ff3d00]"
+                >
+                  reopen WhatsApp
+                </a>
+                .
               </div>
             )}
 
             <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap">
               <button
                 type="submit"
-                disabled={sending}
-                className="inline-flex flex-1 min-h-11 items-center justify-center gap-2 btn-signal px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider disabled:opacity-50"
+                className="inline-flex flex-1 min-h-11 items-center justify-center gap-2 btn-signal px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider"
               >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                <span>{sending ? "Sending..." : "Send Inquiry"}</span>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Send via WhatsApp</span>
               </button>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackContactClick("WhatsApp Console", profile.phone)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 btn-putty px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider"
-              >
-                <MessageCircle className="h-4 w-4 text-[#ff3d00]" aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
