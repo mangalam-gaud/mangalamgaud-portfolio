@@ -214,7 +214,7 @@ function PortfolioShell() {
         <SkipToContent />
         <div className="hardware-bar mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
           <NavLink to="/" className="group flex min-w-0 shrink items-center gap-2.5 sm:gap-3">
-            <img src="/logo.svg" alt="MG" width={32} height={32} className="h-8 w-8 shrink-0 rounded-[4px] border border-[#121210]" />
+            <img src="/logo.svg?v=5" alt="MG" width={32} height={32} className="h-8 w-8 shrink-0 rounded-[4px] border border-[#121210]" />
             <div className="flex min-w-0 flex-col">
               <span className="truncate font-display text-sm font-bold tracking-tight text-[#121210]">
                 Mangalam Gaud
@@ -332,7 +332,7 @@ function PortfolioShell() {
       <footer className="relative z-10 border-t border-[#d5d0c5] bg-[#ebe8e2] pb-24 pt-8 sm:pb-12">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-5 sm:flex-row sm:items-center sm:px-8">
           <div className="flex items-center gap-3">
-            <img src="/logo.svg" alt="MG" width={24} height={24} className="h-6 w-6 rounded-[3px] border border-[#121210]" />
+            <img src="/logo.svg?v=5" alt="MG" width={24} height={24} className="h-6 w-6 rounded-[3px] border border-[#121210]" />
             <div>
               <p className="font-display text-sm font-bold text-[#121210]">Mangalam Rajkeshkar Gaud</p>
               <p className="font-mono text-xs text-[#474741] mt-0.5">

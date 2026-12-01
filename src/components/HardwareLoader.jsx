@@ -93,7 +93,7 @@ export function HardwareLoader() {
         {/* Precision MG Machined Badge */}
         <div className="relative flex h-24 w-24 items-center justify-center rounded-[10px] border-2 border-[#121210] bg-[#161513] shadow-[0_4px_0_#121210]">
           <img
-            src="/logo.svg"
+            src="/logo.svg?v=5"
             alt="MG Monogram"
             className="h-20 w-20 transition-transform duration-300"
             style={{
