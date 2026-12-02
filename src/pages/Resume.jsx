@@ -64,7 +64,7 @@ export default function Resume() {
       `https://mangalamgaud.pages.dev | ${profile.github} | ${profile.linkedin}`,
       "",
       "PROFESSIONAL SUMMARY",
-      profile.resumeSummary,
+      ROLE_SUMMARIES[roleFocus] || profile.resumeSummary,
       "",
       `TECHNICAL SKILLS (${roleFocus.toUpperCase()} FOCUS)`,
       ...orderedSkills.map((g) => `${g.category}: ${g.items.join(", ")}`),
@@ -246,7 +246,7 @@ export default function Resume() {
                   rel="noopener noreferrer"
                   className="underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00]"
                 >
-                  linkedin.com/in/mangalam-gaud
+                  linkedin.com/in/mangalam-gaud-86a7ba31a
                 </a>
               </div>
             </div>
