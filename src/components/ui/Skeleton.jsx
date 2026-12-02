@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Full-page architectural chassis skeleton shown during route chunk loading.
@@ -45,8 +45,16 @@ export function SmartImage({
   wrapperClassName = "",
   loading = "lazy",
 }) {
+  const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
 
   return (
     <div
@@ -56,7 +64,7 @@ export function SmartImage({
       {!loaded && !failed && (
         <div
           aria-hidden="true"
-          className="skeleton-shimmer absolute inset-0 z-0 h-full w-full"
+          className="skeleton-shimmer pointer-events-none absolute inset-0 z-0 h-full w-full"
         />
       )}
 
@@ -66,6 +74,7 @@ export function SmartImage({
         </div>
       ) : (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           width={width}
@@ -74,8 +83,8 @@ export function SmartImage({
           decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className={`h-full w-full object-cover transition-opacity duration-500 ${
-            loaded ? "opacity-100" : "opacity-0"
+          className={`relative z-10 h-full w-full object-cover transition-opacity duration-300 ${
+            loaded ? "opacity-100" : "opacity-95"
           } ${className}`}
         />
       )}

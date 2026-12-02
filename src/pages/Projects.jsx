@@ -107,7 +107,7 @@ export default function Projects() {
                   alt={p.title}
                   width={640}
                   height={360}
-                  className="grayscale contrast-115 mix-blend-multiply transition-all duration-300 group-hover:grayscale-0 group-hover:mix-blend-normal group-hover:scale-105"
+                  className="transition-transform duration-300 group-hover:scale-105"
                 />
                 {p.featured && (
                   <span className="absolute left-2.5 top-2.5 rounded-[2px] border border-[#121210] bg-[#ff3d00] px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-white">

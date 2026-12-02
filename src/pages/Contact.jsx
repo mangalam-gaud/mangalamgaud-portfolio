@@ -185,9 +185,9 @@ export default function Contact() {
               <img
                 src="/mangalam-gaud.webp"
                 alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
-                width={64}
-                height={64}
-                className="h-16 w-16 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"
+                width={80}
+                height={80}
+                className="h-20 w-20 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
               />
               <div>
                 <h2 className="font-display text-2xl font-bold text-[#121210]">

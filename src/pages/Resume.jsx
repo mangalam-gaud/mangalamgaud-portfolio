@@ -254,7 +254,7 @@ export default function Resume() {
               <img
                 src="/mangalam-gaud.webp"
                 alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
-                className="h-20 w-20 rounded-[4px] border border-[#121210] object-cover shrink-0 print:h-16 print:w-16"
+                className="h-20 w-20 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shrink-0 print:h-16 print:w-16"
               />
             )}
           </div>

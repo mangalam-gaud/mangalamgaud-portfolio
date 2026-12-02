@@ -820,7 +820,7 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
                 alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
                 width={64}
                 height={64}
-                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"
+                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
               />
               <div>
                 <span className="eyebrow">03 // Technical Creed &amp; Dossier</span>
@@ -938,9 +938,9 @@ export default function Home() {
               <img
                 src="/mangalam-gaud.webp"
                 alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
-                width={44}
-                height={44}
-                className="h-11 w-11 shrink-0 rounded-[4px] border border-[#121210] object-cover shadow-[0_2px_0_#121210]"
+                width={64}
+                height={64}
+                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
               />
               <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210]">
                 <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
