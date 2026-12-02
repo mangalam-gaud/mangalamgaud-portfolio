@@ -113,7 +113,7 @@ export default function Resume() {
   };
 
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-4xl px-4 pb-28 pt-28 sm:px-6 lg:pt-32">
+    <div className="mx-auto min-h-dvh w-full min-w-0 max-w-4xl overflow-x-hidden px-4 pb-28 pt-28 sm:px-6 lg:pt-32">
       {/* Top Controls Bar (Hidden during print) */}
       <div className="print:hidden mb-6 space-y-3 rounded-[4px] border border-[#121210] bg-[#f6f3ed] p-4 shadow-[0_2px_0_#121210]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5d0c5] pb-3">
@@ -209,7 +209,7 @@ export default function Resume() {
       </div>
 
       {/* The Printable ATS Document Sheet */}
-      <article className="rounded-[4px] border border-[#121210] bg-white text-zinc-900 p-6 sm:p-10 md:p-12 shadow-[0_4px_0_#121210] break-words print:border-none print:p-0 print:shadow-none print:bg-transparent">
+      <article className="min-w-0 max-w-full overflow-hidden rounded-[4px] border border-[#121210] bg-white text-zinc-900 p-5 sm:p-10 md:p-12 shadow-[0_4px_0_#121210] break-words print:border-none print:p-0 print:shadow-none print:bg-transparent">
         {/* Header */}
         <header className="border-b-2 border-[#121210] pb-4">
           <div className="flex items-start justify-between gap-4">

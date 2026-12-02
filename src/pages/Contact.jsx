@@ -228,7 +228,7 @@ export default function Contact() {
                     Mangalam-Gaud-Resume.pdf
                   </h3>
                   <p className="font-mono text-xs text-[#474741]">
-                    Official Executive Résumé • {certifications.length} Verified Certifications
+                    Official Executive Résumé &bull; {certifications.filter((c) => c.showInResume !== false).length} Technical Certifications
                   </p>
                 </div>
               </div>
