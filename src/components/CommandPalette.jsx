@@ -149,7 +149,7 @@ export function CommandPalette({ open, onClose }) {
 
         <div className="flex items-center justify-between border-t border-[#d5d0c5] bg-[#ebe8e2] px-4 py-2.5 text-[11px] text-[#787770] font-mono">
           <span>Navigate with ↑↓ • Select with ↵</span>
-          <span>mangalamgaud.vercel.app</span>
+          <span>mangalamgaud.pages.dev</span>
         </div>
       </div>
     </div>

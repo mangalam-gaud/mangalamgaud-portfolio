@@ -17,7 +17,7 @@ import { usePageChoreography } from "@/lib/motion.js";
 import { trackContactClick, trackResumeDownload } from "@/lib/analytics.js";
 
 const DEFAULT_WA_TEXT = [
-  "*Portfolio Inquiry — mangalamgaud.vercel.app*",
+  "*Portfolio Inquiry — mangalamgaud.pages.dev*",
   "",
   "Hi Mangalam, I reviewed your portfolio and would like to connect regarding an opportunity.",
 ].join("\n");
@@ -99,7 +99,7 @@ export default function Contact() {
 
   const whatsappHref = (() => {
     const lines = [
-      "*Portfolio Inquiry — mangalamgaud.vercel.app*",
+      "*Portfolio Inquiry — mangalamgaud.pages.dev*",
       "",
       `*Name / Organization:* ${senderName.trim() || "Portfolio Visitor"}`,
     ];

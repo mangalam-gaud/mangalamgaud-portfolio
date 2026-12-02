@@ -71,7 +71,7 @@ export default function About() {
             {[
               profile.location,
               ...(latest ? [`B.Sc. IT ${latest.label.replace("Semester", "Sem")} SGPA ${latest.sgpa.toFixed(2)}/10`] : []),
-              "mangalamgaud.vercel.app",
+              "mangalamgaud.pages.dev",
             ].map((chip) => (
               <span
                 key={chip}

@@ -169,10 +169,10 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = fa
   doc.text(contact, M, y);
   y += contact.length * 9.4;
 
-  const siteLabel = "mangalamgaud.vercel.app";
+  const siteLabel = "mangalamgaud.pages.dev";
   const sep = "  |  ";
   const ghLabel = "github.com/mangalam-gaud";
-  doc.textWithLink(siteLabel, M, y, { url: "https://mangalamgaud.vercel.app" });
+  doc.textWithLink(siteLabel, M, y, { url: "https://mangalamgaud.pages.dev" });
   const x1 = M + doc.getTextWidth(siteLabel);
   doc.text(sep, x1, y);
   const x2 = x1 + doc.getTextWidth(sep);
@@ -300,7 +300,7 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = fa
     title: `${profile.name} — Resume (${roleFocus})`,
     author: profile.name,
     subject: `Curriculum Vitae — ${roleFocus.toUpperCase()} Focus`,
-    creator: "mangalamgaud.vercel.app",
+    creator: "mangalamgaud.pages.dev",
   });
 
   return doc;
