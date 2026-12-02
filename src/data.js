@@ -13,7 +13,7 @@ export const profile = {
   phone: "+91 8591681592",
   email: "manglamgaud@gmail.com",
   github: "https://github.com/mangalam-gaud",
-  linkedin: "https://www.linkedin.com/in/mangalam-gaud-86a7ba31a",
+  linkedin: "https://www.linkedin.com/in/mangalam-gaud",
   instagram: "https://www.instagram.com/mangalam_gaud/",
   youtube: "https://www.youtube.com/@mangalam_gaud",
   x: "https://x.com/mangalam_gaud",

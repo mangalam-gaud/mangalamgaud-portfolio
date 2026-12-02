@@ -246,7 +246,7 @@ export default function Resume() {
                   rel="noopener noreferrer"
                   className="underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00]"
                 >
-                  linkedin.com/in/mangalam-gaud-86a7ba31a
+                  linkedin.com/in/mangalam-gaud
                 </a>
               </div>
             </div>
