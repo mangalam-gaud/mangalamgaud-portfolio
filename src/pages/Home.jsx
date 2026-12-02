@@ -15,7 +15,6 @@ import {
   Zap,
 } from "lucide-react";
 import { HeroSingularityCanvas } from "@/components/ThreeSceneProvider.jsx";
-import { ResumeDownloadModal } from "@/components/ResumeDownloadModal.jsx";
 import { RotaryEncoder } from "@/components/RotaryEncoder.jsx";
 import { usePageChoreography } from "@/lib/motion.js";
 import {
@@ -808,7 +807,7 @@ function FlagshipShowcase() {
 /* ─────────────────────────────────────────────────────────────────── */
 /* 5. TECHNICAL CREED & EXECUTIVE DOSSIER                              */
 /* ─────────────────────────────────────────────────────────────────── */
-function TechnicalCreedAndDossier({ onOpenResume }) {
+function TechnicalCreedAndDossier() {
   return (
     <div className="mx-auto w-full max-w-7xl">
       <div className="chassis-card p-8 sm:p-12">
@@ -855,14 +854,14 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onOpenResume}
+              <Link
+                to="/resume"
+                onClick={() => playClick()}
                 className="btn-signal flex items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
               >
                 <Download className="h-4 w-4" />
-                <span>Download Résumé (PDF)</span>
-              </button>
+                <span>View &amp; Download Résumé</span>
+              </Link>
               <Link
                 to="/contact"
                 className="btn-putty flex items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
@@ -921,7 +920,6 @@ function TechnicalCreedAndDossier({ onOpenResume }) {
 /* ─────────────────────────────────────────────────────────────────── */
 export default function Home() {
   const containerRef = useRef(null);
-  const [resumeModalOpen, setResumeModalOpen] = useState(false);
   usePageChoreography(containerRef);
 
   return (
@@ -971,17 +969,14 @@ export default function Home() {
                 <ArrowDown className="h-4 w-4" />
               </a>
 
-              <button
-                type="button"
-                onClick={() => {
-                  playClick();
-                  setResumeModalOpen(true);
-                }}
+              <Link
+                to="/resume"
+                onClick={() => playClick()}
                 className="btn-putty flex items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
               >
                 <Download className="h-4 w-4" />
-                <span>Download Résumé</span>
-              </button>
+                <span>View &amp; Download Résumé</span>
+              </Link>
             </div>
 
             {/* Calibrated Telemetry Strip */}
@@ -1060,13 +1055,8 @@ export default function Home() {
 
       {/* ── SECTION 4: TECHNICAL CREED & EXECUTIVE DOSSIER ── */}
       <section className="scroll-mt-28">
-        <TechnicalCreedAndDossier onOpenResume={() => setResumeModalOpen(true)} />
+        <TechnicalCreedAndDossier />
       </section>
-
-      <ResumeDownloadModal
-        open={resumeModalOpen}
-        onClose={() => setResumeModalOpen(false)}
-      />
     </div>
   );
 }
