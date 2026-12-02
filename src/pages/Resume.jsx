@@ -53,6 +53,7 @@ export default function Resume() {
   const orderedSkills = orderedSkillCategories
     .map((cat) => skills.find((s) => s.category === cat))
     .filter(Boolean);
+  const resumeCertifications = certifications.filter((c) => c.showInResume !== false);
 
   const handleCopyPlainText = async () => {
     playClick();
@@ -90,7 +91,7 @@ export default function Resume() {
       "",
       "AWARDS & CERTIFICATIONS",
       ...awards.map((a) => `- ${a}`),
-      ...certifications.map((c) => `- ${c.name} — ${c.issuer}`),
+      ...resumeCertifications.map((c) => `- ${c.name} — ${c.issuer}`),
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
@@ -378,7 +379,7 @@ export default function Resume() {
               Certifications
             </h2>
             <ul className="mt-2 list-disc space-y-1 pl-4 text-[12px] leading-relaxed text-zinc-800">
-              {certifications.map((c, i) => (
+              {resumeCertifications.map((c, i) => (
                 <li key={i}>
                   <span className="font-semibold text-[#121210]">{c.name}</span> &mdash; {c.issuer}
                   {c.status === "pursuing" ? " (pursuing)" : ""}

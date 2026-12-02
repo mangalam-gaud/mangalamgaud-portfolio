@@ -18,10 +18,10 @@ export const profile = {
   youtube: "https://www.youtube.com/@mangalam_gaud",
   x: "https://x.com/mangalam_gaud",
   bio:
-    "B.Sc. Information Technology student (Peak 9.01 SGPA) who builds and breaks software across web, Linux and embedded systems. Ships full-stack architectures with React, TypeScript, Express, PostgreSQL and Redis (architect of KES LMS with 3 role portals and offline PWA), and develops security tooling in Python on Kali/Ubuntu — wireless auditing, encrypted air-gapped file transfer and peer-to-peer messaging. Lead developer of Drishtipath, an assistive spatial perception system for Divyangjan recognized at CIIE (1st Place) and the Avishkar Research Convention.",
+    "Final-year B.Sc. Information Technology student in Mumbai (Peak 9.01 SGPA) building full-stack web systems, Linux security tools, and embedded IoT hardware. Architected the 3-portal KES LMS (React, TypeScript, Express, PostgreSQL, Redis), built Python wireless auditing and encrypted peer-to-peer tools on Kali/Ubuntu, and led Drishtipath assistive hardware to 1st Place at CIIE and the Avishkar 2025 Finals.",
   /** Two-line version for the resume header — plain, human, grounded facts. */
   resumeSummary:
-    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the 3-portal KES LMS platform (RBAC, Redis, PostgreSQL, 25 automated tests) and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
+    "Final-year B.Sc. IT student in Mumbai (Peak 9.01 SGPA, 8.11 Avg) seeking Software, Full-Stack, Security, Database, or IoT roles. Built the 3-portal KES LMS (RBAC, Redis, PostgreSQL) and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
 };
 
 export const skills = [
@@ -480,6 +480,7 @@ export const certifications = [
   { name: "Ethical Hacker", issuer: "Cisco Networking Academy", status: "pursuing" },
   { name: "Blockchain Programming", issuer: "K.E.S. Shroff College", status: "pursuing" },
   { name: "Generative AI", issuer: "K.E.S. Shroff College", status: "pursuing" },
+  { name: "Hindi Journalist", issuer: "K.E.S. Shroff College", status: "completed", showInResume: false },
 ];
 
 

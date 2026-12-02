@@ -7,16 +7,16 @@ import { usePageChoreography } from "@/lib/motion.js";
 
 const PILLARS = [
   {
-    key: "Cybersecurity & Cryptography",
-    body: "Wireless network auditing in Python with aircrack-ng and hashcat on Kali/Ubuntu, AES-256-GCM encryption, Web Crypto API, and JWT/RBAC hardening.",
+    key: "Security & Cryptography",
+    body: "Wireless auditing in Python with aircrack-ng and hashcat on Kali/Ubuntu, AES-256-GCM encryption, Web Crypto API, and JWT/RBAC.",
   },
   {
-    key: "Distributed Systems",
-    body: "Full-stack platforms built with React, TypeScript, Node.js, Express, PostgreSQL, and Redis caching — including the 3-portal KES LMS with offline PWA.",
+    key: "Full-Stack & Databases",
+    body: "Web applications built with React, TypeScript, Node.js, Express, PostgreSQL, PostGIS, and Redis — including the 3-portal KES LMS.",
   },
   {
-    key: "Embedded Systems & IoT",
-    body: "ESP32-C3, RP2040, BLE beacons, VL53L0X/L1X ToF sensors, and Sub-GHz LoRa mesh hardware for Drishtipath and Stratavex.",
+    key: "Embedded Hardware & IoT",
+    body: "ESP32-C3, RP2040, BLE beacons, VL53L0X/L1X ToF sensors, and Sub-GHz LoRa hardware for Drishtipath and Stratavex.",
   },
 ];
 

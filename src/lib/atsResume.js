@@ -20,13 +20,13 @@ export const ROLE_PROJECT_IDS = {
 
 export const ROLE_SUMMARIES = {
   general:
-    "Final-year B.Sc. IT student in Mumbai (Peak SGPA 9.01) and open-source developer seeking entry-level Software, Security, Full-Stack, Database, or IoT roles. Built the 3-portal KES LMS platform (RBAC, Redis, PostgreSQL, 25 automated tests) and led Drishtipath hardware to 1st Place at CIIE AI Innovation.",
+    "Final-year B.Sc. IT student in Mumbai (Peak 9.01 SGPA, 8.11 Avg) seeking entry-level Software, Full-Stack, Security, Database, or IoT roles. Built the 3-portal KES LMS (RBAC, Redis, PostgreSQL, 25 automated tests) and led Drishtipath hardware to 1st Place at CIIE AI Innovation.",
   security:
-    "Final-year B.Sc. IT student and open-source security developer (Kali Linux, Python, AES-256-GCM, WebRTC, JWT/RBAC). Built mg-fi (automated 802.11 wireless auditing suite), 100% client-side encrypted QR file transfer, and zero-storage P2P chat.",
+    "Final-year B.Sc. IT student and security developer (Kali Linux, Python, AES-256-GCM, WebRTC, JWT/RBAC). Built mg-fi (automated 802.11 wireless auditing suite), client-side encrypted QR file transfer, and zero-storage P2P chat.",
   fullstack:
-    "Final-year B.Sc. IT student and full-stack developer (React, TypeScript, Node.js, Express, PostgreSQL, Redis, MySQL). Built the 3-portal KES LMS platform with RBAC, offline PWA support, 25 automated tests, and automated PostgreSQL backups.",
+    "Final-year B.Sc. IT student and full-stack developer (React, TypeScript, Node.js, Express, PostgreSQL, Redis, MySQL). Built the 3-portal KES LMS with RBAC, offline PWA support, 25 automated tests, and automated PostgreSQL backups.",
   iot:
-    "Final-year B.Sc. IT student and embedded hardware lead (ESP32, RP2040, Sub-GHz LoRa SX1276, VL53L0X/L1X ToF). Built Drishtipath assistive wearable (1st Place CIIE, Avishkar 2025 Finalist) and Stratavex subterranean LoRa mine mesh (SIH 2026 — SIH26025, SPOC Shortlisted).",
+    "Final-year B.Sc. IT student and embedded hardware lead (ESP32, RP2040, Sub-GHz LoRa SX127x, VL53L0X/L1X ToF). Built Drishtipath assistive wearable (1st Place CIIE, Avishkar 2025 Finalist) and Stratavex LoRa mine mesh (SIH 2026 — SIH26025, SPOC Shortlisted).",
   database:
     "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Redis, MySQL, MongoDB, Oracle SQL). Built data layers and automated backups for KES LMS (3 portals) and Stratavex spatial mine telemetry.",
 };
@@ -41,24 +41,24 @@ export const ROLE_SKILL_ORDER = {
 
 export const ROLE_METADATA = {
   general: {
-    label: "General Systems & Software",
-    subtitle: "Balanced full-stack, distributed systems, security & IoT",
+    label: "General Software & Systems",
+    subtitle: "Full-stack web, databases, security & embedded IoT",
   },
   security: {
-    label: "Cybersecurity & Systems",
-    subtitle: "RF frame audits, cryptography, Kali Linux & hardening",
+    label: "Cybersecurity & Auditing",
+    subtitle: "Wireless auditing, cryptography, Kali Linux & hardening",
   },
   fullstack: {
-    label: "Full-Stack & Cloud Architecture",
+    label: "Full-Stack & Web Systems",
     subtitle: "React, TypeScript, Node.js, PostgreSQL, Redis & offline PWA",
   },
   iot: {
-    label: "IoT & Embedded Robotics",
-    subtitle: "Drishtipath assistive vision, Sub-GHz LoRa mesh & ESP32",
+    label: "IoT & Embedded Hardware",
+    subtitle: "Drishtipath assistive wearable, Sub-GHz LoRa & ESP32",
   },
   database: {
     label: "Database & Data Systems",
-    subtitle: "PostgreSQL, PostGIS, Redis caching, MySQL, MongoDB & Oracle SQL",
+    subtitle: "PostgreSQL, PostGIS, Redis, MySQL, MongoDB & Oracle SQL",
   },
 };
 
@@ -280,13 +280,14 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = fa
   ink();
   awards.slice(0, 3).forEach((a) => bullet(a, 8.0));
 
-  // Certifications (grouped compactly into 2 clean lines for 1-page fit)
+  // Certifications (exclude non-technical items marked showInResume: false)
+  const resumeCerts = certifications.filter((c) => c.showInResume !== false);
   section("Certifications");
   ink();
-  const completedCerts = certifications
+  const completedCerts = resumeCerts
     .filter((c) => c.status !== "pursuing")
     .map((c) => `${c.name} (${c.issuer})`);
-  const pursuingCerts = certifications
+  const pursuingCerts = resumeCerts
     .filter((c) => c.status === "pursuing")
     .map((c) => `${c.name} (${c.issuer})`);
   if (completedCerts.length) {
