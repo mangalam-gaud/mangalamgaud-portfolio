@@ -1,6 +1,6 @@
 // Network-first for page navigations (users get new deploys), cache fallback offline.
 // Assets: cache-first with background revalidate (fast, eventually-fresh).
-const CACHE_NAME = "mangalam-portfolio-v6";
+const CACHE_NAME = "mangalam-portfolio-v7";
 const ASSETS = [
   "/",
   "/about",
@@ -22,6 +22,7 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
 });
 
