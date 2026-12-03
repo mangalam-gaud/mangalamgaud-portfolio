@@ -1123,14 +1123,14 @@ export default function Home() {
             </h1>
 
             <p className="font-mono text-sm font-bold uppercase tracking-wider text-[#ff3d00] sm:text-base">
-              Systems &amp; Security Engineer &mdash; Distributed Platforms &middot; Edge AI &middot; IoT
+              Software, Security &amp; Embedded IoT Developer
             </p>
 
             <p className="max-w-xl font-sans text-base leading-relaxed text-[#474741]">
               B.Sc. IT developer in Mumbai building KES LMS (3-portal RBAC &amp; PWA), Python/Kali security tools, and Drishtipath IoT hardware.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <a
                 href="#proving-ground"
                 onClick={() =>
@@ -1161,21 +1161,63 @@ export default function Home() {
               </Link>
             </div>
 
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#474741]">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("cta_click", { label: "hero_github", location: "hero" })}
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#ff3d00] hover:decoration-[#ff3d00]"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("cta_click", { label: "hero_linkedin", location: "hero" })}
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#ff3d00] hover:decoration-[#ff3d00]"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:${profile.email}?subject=${encodeURIComponent("Portfolio Inquiry — Mangalam Gaud")}`}
+                onClick={() => trackEvent("cta_click", { label: "hero_mailto", location: "hero" })}
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#ff3d00] hover:decoration-[#ff3d00]"
+              >
+                <span>{profile.email}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <Link
+                to="/projects"
+                onClick={() => {
+                  playClick();
+                  trackEvent("cta_click", { label: "hero_all_projects", location: "hero" });
+                }}
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium text-[#121210] underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#ff3d00] hover:decoration-[#ff3d00]"
+              >
+                <span>12 Projects</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
             {/* Calibrated Telemetry Strip */}
             <div className="grid grid-cols-2 gap-4 border-t border-[#d5d0c5] pt-6 sm:grid-cols-4">
               <div className="min-w-0">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
                   KES LMS PORTALS
                 </span>
-                <span className="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-[#121210]">
-                  3 Roles · PWA
+                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
+                  3 Portals
                 </span>
               </div>
               <div className="min-w-0">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
                   PEAK / AVG SGPA
                 </span>
-                <span className="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-[#ff3d00]">
+                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#ff3d00]">
                   9.01 / 8.11
                 </span>
               </div>
@@ -1183,7 +1225,7 @@ export default function Home() {
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
                   LORA ISM BAND
                 </span>
-                <span className="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-[#121210]">
+                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
                   865 MHz
                 </span>
               </div>
@@ -1191,7 +1233,7 @@ export default function Home() {
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
                   SYSTEMS BUILT
                 </span>
-                <span className="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-[#121210]">
+                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
                   12
                 </span>
               </div>
