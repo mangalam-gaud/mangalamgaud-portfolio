@@ -73,7 +73,7 @@ function HardwareCanvasPlaceholder({ activeSpec }) {
   return (
     <div
       aria-label="Hardware rig schematic preview"
-      className="relative flex aspect-square w-full flex-col items-center justify-center overflow-hidden rounded-[3px] bg-[#161513] sm:h-[480px]"
+      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[3px] bg-[#161513] px-3 pt-12 pb-24"
     >
       <div
         aria-hidden="true"
