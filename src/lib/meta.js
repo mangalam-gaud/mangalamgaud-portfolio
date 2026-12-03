@@ -9,7 +9,7 @@ export const staticRoutes = {
   },
   "/about": {
     title: "About & Engineering Philosophy | Mangalam Gaud",
-    desc: "B.Sc. Information Technology student building full-stack platforms (KES LMS), security tooling (mg-fi), and embedded IoT. Team lead for Drishtipath (1st place CIIE AI Innovation).",
+    desc: "B.Sc. Information Technology student in Kandivali, Mumbai building full-stack platforms (KES LMS), security tooling (mg-fi), and embedded IoT. Team lead for Drishtipath (1st place CIIE AI Innovation).",
     type: "ProfilePage",
   },
   "/skills": {
@@ -18,22 +18,22 @@ export const staticRoutes = {
     type: "ProfilePage",
   },
   "/projects": {
-    title: "Selected Engineering Masterworks | Mangalam Gaud",
+    title: "Projects | Mangalam Gaud",
     desc: "Assistive IoT hardware (Drishtipath), 3-portal KES LMS, Sub-GHz LoRa mine telemetry (Stratavex), and Python wireless security tooling.",
     type: "CollectionPage",
   },
   "/experience": {
     title: "Leadership & Track Record | Mangalam Gaud",
-    desc: "Hackathon leadership, technical mentoring, and engineering execution across mission-critical platforms.",
+    desc: "Hackathon leadership, technical tutoring, and open-source engineering work.",
     type: "ProfilePage",
   },
   "/education": {
     title: "Academic Honors & SGPA | Mangalam Gaud",
-    desc: "B.Sc. Information Technology at K.E.S. Shroff College, Mumbai. Peak 9.01 SGPA and 8.11 / 10 cumulative average across Semesters I–V.",
+    desc: "B.Sc. Information Technology at K.E.S. Shroff College (KES Shroff College), Mumbai. Peak 9.01 SGPA and 8.11 / 10 cumulative average across Semesters I–V.",
     type: "ProfilePage",
   },
   "/contact": {
-    title: "Executive Dossier & Direct Channels | Mangalam Gaud",
+    title: "Contact & Résumé | Mangalam Gaud",
     desc: "Direct inquiry console, official verified PDF résumé download, and verified communication endpoints.",
     type: "ProfilePage",
   },

@@ -8,6 +8,8 @@
     <image:image>
       <image:loc>https://mangalamgaud.pages.dev/mangalam-gaud.webp</image:loc>
       <image:title>Mangalam Rajkeshkar Gaud — Systems &amp; Security Engineer</image:title>
+      <image:caption>Portrait of Mangalam Rajkeshkar Gaud (Manglam Gaud), B.Sc. IT Systems &amp; Security Engineer at K.E.S. Shroff College, Kandivali East, Mumbai (मंगलम राजकेश्कर गौड़ / मंगलम गौड).</image:caption>
+      <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
@@ -18,14 +20,38 @@
     <image:image>
       <image:loc>https://mangalamgaud.pages.dev/mangalam-gaud.webp</image:loc>
       <image:title>Mangalam Rajkeshkar Gaud Profile Photo</image:title>
+      <image:caption>Mangalam Rajkeshkar Gaud (Manglam Gaud) — Software, Security &amp; Embedded IoT Developer from Kandivali East, Mumbai.</image:caption>
+      <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url><loc>https://mangalamgaud.pages.dev/projects</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://mangalamgaud.pages.dev/skills</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mangalamgaud.pages.dev/experience</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://mangalamgaud.pages.dev/education</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/resume</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/contact</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/resume</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/mangalam-gaud.webp</image:loc>
+      <image:title>Mangalam Rajkeshkar Gaud — Résumé Portrait</image:title>
+      <image:caption>Official résumé portrait of Mangalam Rajkeshkar Gaud (Manglam Gaud), B.Sc. IT student at K.E.S. Shroff College, Kandivali, Mumbai.</image:caption>
+      <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/mangalam-gaud.webp</image:loc>
+      <image:title>Contact Mangalam Rajkeshkar Gaud</image:title>
+      <image:caption>Mangalam Rajkeshkar Gaud (Manglam Gaud) — Kandivali East, Mumbai, Maharashtra.</image:caption>
+      <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
+    </image:image>
+  </url>
   <url><loc>https://mangalamgaud.pages.dev/projects/stratavex</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mangalamgaud.pages.dev/projects/kes-lms</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mangalamgaud.pages.dev/projects/datatransfer</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

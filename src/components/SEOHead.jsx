@@ -15,25 +15,47 @@ export function SEOHead({ pathname }) {
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
     name: "Mangalam Rajkeshkar Gaud",
-    alternateName: ["Mangalam Gaud", "मंगलम गौड़", "mangalam gaud kaun hai"],
+    alternateName: [
+      "Mangalam Gaud",
+      "Manglam Gaud",
+      "Mangalam Goud",
+      "Mangalam Gond",
+      "Mangalam Kandivali",
+      "Mangalam Gaud Mumbai",
+      "mangalam gaud kaun hai",
+      "mangalam gaud ke bare me",
+      "मंगलम गौड़",
+      "मंगलम राजकेश्कर गौड़",
+      "मंगलम गौड",
+      "मंगलम राजकेशकर गौड",
+    ],
     url: siteUrl,
     image: {
       "@type": "ImageObject",
+      "@id": `${siteUrl}/#portrait`,
       url: `${siteUrl}/mangalam-gaud.webp`,
+      contentUrl: `${siteUrl}/mangalam-gaud.webp`,
+      encodingFormat: "image/webp",
       width: 600,
       height: 600,
+      name: "Mangalam Rajkeshkar Gaud — Portrait",
+      caption:
+        "Mangalam Rajkeshkar Gaud (Manglam Gaud) — B.Sc. IT Systems & Security Engineer at K.E.S. Shroff College, Kandivali East, Mumbai",
+      representativeOfPage: true,
+      creator: { "@id": `${siteUrl}/#person` },
     },
     sameAs: [profile.github, profile.linkedin, profile.youtube, profile.instagram, profile.x],
     jobTitle: "Software Engineer & Security Researcher",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Mumbai",
+      addressLocality: "Kandivali East, Mumbai",
       addressRegion: "Maharashtra",
       addressCountry: "IN",
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "K.E.S. Shroff College",
+      alternateName: "KES Shroff College",
     },
     knowsAbout: [
       "Java", "Python", "C", "C++", "JavaScript", "SQL",
@@ -41,6 +63,8 @@ export function SEOHead({ pathname }) {
       "AWS", "Linux", "ESP32", "LoRa", "Cybersecurity",
     ],
   };
+
+  const isPersonRoute = ["/", "/about", "/contact", "/resume"].includes(normalizedPath);
 
   const schemaGraph = [
     personEntity,
@@ -51,7 +75,7 @@ export function SEOHead({ pathname }) {
       description: desc,
       url: canonicalUrl,
       image: `${siteUrl}/mangalam-gaud.webp`,
-      primaryImageOfPage: image,
+      primaryImageOfPage: isPersonRoute ? { "@id": `${siteUrl}/#portrait` } : image,
       mainEntity: { "@id": `${siteUrl}/#person` },
       author: { "@id": `${siteUrl}/#person` },
     },
