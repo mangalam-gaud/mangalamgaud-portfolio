@@ -84,7 +84,22 @@ function HardwareCanvasPlaceholder({ activeSpec }) {
           backgroundSize: "24px 24px",
         }}
       />
-      <div className="relative flex flex-col items-center gap-3 rounded-[4px] border border-[#302e2b] bg-[#1d1c19]/90 px-5 py-4 text-center font-mono">
+      <div className="relative flex flex-col items-center gap-3 rounded-[4px] border border-[#302e2b] bg-[#1d1c19]/95 px-5 py-4 text-center font-mono">
+        <svg
+          width="176"
+          height="96"
+          viewBox="0 0 176 96"
+          fill="none"
+          aria-hidden="true"
+          className="opacity-90"
+        >
+          <rect x="16" y="18" width="144" height="64" rx="4" stroke="#3c6e47" strokeWidth="1.5" fill="#132217" />
+          <path d="M36 50 H70 M106 50 H136 M88 30 V10" stroke="#ff3d00" strokeWidth="1.5" strokeLinecap="round" />
+          <rect x="28" y="34" width="28" height="32" rx="2" fill="#232220" stroke="#d5d0c5" strokeWidth="1" />
+          <rect x="70" y="30" width="36" height="40" rx="2" fill="#232220" stroke="#ff3d00" strokeWidth="1.2" />
+          <rect x="120" y="36" width="28" height="28" rx="2" fill="#232220" stroke="#d5d0c5" strokeWidth="1" />
+          <circle cx="88" cy="10" r="3" fill="#ff3d00" />
+        </svg>
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-[#ff3d00]" aria-hidden="true" />
           <span className="text-[10px] font-bold uppercase tracking-widest text-[#f2efe9]">
@@ -94,8 +109,8 @@ function HardwareCanvasPlaceholder({ activeSpec }) {
         <span className="text-[9.5px] uppercase tracking-wider text-[#d5d0c5]">
           {activeSpec.spec}
         </span>
-        <span className="text-[9px] uppercase tracking-widest text-[#ff3d00]">
-          INITIALIZING 3D HARDWARE RIG…
+        <span className="text-[9px] uppercase tracking-widest text-[#9c9b92]">
+          INTERACTIVE 3D RIG · MOVE OR CLICK TO LAUNCH
         </span>
       </div>
     </div>
@@ -127,39 +142,33 @@ export function HeroSingularityCanvas() {
     : standaloneCanRender;
 
   useEffect(() => {
-    if (!canRender || canvasReady) return;
+    if (!canRender || canvasReady || typeof window === "undefined") return;
     let cancelled = false;
-    let timerId = 0;
-    let idleId = 0;
 
     const markReady = () => {
       if (!cancelled) setCanvasReady(true);
     };
 
-    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(markReady, { timeout: 150 });
-    } else if (typeof window !== "undefined") {
-      timerId = window.setTimeout(markReady, 150);
-    }
+    const events = ["pointerdown", "pointermove", "touchstart", "keydown", "scroll"];
+    events.forEach((evt) => window.addEventListener(evt, markReady, { once: true, passive: true }));
 
     return () => {
       cancelled = true;
-      if (idleId && typeof window !== "undefined" && "cancelIdleCallback" in window) {
-        window.cancelIdleCallback(idleId);
-      }
-      if (timerId) window.clearTimeout(timerId);
+      events.forEach((evt) => window.removeEventListener(evt, markReady));
     };
   }, [canRender, canvasReady]);
 
   const switchMode = (newMode) => {
     playPulse();
     playClick();
+    if (!canvasReady) setCanvasReady(true);
     trackEvent("3d_rig_mode_switch", { mode: newMode });
     setMode(newMode);
   };
 
   const selectSub = (partId) => {
     playClick();
+    if (!canvasReady) setCanvasReady(true);
     trackEvent("3d_rig_subsystem_select", { subsystem: partId });
     setSelectedPart(partId);
   };

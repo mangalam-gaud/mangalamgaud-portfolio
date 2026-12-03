@@ -455,29 +455,30 @@ export default function Contact() {
               </div>
             )}
 
-            <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap">
+            <div className="flex items-center gap-2.5 pt-2">
               <button
                 type="submit"
-                className="inline-flex flex-1 min-h-11 items-center justify-center gap-2 btn-signal px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider"
+                className="inline-flex flex-1 min-h-11 items-center justify-center gap-2 whitespace-nowrap btn-signal px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Send via WhatsApp</span>
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>WhatsApp</span>
               </button>
               <a
                 href={mailtoHref}
                 onClick={() => trackContactClick("Mailto Dispatch", profile.email)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 btn-putty px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider"
+                className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap btn-putty px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Mail App</span>
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Mail</span>
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex min-h-11 items-center justify-center gap-2 btn-putty px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider"
+                aria-label={copiedEmail ? "Email copied" : "Copy email address"}
+                title={copiedEmail ? "Copied!" : `Copy ${profile.email}`}
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center btn-putty p-0"
               >
-                {copiedEmail ? <Check className="h-4 w-4 text-[#ff3d00]" /> : <Copy className="h-4 w-4" />}
-                <span>{copiedEmail ? "Copied" : "Copy Email"}</span>
+                {copiedEmail ? <Check className="h-4 w-4 text-[#c42f00]" /> : <Copy className="h-4 w-4" />}
               </button>
             </div>
           </form>

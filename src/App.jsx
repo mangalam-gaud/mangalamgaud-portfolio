@@ -220,7 +220,7 @@ function PortfolioShell() {
           headerVisible ? "translate-y-0" : "-translate-y-full pointer-events-none"
         }`}
       >
-        <div className="hardware-bar mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
+        <div className="hardware-bar mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
           <NavLink to="/" className="group flex min-w-0 shrink items-center gap-2.5 sm:gap-3">
             <img src="/logo.svg?v=5" alt="MG" width={32} height={32} className="h-8 w-8 shrink-0 rounded-[4px] border border-[#121210]" />
             <div className="flex min-w-0 flex-col">
@@ -343,7 +343,7 @@ function PortfolioShell() {
 
       {/* Editorial Footer */}
       <footer className="relative z-10 border-t border-[#d5d0c5] bg-[#ebe8e2] pb-24 pt-8 lg:pb-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-5 sm:flex-row sm:items-center sm:px-8">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-5 px-5 sm:flex-row sm:items-center sm:px-8 lg:px-10">
           <div className="flex items-center gap-3">
             <img src="/logo.svg?v=5" alt="MG" width={24} height={24} className="h-6 w-6 rounded-[3px] border border-[#121210]" />
             <div>

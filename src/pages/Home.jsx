@@ -721,7 +721,7 @@ function ProvingGroundSection() {
   const [txGain, setTxGain] = useState(75);
 
   return (
-    <div className="chassis-card mx-auto w-full max-w-7xl p-6 sm:p-10">
+    <div className="chassis-card mx-auto w-full max-w-[1440px] p-6 sm:p-10">
       <div className="flex flex-col gap-4 border-b border-[#d5d0c5] pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <span className="eyebrow">01 // Interactive Benchtop Lab</span>
@@ -829,60 +829,64 @@ const FLAGSHIP_SYSTEMS = [
   {
     index: "01",
     slug: "drishtipath",
+    image: "/projects/drishtipath/drishtipath-v2.jpeg",
     title: "Drishtipath",
-    category: "Assistive IoT · Divyangjan Navigation",
+    category: "Assistive IoT · Navigation",
     badge: "CIIE 1st Place",
-    desc: "Wearable ESP32/LoRa assistive navigation for Divyangjan across stations, campuses, and hospitals.",
+    desc: "Wearable ESP32/LoRa spatial guidance for visually impaired users.",
     stats: [
       { label: "Hardware", val: "ESP32-C3 + ToF" },
       { label: "Recognition", val: "CIIE 1st Place" },
     ],
-    pipeline: ["BLE Beacons (V1)", "LoRa SX127x (V2)", "VL53L1X ToF", "Wearable Buzzer Alerts"],
+    pipeline: ["BLE (V1)", "LoRa SX127x (V2)", "VL53L1X ToF", "Buzzer Alerts"],
   },
   {
     index: "02",
     slug: "kes-lms",
+    image: "/projects/kes-lms.jpg",
     title: "KES LMS",
-    category: "Full-Stack Institutional Platform",
+    category: "Full-Stack · RBAC",
     badge: "3 Portals · PWA",
-    desc: "Admin, faculty, and student LMS portals for K.E.S. Shroff College with RBAC, Redis, and offline PWA.",
+    desc: "Admin, faculty, and student portals with RBAC, Redis, and offline PWA.",
     stats: [
       { label: "Architecture", val: "3 Role Portals" },
-      { label: "Verified Suite", val: "25 Tests · PWA" },
+      { label: "Stack", val: "RBAC · PWA" },
     ],
-    pipeline: ["React 18 + TS", "Express RBAC", "Redis Cache", "PostgreSQL Backups", "Debian Bare Metal"],
+    pipeline: ["React 18", "Express RBAC", "Redis", "PostgreSQL", "Debian"],
   },
   {
     index: "03",
     slug: "stratavex",
+    image: "/projects/stratavex.jpg",
     title: "Stratavex",
-    category: "Sub-GHz LoRa · Underground Mine IoT",
+    category: "Sub-GHz LoRa · Mine IoT",
     badge: "SIH 2026 · SPOC",
-    desc: "Sub-GHz LoRa mine strata monitoring mesh with RP2040 edge nodes and a Raspberry Pi 5 local siren gateway.",
+    desc: "RP2040 LoRa mine monitoring mesh with Raspberry Pi 5 gateway.",
     stats: [
       { label: "ISM Band", val: "865–867 MHz" },
-      { label: "Store & Forward", val: "0% Packet Loss" },
+      { label: "Storage", val: "SQLite + PostGIS" },
     ],
-    pipeline: ["RP2040 Edge (15–40 mA)", "LoRa SF10–SF12", "RPi 5 Local ML", "SQLite + PostGIS"],
+    pipeline: ["RP2040 Edge", "LoRa SF10–SF12", "RPi 5 Gateway", "PostGIS"],
   },
   {
     index: "04",
     slug: "mg-fi",
-    title: "mg-fi Wireless Auditing Suite",
-    category: "Offensive Security · Kali Linux",
+    image: "/projects/mg-fi.jpg",
+    title: "mg-fi Wireless Suite",
+    category: "Security · Kali Linux",
     badge: "3-Phase Loop",
-    desc: "Python/Kali wireless pentesting suite automating discovery, handshake capture, and offline key recovery.",
+    desc: "Automated 802.11 discovery, handshake capture, and key auditing.",
     stats: [
       { label: "Discovery Scan", val: "60 Seconds" },
       { label: "Tooling", val: "aircrack-ng + hashcat" },
     ],
-    pipeline: ["ip link MAC Randomise", "60s airodump-ng Scan", "bully / reaver", "Handshake + hashcat"],
+    pipeline: ["MAC Randomise", "airodump-ng", "bully / reaver", "hashcat"],
   },
 ];
 
 function FlagshipShowcase() {
   return (
-    <div className="mx-auto w-full max-w-7xl">
+    <div className="mx-auto w-full max-w-[1440px]">
       <div className="flex flex-col items-start justify-between gap-4 border-b border-[#121210] pb-6 sm:flex-row sm:items-end">
         <div>
           <span className="eyebrow">02 // Production Archive</span>
@@ -912,8 +916,8 @@ function FlagshipShowcase() {
             key={sys.slug}
             className="group grid grid-cols-1 gap-6 border-b border-[#d5d0c5] py-8 transition-colors hover:bg-[#ebe8e2]/60 lg:grid-cols-12 lg:items-start lg:px-4"
           >
-            {/* Left Index + Category */}
-            <div className="lg:col-span-3">
+            {/* Left Index + Visual Preview */}
+            <div className="lg:col-span-3 space-y-3">
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-3xl font-bold text-[#c42f00]">
                   {sys.index}
@@ -922,9 +926,20 @@ function FlagshipShowcase() {
                   {sys.badge}
                 </span>
               </div>
-              <span className="mt-2 block font-mono text-[10.5px] uppercase tracking-wider text-[#474741]">
+              <span className="block font-mono text-[10.5px] uppercase tracking-wider text-[#474741]">
                 {sys.category}
               </span>
+              <div className="overflow-hidden rounded-[4px] border border-[#121210] bg-[#161513] aspect-[16/9]">
+                <img
+                  src={sys.image}
+                  alt={`${sys.title} preview`}
+                  width={360}
+                  height={202}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
             </div>
 
             {/* Middle Title + Description + Architecture Pipeline */}
@@ -991,7 +1006,7 @@ function FlagshipShowcase() {
 /* ─────────────────────────────────────────────────────────────────── */
 function TechnicalCreedAndDossier() {
   return (
-    <div className="mx-auto w-full max-w-7xl">
+    <div className="mx-auto w-full max-w-[1440px]">
       <div className="chassis-card p-8 sm:p-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div>
@@ -1032,7 +1047,7 @@ function TechnicalCreedAndDossier() {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
                 <span>
-                  <strong>Full-Stack Platform:</strong> 3-portal KES LMS (RBAC, Redis, PostgreSQL, 25 tests)
+                  <strong>Full-Stack:</strong> 3-portal KES LMS (RBAC, Redis, PostgreSQL)
                 </span>
               </div>
             </div>
@@ -1124,7 +1139,7 @@ export default function Home() {
       className="relative z-10 min-h-screen px-4 pt-28 pb-24 sm:px-6 lg:px-8 space-y-20 sm:space-y-28"
     >
       {/* ── SECTION 1: HERO HARDWARE-EDITORIAL SPLIT ── */}
-      <section aria-label="Hero overview" className="mx-auto flex min-h-[min(820px,calc(100dvh-8rem))] max-w-7xl flex-col justify-center">
+      <section aria-label="Hero overview" className="mx-auto flex min-h-[min(780px,calc(100dvh-8rem))] max-w-[1440px] flex-col justify-center">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Typographic Identity Column */}
           <div className="min-w-0 space-y-6 lg:col-span-7">
@@ -1157,7 +1172,7 @@ export default function Home() {
             </p>
 
             <p className="max-w-xl font-sans text-base leading-relaxed text-[#474741]">
-              B.Sc. IT developer in Mumbai building KES LMS (3-portal RBAC &amp; PWA), Python/Kali security tools, and Drishtipath IoT hardware.
+              Building full-stack web apps, Kali/Python security tools, and ESP32/LoRa IoT hardware in Mumbai.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
