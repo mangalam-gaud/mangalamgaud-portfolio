@@ -84,7 +84,7 @@ export default function Resume() {
       ...tailoredProjects.slice(0, 3).flatMap((p, idx) => {
         const projectUrl = p.demo || p.link;
         return [
-          `${p.title} — ${p.subtitle} (${p.facts})${projectUrl ? ` | ${projectUrl}` : ""}`,
+          `${p.title} · ${p.subtitle} (${p.facts})${projectUrl ? ` | ${projectUrl}` : ""}`,
           `Stack: ${p.stack.join(", ")}`,
           ...p.highlights.slice(0, idx === 0 ? 3 : 2).map((h) => `- ${h}`),
           "",
@@ -95,9 +95,9 @@ export default function Resume() {
       "",
       "EDUCATION",
       ...education.map((ed) => {
-        const line = `${ed.degree} — ${ed.org} (${ed.period})`;
+        const line = `${ed.degree} · ${ed.org} (${ed.period})`;
         if (!ed.semesters) return `${line}\n${ed.details}`;
-        const sgpaLine = `SGPA — ${ed.semesters
+        const sgpaLine = `SGPA: ${ed.semesters
           .map((s) => `${s.label.replace("Semester", "Sem")} : ${s.sgpa.toFixed(2)}`)
           .join(" · ")}${ed.note ? ` · ${ed.note}` : ""}`;
         return `${line}\n${sgpaLine}`;
@@ -108,7 +108,7 @@ export default function Resume() {
       "",
       "CERTIFICATIONS",
       ...resumeCertifications.map(
-        (c) => `- ${c.name} — ${c.issuer}${c.status === "pursuing" ? " (pursuing)" : ""}`
+        (c) => `- ${c.name} · ${c.issuer}${c.status === "pursuing" ? " (pursuing)" : ""}`
       ),
     ];
     try {
@@ -291,7 +291,11 @@ export default function Resume() {
             {includePhoto && (
               <img
                 src="/mangalam-gaud.webp"
-                alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
+                width={80}
+                height={80}
+                loading="eager"
+                decoding="async"
+                alt="Mangalam Rajkeshkar Gaud — Official Résumé Portrait, Mumbai"
                 className="h-20 w-20 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shrink-0 print:h-16 print:w-16"
               />
             )}
@@ -347,7 +351,7 @@ export default function Resume() {
                       ) : (
                         p.title
                       )}{" "}
-                      <span className="font-normal text-zinc-600">&mdash; {p.subtitle}</span>
+                      <span className="font-normal text-zinc-600">&middot; {p.subtitle}</span>
                     </h3>
                     <span className="font-mono text-[10.5px] font-medium text-zinc-500">{p.facts}</span>
                   </div>
@@ -397,7 +401,7 @@ export default function Resume() {
               <div key={idx}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                   <h3 className="font-display text-[13px] font-bold text-[#121210]">
-                    {edu.degree} <span className="font-normal text-zinc-600">&mdash; {edu.org}</span>
+                    {edu.degree} <span className="font-normal text-zinc-600">&middot; {edu.org}</span>
                   </h3>
                   <span className="font-mono text-[10.5px] text-zinc-500">{edu.period}</span>
                 </div>
@@ -433,7 +437,7 @@ export default function Resume() {
             <ul className="mt-2 list-disc space-y-1 pl-4 text-[12px] leading-relaxed text-zinc-800">
               {resumeCertifications.map((c, i) => (
                 <li key={i}>
-                  <span className="font-semibold text-[#121210]">{c.name}</span> &mdash; {c.issuer}
+                  <span className="font-semibold text-[#121210]">{c.name}</span> &middot; {c.issuer}
                   {c.status === "pursuing" ? " (pursuing)" : ""}
                 </li>
               ))}

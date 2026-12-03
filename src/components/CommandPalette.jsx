@@ -7,14 +7,14 @@ import { projects } from "@/data.js";
 import { trackCommandPalette } from "@/lib/analytics.js";
 
 const PAGE_ITEMS = [
-  { path: "/", label: "Overview", hint: "Executive Masterworks & Kinetic Core", group: "Sections" },
+  { path: "/", label: "Overview", hint: "Hardware Lab & Overview", group: "Sections" },
   { path: "/projects", label: "Selected Works", hint: "All 12 Engineering Projects", group: "Sections" },
-  { path: "/skills", label: "Capabilities Matrix", hint: "Systems, Security & Hardware", group: "Sections" },
-  { path: "/about", label: "Philosophy & Bio", hint: "Honors, Academic Record & Awards", group: "Sections" },
-  { path: "/experience", label: "Leadership & Impact", hint: "Hackathon Track Record & Roles", group: "Sections" },
+  { path: "/skills", label: "Technical Skills", hint: "Systems, Security & Hardware", group: "Sections" },
+  { path: "/about", label: "About", hint: "Honors, Academic Record & Awards", group: "Sections" },
+  { path: "/experience", label: "Experience", hint: "Hackathon Track Record & Roles", group: "Sections" },
   { path: "/education", label: "Education & SGPA", hint: "B.Sc. IT (Peak 9.01 · Avg 8.11/10)", group: "Sections" },
   { path: "/resume", label: "Résumé", hint: "Download PDF & Printable Curriculum Vitae", group: "Sections" },
-  { path: "/contact", label: "Executive Dossier & Channels", hint: "Direct Inquiries & Verified PDF", group: "Sections" },
+  { path: "/contact", label: "Contact & Résumé", hint: "Direct Inquiries & Verified PDF", group: "Sections" },
 ];
 
 const PROJECT_ITEMS = projects.map((p) => ({
@@ -146,7 +146,7 @@ export function CommandPalette({ open, onClose }) {
                   aria-selected={isSelected}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(r.path, r.label)}
-                  className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-all ${
+                  className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-[4px] px-3.5 py-2.5 text-left transition-all ${
                     isSelected
                       ? "bg-[#e3dec3] text-[#121210]"
                       : "text-[#474741] hover:text-[#121210]"

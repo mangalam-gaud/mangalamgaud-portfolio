@@ -260,7 +260,7 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = tr
   ink();
   finalProjects.forEach((p, idx) => {
     set(8.9, "bold");
-    const headingLines = doc.splitTextToSize(`${p.title} \u2014 ${p.subtitle}`, CW);
+    const headingLines = doc.splitTextToSize(`${p.title} \u00b7 ${p.subtitle}`, CW);
     set(7.9);
     const stack = doc.splitTextToSize(`${p.stack.join(", ")}  |  ${p.facts}`, CW);
     ensure(headingLines.length * 10.5 + stack.length * 9.5 + 14);
@@ -301,9 +301,9 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = tr
   ink();
   const primaryEdu = education[0];
   if (primaryEdu) {
-    inlineSplit(`${primaryEdu.degree} \u2014 ${primaryEdu.org}`, primaryEdu.period, 8.6, 10.4);
+    inlineSplit(`${primaryEdu.degree} \u00b7 ${primaryEdu.org}`, primaryEdu.period, 8.6, 10.4);
     const marks = primaryEdu.semesters
-      ? `SGPA \u2014 ${primaryEdu.semesters
+      ? `SGPA: ${primaryEdu.semesters
           .map((s) => `${s.label.replace("Semester", "Sem")} : ${s.sgpa.toFixed(2)}`)
           .join("  \u00b7  ")}${primaryEdu.note ? `  \u00b7  ${primaryEdu.note}` : ""}`
       : primaryEdu.details;

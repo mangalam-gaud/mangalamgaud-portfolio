@@ -121,7 +121,7 @@ export function ResumeDownloadModal({ open, onClose }) {
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
               <span className="font-mono text-xs uppercase tracking-widest text-[#ff3d00] font-bold">
-                Official Career Dossier
+                ATS PDF Builder
               </span>
             </div>
             <h2
@@ -256,7 +256,7 @@ export function ResumeDownloadModal({ open, onClose }) {
               <UserCheck className={`h-5 w-5 shrink-0 ${includePhoto ? "text-[#ff3d00]" : "text-[#474741]"}`} />
               <div className="text-left">
                 <span className="block font-display text-xs font-bold text-[#121210]">
-                  Executive Technical Dossier
+                  With Portrait Photo
                 </span>
                 <span className="block font-mono text-[10px] text-[#474741]">
                   Includes verified portrait thumbnail

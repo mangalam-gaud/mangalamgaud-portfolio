@@ -7,7 +7,7 @@ export const siteUrl = "https://mangalamgaud.pages.dev";
 
 export const profile = {
   name: "Mangalam Rajkeshkar Gaud",
-  title: "Systems & Security Engineer — Distributed Platforms · Edge AI · IoT",
+  title: "Software, Security & Embedded IoT Developer",
   subtitle: "B.Sc. Information Technology (Peak 9.01 SGPA) · Mumbai, India",
   location: "Kandivali East, Mumbai, Maharashtra",
   phone: "+91 8591681592",
@@ -18,7 +18,7 @@ export const profile = {
   youtube: "https://www.youtube.com/@mangalam_gaud",
   x: "https://x.com/mangalam_gaud",
   bio:
-    "Final-year B.Sc. Information Technology student in Mumbai (Peak 9.01 SGPA) building full-stack web systems, Linux security tools, and embedded IoT hardware. Architected the 3-portal KES LMS (React, TypeScript, Express, PostgreSQL, Redis), built Python wireless auditing and encrypted peer-to-peer tools on Kali/Ubuntu, and led Drishtipath assistive hardware to 1st Place at CIIE and the Avishkar 2025 Finals.",
+    "Final-year B.Sc. Information Technology student in Mumbai (Peak 9.01 SGPA) building full-stack web systems, Linux security tools, and embedded IoT hardware. Built the 3-portal KES LMS (React, TypeScript, Express, PostgreSQL, Redis), built Python wireless auditing and encrypted peer-to-peer tools on Kali/Ubuntu, and led Drishtipath assistive hardware to 1st Place at CIIE and the Avishkar 2025 Finals.",
   /** Two-line version for the resume header — plain, human, grounded facts. */
   resumeSummary:
     "Final-year B.Sc. IT student in Mumbai (Peak 9.01 SGPA, 8.11 Avg) seeking Software, Full-Stack, Security, Database, or IoT roles. Built the 3-portal KES LMS (RBAC, Redis, PostgreSQL) and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
@@ -78,7 +78,7 @@ export const projects = [
       "PostgreSQL / PostGIS Dashboard",
     ],
     description:
-      "Cyber-physical wireless mesh platform for underground coal mines, engineered for Indian geo-mining conditions under Smart India Hackathon 2026 (problem statement SIH26025, Team Coal Crushers). Roof-anchored RP2040 nodes monitor strata convergence, micro-tilt, CO/VOC gas venting, and temperature/humidity, transmitting over Sub-GHz 865–867 MHz LoRa to a Raspberry Pi 5 section gateway. The gateway scores risk locally with zero cloud dependency to trigger a physical 12 V evacuation siren, while persisting telemetry in SQLite and syncing to a PostgreSQL/PostGIS compliance dashboard.",
+      "Sub-GHz LoRa mine strata monitoring system built for Smart India Hackathon 2026 (SIH26025, Team Coal Crushers). Roof-anchored RP2040 nodes monitor strata convergence, micro-tilt, CO/VOC gas venting, and temperature/humidity, transmitting over Sub-GHz 865–867 MHz LoRa to a Raspberry Pi 5 section gateway. The gateway scores risk locally with zero cloud dependency to trigger a physical 12 V evacuation siren, while persisting telemetry in SQLite and syncing to a PostgreSQL/PostGIS compliance dashboard.",
     highlights: [
       "Built an RP2040 edge node drawing 15–40 mA on a 3.2 V LiFePO4 cell with TP5000 charging inside an IP68 flameproof cast-aluminium enclosure",
       "Wired ADXL345 micro-tilt (>2.5 g wake-on-shake), VL53L0X ToF roof convergence, MiCS-5524 CO/VOC, and BME280 sensors",
@@ -125,7 +125,7 @@ export const projects = [
       "aircrack-ng / hashcat + NetworkManager Restore",
     ],
     description:
-      "Python wireless security auditing suite built on Kali Linux for authorised penetration testing, orchestrating discovery, handshake capture, and offline key recovery from a single terminal interface. Automates monitor-mode setup and MAC randomisation via ip link, ranks nearby access points from 60-second airodump-ng CSV scans, executes a 3-phase audit loop (bully, reaver, handshake capture) with hashcat/aircrack-ng, and cleanly restores NetworkManager on exit.",
+      "Python wireless security auditing suite built on Kali Linux for authorised penetration testing, automating discovery, handshake capture, and offline key recovery from a single terminal interface. Automates monitor-mode setup and MAC randomisation via ip link, ranks nearby access points from 60-second airodump-ng CSV scans, executes a 3-phase audit loop (bully, reaver, handshake capture) with hashcat/aircrack-ng, and cleanly restores NetworkManager on exit.",
     highlights: [
       "Wrote a 3-phase wireless audit loop (bully, reaver, handshake capture) in Python with live cracking progress",
       "Parsed airodump-ng CSV output into a ranked target table after a 60-second scan",
@@ -182,7 +182,7 @@ export const projects = [
       "Optical Camera Reconstruction (Zero Network)",
     ],
     description:
-      "Zero-trust optical file transfer system designed for air-gapped machines where Wi-Fi, Bluetooth, USB drives, and cloud relays are unavailable or prohibited. Payloads are compressed in browser memory, encrypted client-side with per-transfer AES-256-GCM keys and CRC32 integrity checks, serialised into a pre-rendered animated QR stream, and reconstructed optically by a second device's camera.",
+      "Air-gapped optical file transfer app designed for air-gapped machines where Wi-Fi, Bluetooth, USB drives, and cloud relays are unavailable or prohibited. Payloads are compressed in browser memory, encrypted client-side with per-transfer AES-256-GCM keys and CRC32 integrity checks, serialised into a pre-rendered animated QR stream, and reconstructed optically by a second device's camera.",
     highlights: [
       "Built 100% client-side AES-256-GCM encryption with per-transfer keys and CRC32 checks — nothing leaves browser memory",
       "Added chunked, compressed QR streaming with a pre-rendered frame cache for steady optical transfer speed",
@@ -228,7 +228,7 @@ export const projects = [
       "Ephemeral Tab Memory (Zero Storage)",
     ],
     description:
-      "Serverless encrypted peer-to-peer messenger built with WebRTC (PeerJS) and the browser Web Crypto API for private, ephemeral rooms with zero server-side persistence. Every message is encrypted end-to-end with AES-256-GCM and a per-message random IV over direct STUN/TURN-traversed data channels, keeping zero localStorage, IndexedDB, or cookie history so closing the tab permanently clears the session.",
+      "Browser-based encrypted peer-to-peer messenger built with WebRTC (PeerJS) and the browser Web Crypto API for private, ephemeral rooms with zero server-side persistence. Every message is encrypted end-to-end with AES-256-GCM and a per-message random IV over direct STUN/TURN-traversed data channels, keeping zero localStorage, IndexedDB, or cookie history so closing the tab permanently clears the session.",
     highlights: [
       "Direct WebRTC data channels via PeerJS with STUN/TURN NAT traversal",
       "Per-message random IVs; no localStorage, IndexedDB or cookies — closing the tab destroys history",
@@ -324,7 +324,7 @@ export const projects = [
   {
     id: "age-calculator",
     title: "Age Calculator",
-    subtitle: "Precision Age & Life Analytics",
+    subtitle: "Age & Milestone Calculator",
     stack: ["HTML", "CSS", "JavaScript", "GSAP"],
     image: "/projects/age-calculator.jpg",
     facts: "Live · planet ages · share cards",
