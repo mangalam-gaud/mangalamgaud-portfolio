@@ -44,28 +44,54 @@ export const staticRoutes = {
   },
 };
 
-const defaultImage = { image: `${siteUrl}/og.png`, imageWidth: 1200, imageHeight: 630 };
+const DEFAULT_IMAGE_ALT = "Mangalam Gaud — Systems & Security Engineer";
+
+const PROJECT_IMAGE_DIMENSIONS = {
+  drishtipath: { imageWidth: 930, imageHeight: 1280 },
+};
+
+function getImageType(imagePath) {
+  const cleanPath = imagePath.split("?")[0].toLowerCase();
+  if (cleanPath.endsWith(".jpg") || cleanPath.endsWith(".jpeg")) return "image/jpeg";
+  if (cleanPath.endsWith(".webp")) return "image/webp";
+  return "image/png";
+}
+
+const defaultImage = {
+  image: `${siteUrl}/og.png`,
+  imageType: "image/png",
+  imageWidth: 1200,
+  imageHeight: 630,
+  imageAlt: DEFAULT_IMAGE_ALT,
+};
 
 /** Title, description and share image for a pathname. Unknown paths get the home meta. */
 export function buildMeta(pathname) {
   const fixed = staticRoutes[pathname];
-  if (fixed) return { ...fixed, ...defaultImage };
+  if (fixed) return { ...fixed, ogType: "website", ...defaultImage };
 
   if (pathname.startsWith("/projects/")) {
     const project = projects.find((p) => p.id === pathname.split("/")[2]);
     if (project) {
+      const dims = PROJECT_IMAGE_DIMENSIONS[project.id] || {
+        imageWidth: 1200,
+        imageHeight: 675,
+      };
       return {
         title: `${project.title} | Mangalam Gaud`,
         desc: `${project.subtitle}. Built with ${project.stack.join(", ")}.`,
         type: "ProfilePage",
+        ogType: "article",
         image: `${siteUrl}${project.image}`,
-        imageWidth: 1200,
-        imageHeight: 675,
+        imageType: getImageType(project.image),
+        imageWidth: dims.imageWidth,
+        imageHeight: dims.imageHeight,
+        imageAlt: `${project.title} — ${project.subtitle}`,
       };
     }
   }
 
-  return { ...staticRoutes["/"], ...defaultImage };
+  return { ...staticRoutes["/"], ogType: "website", ...defaultImage };
 }
 
 /** Every route that gets its own pre-rendered HTML for crawlers. */

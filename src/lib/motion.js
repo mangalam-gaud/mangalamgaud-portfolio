@@ -90,7 +90,7 @@ export function usePageChoreography(scope, deps = []) {
             duration: 0.5,
             stagger: 0.08,
             ease: "power2.out",
-            clearProps: "all",
+            clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: root.querySelector("[data-batch-container]") || batchItems[0],
               start: "top 88%",

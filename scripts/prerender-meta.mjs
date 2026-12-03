@@ -1,7 +1,7 @@
 /**
  * Writes one static HTML per route into dist/ so link previews (WhatsApp,
  * LinkedIn, X) get the right title, description and image without running JS.
- * Vercel serves these files before the SPA rewrite, so routing is unchanged.
+ * Cloudflare Pages serves these files before the SPA rewrite, so routing is unchanged.
  */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -32,20 +32,24 @@ let written = 0;
 
 for (const path of prerenderPaths) {
   const meta = buildMeta(path);
-  const url = path === "/" ? siteUrl : `${siteUrl}${path}`;
+  const url = path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`;
 
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
-  html = setLink(html, "canonical", `${url}${path === "/" ? "/" : ""}`);
+  html = setLink(html, "canonical", url);
   html = setMeta(html, "name", "description", meta.desc);
+  html = setMeta(html, "property", "og:type", meta.ogType);
   html = setMeta(html, "property", "og:url", url);
   html = setMeta(html, "property", "og:title", meta.title);
   html = setMeta(html, "property", "og:description", meta.desc);
   html = setMeta(html, "property", "og:image", meta.image);
+  html = setMeta(html, "property", "og:image:type", meta.imageType);
   html = setMeta(html, "property", "og:image:width", String(meta.imageWidth));
   html = setMeta(html, "property", "og:image:height", String(meta.imageHeight));
+  html = setMeta(html, "property", "og:image:alt", meta.imageAlt);
   html = setMeta(html, "name", "twitter:title", meta.title);
   html = setMeta(html, "name", "twitter:description", meta.desc);
   html = setMeta(html, "name", "twitter:image", meta.image);
+  html = setMeta(html, "name", "twitter:image:alt", meta.imageAlt);
 
   const file = path === "/" ? "dist/index.html" : join("dist", path, "index.html");
   await mkdir(dirname(file), { recursive: true });

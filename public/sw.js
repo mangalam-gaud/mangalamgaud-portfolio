@@ -51,11 +51,18 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response && response.status === 200 && response.type === "basic") {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+            );
           }
           return response;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("/")))
+        .catch(() =>
+          caches
+            .match(request)
+            .then((cached) => cached || caches.match("/"))
+            .then((cached) => cached || Response.error())
+        )
     );
     return;
   }
@@ -66,12 +73,19 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response && response.status === 200 && response.type === "basic") {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+            );
           }
           return response;
         })
-        .catch(() => cached);
-      return cached || network;
+        .catch(() => cached || Response.error());
+
+      if (cached) {
+        event.waitUntil(network);
+        return cached;
+      }
+      return network;
     })
   );
 });

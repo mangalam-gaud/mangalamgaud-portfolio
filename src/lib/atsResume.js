@@ -158,8 +158,9 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = fa
   doc.text(profile.name, M, y + 12);
   y += 24;
   set(9.6);
-  doc.text(doc.splitTextToSize(profile.title, HEADER_W), M, y);
-  y += 12;
+  const titleLines = doc.splitTextToSize(profile.title, HEADER_W);
+  doc.text(titleLines, M, y);
+  y += titleLines.length * 12;
   set(8.2);
   grey();
   const contact = doc.splitTextToSize(
@@ -180,6 +181,7 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = fa
   const x3 = x2 + doc.getTextWidth(ghLabel);
   doc.text(sep, x3, y);
   doc.textWithLink("LinkedIn", x3 + doc.getTextWidth(sep), y, { url: profile.linkedin });
+  y += 9.4;
 
   if (photo) {
     doc.addImage(photo, "PNG", pageW - M - PHOTO, 30, PHOTO, PHOTO);
@@ -208,11 +210,14 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = fa
   ink();
   orderedSkills.forEach((group) => {
     set(8.0, "bold");
-    doc.text(`${group.category}: `, M, y);
-    const leadW = doc.getTextWidth(`${group.category}: `);
+    const lead = `${group.category}: `;
+    const leadW = doc.getTextWidth(lead);
     set(8.0);
     const lines = doc.splitTextToSize(group.items.join(", "), CW - leadW);
     ensure(lines.length * 9.2);
+    set(8.0, "bold");
+    doc.text(lead, M, y);
+    set(8.0);
     doc.text(lines, M + leadW, y);
     y += lines.length * 9.2;
   });
@@ -227,15 +232,26 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = fa
   section("Projects");
   ink();
   finalProjects.forEach((p, idx) => {
-    ensure(24);
     set(8.5, "bold");
+    const headingLines = doc.splitTextToSize(`${p.title} \u2014 ${p.subtitle}`, CW);
+    set(7.6);
+    const stack = doc.splitTextToSize(`${p.stack.join(", ")}  |  ${p.facts}`, CW);
+    ensure(headingLines.length * 9.2 + stack.length * 8.4 + 12);
+
+    set(8.5, "bold");
+    ink();
     const projectUrl = ("demo" in p && p.demo) || p.link;
-    if (projectUrl) doc.textWithLink(`${p.title} \u2014 ${p.subtitle}`, M, y, { url: projectUrl });
-    else doc.text(`${p.title} \u2014 ${p.subtitle}`, M, y);
-    y += 9.2;
+    if (projectUrl) {
+      headingLines.forEach((line, lineIdx) => {
+        doc.textWithLink(line, M, y + lineIdx * 9.2, { url: projectUrl });
+      });
+    } else {
+      doc.text(headingLines, M, y);
+    }
+    y += headingLines.length * 9.2;
+
     set(7.6);
     grey();
-    const stack = doc.splitTextToSize(`${p.stack.join(", ")}  |  ${p.facts}`, CW);
     doc.text(stack, M, y);
     y += stack.length * 8.4 + 1;
     ink();
