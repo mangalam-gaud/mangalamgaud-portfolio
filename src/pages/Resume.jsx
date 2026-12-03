@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Printer,
@@ -42,7 +42,17 @@ export default function Resume() {
   const [includePhoto, setIncludePhoto] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(null);
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const selectedProjectIds = ROLE_PROJECT_IDS[roleFocus] || ROLE_PROJECT_IDS.general;
   const tailoredProjects = selectedProjectIds
@@ -96,7 +106,13 @@ export default function Resume() {
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
       // Clipboard fallback
     }
@@ -104,9 +120,12 @@ export default function Resume() {
 
   const handleQuickDownload = async () => {
     setDownloading(true);
+    setDownloadError(null);
     try {
       const doc = await buildAtsResumePdf(roleFocus, includePhoto);
       doc.save(`Mangalam-Gaud-Resume-${roleFocus.toUpperCase()}.pdf`);
+    } catch {
+      setDownloadError("Unable to generate PDF right now. Please try Print or another browser.");
     } finally {
       setDownloading(false);
     }
@@ -206,6 +225,15 @@ export default function Resume() {
             </button>
           </div>
         </div>
+
+        {downloadError && (
+          <p
+            role="alert"
+            className="rounded-[3px] border border-[#ff3d00] bg-[#ff3d00]/10 px-3 py-2 font-mono text-[11px] font-bold text-[#ff3d00]"
+          >
+            {downloadError}
+          </p>
+        )}
       </div>
 
       {/* The Printable ATS Document Sheet */}

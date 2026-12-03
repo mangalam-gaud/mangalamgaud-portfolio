@@ -3,14 +3,46 @@
 import { useRef, useState } from "react";
 import { Cpu } from "lucide-react";
 import { skills } from "@/data.js";
-import { usePageChoreography } from "@/lib/motion.js";
+import { usePageChoreography, gsap, useGSAP } from "@/lib/motion.js";
 import { trackEvent } from "@/lib/analytics.js";
 
 export default function Skills() {
   const [selected, setSelected] = useState(null);
   const scopeRef = useRef(null);
+  const gridRef = useRef(null);
+  const isFirstRender = useRef(true);
 
-  usePageChoreography(scopeRef, [selected]);
+  usePageChoreography(scopeRef);
+
+  useGSAP(
+    () => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false;
+        return;
+      }
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const items = gsap.utils.toArray("[data-filter-item]", gridRef.current);
+        if (items.length) {
+          gsap.fromTo(
+            items,
+            { opacity: 0, y: 20, scale: 0.98 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.48,
+              stagger: { each: 0.04, from: "start" },
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            }
+          );
+        }
+      });
+      return () => mm.revert();
+    },
+    { scope: gridRef, dependencies: [selected], revertOnUpdate: true }
+  );
 
   const groups = selected ? skills.filter((c) => c.category === selected) : skills;
   const totalTools = skills.reduce((acc, cat) => acc + cat.items.length, 0);
@@ -84,7 +116,7 @@ export default function Skills() {
       </div>
 
       {/* Categorized Skills Grid */}
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div ref={gridRef} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((cat, idx) => (
           <section
             key={cat.category}

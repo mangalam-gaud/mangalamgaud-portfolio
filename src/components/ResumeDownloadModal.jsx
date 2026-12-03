@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   X,
@@ -30,18 +30,55 @@ export function ResumeDownloadModal({ open, onClose }) {
   const [selectedRole, setSelectedRole] = useState("general");
   const [includePhoto, setIncludePhoto] = useState(true);
   const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(null);
+  const dialogRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
+    if (!open) return;
+
+    previousFocusRef.current = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
+
     const onKey = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
-    if (open) {
-      window.addEventListener("keydown", onKey);
-      document.body.style.overflow = "hidden";
-    }
+
+    window.addEventListener("keydown", onKey);
     return () => {
+      cancelAnimationFrame(focusTimer);
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
+      const prevEl = previousFocusRef.current;
+      if (prevEl && typeof prevEl.focus === "function") {
+        prevEl.focus();
+      }
     };
   }, [open, onClose]);
 
@@ -49,6 +86,7 @@ export function ResumeDownloadModal({ open, onClose }) {
 
   const handleDownload = async () => {
     setDownloading(true);
+    setDownloadError(null);
     playPulse();
     trackResumeDownload(`modal_${selectedRole}_${includePhoto ? "photo" : "text"}`);
     try {
@@ -58,7 +96,7 @@ export function ResumeDownloadModal({ open, onClose }) {
       }.pdf`;
       doc.save(filename);
     } catch {
-      // PDF generation fallback
+      setDownloadError("PDF compilation failed. Please try again or use the web-printable résumé.");
     } finally {
       setDownloading(false);
     }
@@ -73,6 +111,7 @@ export function ResumeDownloadModal({ open, onClose }) {
       className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#121210]/70 backdrop-blur-sm"
     >
       <div
+        ref={dialogRef}
         className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-[4px] border border-[#121210] bg-[#f2efe9] p-6 sm:p-8 shadow-[0_6px_0_#121210]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -96,6 +135,7 @@ export function ResumeDownloadModal({ open, onClose }) {
             </p>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={() => {
               playClick();
@@ -110,17 +150,27 @@ export function ResumeDownloadModal({ open, onClose }) {
 
         {/* 1. Target Role Selection */}
         <div className="mt-6">
-          <label className="block font-mono text-[11px] uppercase tracking-wider text-[#121210] font-bold">
+          <label
+            id="role-focus-label"
+            htmlFor="role-focus-general"
+            className="block font-mono text-[11px] uppercase tracking-wider text-[#121210] font-bold"
+          >
             1. Select Role Focus
           </label>
-          <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div
+            role="group"
+            aria-labelledby="role-focus-label"
+            className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+          >
             {Object.entries(ROLE_METADATA).map(([roleKey, meta]) => {
               const Icon = ROLE_ICONS[roleKey] || FileText;
               const isSelected = selectedRole === roleKey;
               return (
                 <button
                   key={roleKey}
+                  id={`role-focus-${roleKey}`}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => {
                     playClick();
                     setSelectedRole(roleKey);
@@ -153,12 +203,22 @@ export function ResumeDownloadModal({ open, onClose }) {
 
         {/* 2. Format Compliance Option */}
         <div className="mt-6 border-t border-[#d5d0c5] pt-5">
-          <label className="block font-mono text-[11px] uppercase tracking-wider text-[#121210] font-bold">
+          <label
+            id="format-mode-label"
+            htmlFor="format-mode-text"
+            className="block font-mono text-[11px] uppercase tracking-wider text-[#121210] font-bold"
+          >
             2. Format &amp; Compliance Mode
           </label>
-          <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div
+            role="group"
+            aria-labelledby="format-mode-label"
+            className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+          >
             <button
+              id="format-mode-text"
               type="button"
+              aria-pressed={!includePhoto}
               onClick={() => {
                 playClick();
                 setIncludePhoto(false);
@@ -204,6 +264,15 @@ export function ResumeDownloadModal({ open, onClose }) {
             </button>
           </div>
         </div>
+
+        {downloadError && (
+          <p
+            role="alert"
+            className="mt-5 rounded-[4px] border border-[#ff3d00] bg-[#ff3d00]/10 px-3.5 py-2.5 font-mono text-xs font-bold text-[#ff3d00]"
+          >
+            {downloadError}
+          </p>
+        )}
 
         {/* 3. Action Buttons */}
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-[#d5d0c5] pt-5">

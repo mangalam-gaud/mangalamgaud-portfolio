@@ -44,25 +44,25 @@ function DrishtipathVisionLab() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let reduceMotion = motionQuery?.matches ?? false;
+
     let animId;
     let target = { x: canvas.width / 2, y: canvas.height / 2 };
     let current = { x: canvas.width / 2, y: canvas.height / 2 };
     let frame = 0;
+    let lastTelemetry = { x: Math.round(current.x), y: Math.round(current.y) };
 
-    const onPointerMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      target.x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      target.y = (e.clientY - rect.top) * (canvas.height / rect.height);
-    };
-
-    canvas.addEventListener("pointermove", onPointerMove);
-
-    const render = () => {
+    const drawFrame = () => {
       frame++;
-      animId = requestAnimationFrame(render);
 
-      current.x += (target.x - current.x) * 0.12;
-      current.y += (target.y - current.y) * 0.12;
+      if (reduceMotion) {
+        current.x = target.x;
+        current.y = target.y;
+      } else {
+        current.x += (target.x - current.x) * 0.12;
+        current.y += (target.y - current.y) * 0.12;
+      }
 
       const w = canvas.width;
       const h = canvas.height;
@@ -99,7 +99,9 @@ function DrishtipathVisionLab() {
           ctx.strokeStyle = "rgba(212, 163, 89, 0.25)";
           ctx.stroke();
         }
-        const scanAngle = Math.PI + ((Math.sin(frame * 0.03) + 1) / 2) * Math.PI;
+        const scanAngle = reduceMotion
+          ? Math.PI * 1.5
+          : Math.PI + ((Math.sin(frame * 0.03) + 1) / 2) * Math.PI;
         ctx.beginPath();
         ctx.moveTo(w / 2, h);
         ctx.lineTo(
@@ -181,10 +183,14 @@ function DrishtipathVisionLab() {
       ).toFixed(2);
       ctx.fillText(`OBSTACLE_LOCK // ${distVal}M`, bx, by - 8);
 
-      if (frame % 15 === 0) {
+      const nextX = Math.round(current.x);
+      const nextY = Math.round(current.y);
+      const moved = nextX !== lastTelemetry.x || nextY !== lastTelemetry.y;
+      if ((reduceMotion || frame % 15 === 0) && moved) {
+        lastTelemetry = { x: nextX, y: nextY };
         setTelemetry({
-          x: Math.round(current.x),
-          y: Math.round(current.y),
+          x: nextX,
+          y: nextY,
           dist: parseFloat(distVal),
           conf: parseFloat((98.6 + Math.sin(frame * 0.1) * 1.1).toFixed(1)),
           latency: parseFloat((10.8 + Math.cos(frame * 0.08) * 1.4).toFixed(1)),
@@ -192,10 +198,46 @@ function DrishtipathVisionLab() {
       }
     };
 
-    animId = requestAnimationFrame(render);
+    const render = () => {
+      drawFrame();
+      if (!reduceMotion) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    const onPointerMove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      target.x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      target.y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      if (reduceMotion) {
+        drawFrame();
+      }
+    };
+
+    const onMotionChange = (e) => {
+      reduceMotion = e.matches;
+      cancelAnimationFrame(animId);
+      if (reduceMotion) {
+        drawFrame();
+      } else {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    canvas.addEventListener("pointermove", onPointerMove);
+    motionQuery?.addEventListener?.("change", onMotionChange);
+
+    if (reduceMotion) {
+      drawFrame();
+    } else {
+      animId = requestAnimationFrame(render);
+    }
+
     return () => {
       cancelAnimationFrame(animId);
       canvas.removeEventListener("pointermove", onPointerMove);
+      motionQuery?.removeEventListener?.("change", onMotionChange);
     };
   }, [mode]);
 
@@ -289,6 +331,26 @@ function StratavexMeshLab() {
   ]);
   const [transmitting, setTransmitting] = useState(false);
   const pulseRef = useRef(0);
+  const nodesRef = useRef(nodes);
+  const transmittingRef = useRef(transmitting);
+  const transmitTimerRef = useRef(null);
+  const drawFrameRef = useRef(null);
+
+  useEffect(() => {
+    nodesRef.current = nodes;
+    transmittingRef.current = transmitting;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+      drawFrameRef.current?.();
+    }
+  }, [nodes, transmitting]);
+
+  useEffect(() => {
+    return () => {
+      if (transmitTimerRef.current) {
+        clearTimeout(transmitTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -296,12 +358,15 @@ function StratavexMeshLab() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let reduceMotion = motionQuery?.matches ?? false;
     let animId;
     let frame = 0;
 
-    const render = () => {
+    const drawFrame = () => {
       frame++;
-      animId = requestAnimationFrame(render);
+      const currentNodes = nodesRef.current;
+      const isTransmitting = transmittingRef.current;
 
       const w = canvas.width;
       const h = canvas.height;
@@ -324,30 +389,31 @@ function StratavexMeshLab() {
       }
 
       // Draw mesh interconnections
-      nodes.forEach((n1, i) => {
-        nodes.slice(i + 1).forEach((n2) => {
+      const activePulse = reduceMotion ? (isTransmitting ? 0.6 : 0) : pulseRef.current;
+      currentNodes.forEach((n1, i) => {
+        currentNodes.slice(i + 1).forEach((n2) => {
           const dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);
           if (dist < 220) {
             ctx.beginPath();
             ctx.moveTo(n1.x, n1.y);
             ctx.lineTo(n2.x, n2.y);
             ctx.strokeStyle =
-              pulseRef.current > 0
-                ? `rgba(255, 61, 0, ${0.4 + pulseRef.current * 0.5})`
+              activePulse > 0
+                ? `rgba(255, 61, 0, ${0.4 + activePulse * 0.5})`
                 : "rgba(212, 163, 89, 0.32)";
-            ctx.lineWidth = pulseRef.current > 0 ? 2 : 1;
+            ctx.lineWidth = activePulse > 0 ? 2 : 1;
             ctx.stroke();
           }
         });
       });
 
-      if (pulseRef.current > 0) {
+      if (!reduceMotion && pulseRef.current > 0) {
         pulseRef.current = Math.max(0, pulseRef.current - 0.015);
       }
 
       // Draw relay nodes
-      nodes.forEach((n) => {
-        if (pulseRef.current > 0) {
+      currentNodes.forEach((n) => {
+        if (!reduceMotion && pulseRef.current > 0) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, 12 + (1 - pulseRef.current) * 35, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(255, 61, 0, ${pulseRef.current * 0.65})`;
@@ -368,32 +434,71 @@ function StratavexMeshLab() {
         ctx.fillText(n.id, n.x + 11, n.y + 3);
       });
 
-      if (Math.floor(frame) % 90 === 0 && transmitting) {
+      if (!reduceMotion && Math.floor(frame) % 90 === 0 && isTransmitting) {
         playPacketHop();
       }
     };
 
-    animId = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(animId);
-  }, [nodes, transmitting]);
+    drawFrameRef.current = drawFrame;
+
+    const render = () => {
+      drawFrame();
+      if (!reduceMotion) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    const onMotionChange = (e) => {
+      reduceMotion = e.matches;
+      cancelAnimationFrame(animId);
+      if (reduceMotion) {
+        drawFrame();
+      } else {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    motionQuery?.addEventListener?.("change", onMotionChange);
+
+    if (reduceMotion) {
+      drawFrame();
+    } else {
+      animId = requestAnimationFrame(render);
+    }
+
+    return () => {
+      cancelAnimationFrame(animId);
+      drawFrameRef.current = null;
+      motionQuery?.removeEventListener?.("change", onMotionChange);
+    };
+  }, []);
 
   const handleCanvasClick = (e) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     const x = Math.round((e.clientX - rect.left) * (canvas.width / rect.width));
     const y = Math.round((e.clientY - rect.top) * (canvas.height / rect.height));
 
     playPulse();
-    const newId = `NODE_0${nodes.length + 1}`;
-    setNodes((prev) => [...prev, { id: newId, x, y, isGateway: false }]);
+    setNodes((prev) => {
+      const newId = `NODE_${String(prev.length).padStart(2, "0")}`;
+      return [...prev, { id: newId, x, y, isGateway: false }];
+    });
   };
 
   const handleTransmit = () => {
     playPacketHop();
     pulseRef.current = 1.0;
     setTransmitting(true);
-    setTimeout(() => setTransmitting(false), 1200);
+    if (transmitTimerRef.current) {
+      clearTimeout(transmitTimerRef.current);
+    }
+    transmitTimerRef.current = setTimeout(() => {
+      setTransmitting(false);
+      transmitTimerRef.current = null;
+    }, 1200);
   };
 
   const handleReset = () => {
@@ -482,12 +587,15 @@ function BenchtopWaveformStrip({ carrierMhz, txGain }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    let reduceMotion = motionQuery?.matches ?? false;
     let animId;
     let phase = 0;
 
-    const draw = () => {
-      phase += 0.08;
-      animId = requestAnimationFrame(draw);
+    const drawFrame = () => {
+      if (!reduceMotion) {
+        phase += 0.08;
+      }
 
       const w = canvas.width;
       const h = canvas.height;
@@ -518,8 +626,35 @@ function BenchtopWaveformStrip({ carrierMhz, txGain }) {
       ctx.stroke();
     };
 
-    animId = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(animId);
+    const draw = () => {
+      drawFrame();
+      if (!reduceMotion) {
+        animId = requestAnimationFrame(draw);
+      }
+    };
+
+    const onMotionChange = (e) => {
+      reduceMotion = e.matches;
+      cancelAnimationFrame(animId);
+      if (reduceMotion) {
+        drawFrame();
+      } else {
+        animId = requestAnimationFrame(draw);
+      }
+    };
+
+    motionQuery?.addEventListener?.("change", onMotionChange);
+
+    if (reduceMotion) {
+      drawFrame();
+    } else {
+      animId = requestAnimationFrame(draw);
+    }
+
+    return () => {
+      cancelAnimationFrame(animId);
+      motionQuery?.removeEventListener?.("change", onMotionChange);
+    };
   }, [carrierMhz, txGain]);
 
   return (

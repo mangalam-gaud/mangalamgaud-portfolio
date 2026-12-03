@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   Mail,
   Phone,
@@ -88,7 +88,18 @@ export default function Contact() {
   const [message, setMessage] = useState("");
   const [downloading, setDownloading] = useState(false);
   const [dispatched, setDispatched] = useState(false);
+  const [popupBlocked, setPopupBlocked] = useState(false);
+  const [formError, setFormError] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   usePageChoreography(scopeRef);
 
@@ -132,8 +143,30 @@ export default function Contact() {
 
   const handleWhatsAppDispatch = (e) => {
     e.preventDefault();
+    const trimmedName = senderName.trim();
+    const trimmedMessage = message.trim();
+    if (!trimmedName || !trimmedMessage) {
+      setFormError(
+        !trimmedName && !trimmedMessage
+          ? "Please enter your name/organization and a message."
+          : !trimmedName
+            ? "Please enter your name or organization."
+            : "Please enter a message before sending."
+      );
+      setDispatched(false);
+      setPopupBlocked(false);
+      return;
+    }
+
+    setFormError(null);
     trackContactClick("WhatsApp Form", profile.phone);
-    window.open(whatsappHref, "_blank", "noopener,noreferrer");
+    const popup = window.open(whatsappHref, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      setPopupBlocked(true);
+      setDispatched(false);
+      return;
+    }
+    setPopupBlocked(false);
     setDispatched(true);
   };
 
@@ -141,7 +174,13 @@ export default function Contact() {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = setTimeout(() => {
+        setCopiedEmail(false);
+        copyTimerRef.current = null;
+      }, 2000);
     } catch {
       // Fallback ignored
     }
@@ -293,7 +332,10 @@ export default function Contact() {
                   required
                   maxLength={100}
                   value={senderName}
-                  onChange={(e) => setSenderName(e.target.value)}
+                  onChange={(e) => {
+                    setSenderName(e.target.value);
+                    if (formError) setFormError(null);
+                  }}
                   placeholder="e.g. Elena Rostova / Acme Systems"
                   className="mt-1.5 w-full rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] px-3.5 py-2.5 font-sans text-sm text-[#121210] placeholder:text-zinc-500 focus:border-[#ff3d00] focus:outline-none"
                 />
@@ -324,12 +366,42 @@ export default function Contact() {
                   maxLength={2000}
                   rows={4}
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (formError) setFormError(null);
+                  }}
                   placeholder="Describe the opportunity, engineering scope, or role specifications…"
                   className="mt-1.5 w-full resize-none rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] px-3.5 py-2.5 font-sans text-sm text-[#121210] placeholder:text-zinc-500 focus:border-[#ff3d00] focus:outline-none"
                 />
               </div>
             </div>
+
+            {formError && (
+              <div
+                role="alert"
+                className="rounded-[4px] border border-[#ff3d00] bg-[#ff3d00]/10 px-3.5 py-2.5 font-mono text-xs font-bold text-[#ff3d00]"
+              >
+                {formError}
+              </div>
+            )}
+
+            {popupBlocked && (
+              <div
+                role="status"
+                className="rounded-[4px] border border-[#ff3d00] bg-[#e3dec3] px-3.5 py-2.5 font-mono text-xs font-bold text-[#121210]"
+              >
+                Popup blocked by your browser.{" "}
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline text-[#ff3d00]"
+                >
+                  Open WhatsApp directly
+                </a>
+                .
+              </div>
+            )}
 
             {dispatched && (
               <div className="rounded-[4px] border border-[#121210] bg-[#e3dec3] px-3.5 py-2.5 font-mono text-xs font-bold text-[#121210]">

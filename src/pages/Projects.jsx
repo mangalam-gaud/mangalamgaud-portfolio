@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Layers } from "lucide-react";
 import { projects } from "@/data.js";
 import { SmartImage } from "@/components/ui/Skeleton.jsx";
-import { usePageChoreography } from "@/lib/motion.js";
+import { usePageChoreography, gsap, useGSAP } from "@/lib/motion.js";
 import { trackProjectFilter, trackProjectClick } from "@/lib/analytics.js";
 
 const FILTERS = ["All", "Featured", "Security", "IoT", "Database", "Full-stack", "Live"];
@@ -30,10 +30,42 @@ function matchesFilter(p, filter) {
 export default function Projects() {
   const [filter, setFilter] = useState("All");
   const scopeRef = useRef(null);
+  const gridRef = useRef(null);
+  const isFirstRender = useRef(true);
 
   const visible = useMemo(() => projects.filter((p) => matchesFilter(p, filter)), [filter]);
 
-  usePageChoreography(scopeRef, [filter]);
+  usePageChoreography(scopeRef);
+
+  useGSAP(
+    () => {
+      if (isFirstRender.current) {
+        isFirstRender.current = false;
+        return;
+      }
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const items = gsap.utils.toArray("[data-filter-item]", gridRef.current);
+        if (items.length) {
+          gsap.fromTo(
+            items,
+            { opacity: 0, y: 20, scale: 0.98 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.48,
+              stagger: { each: 0.04, from: "start" },
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+            }
+          );
+        }
+      });
+      return () => mm.revert();
+    },
+    { scope: gridRef, dependencies: [filter], revertOnUpdate: true }
+  );
 
   return (
     <div
@@ -88,7 +120,7 @@ export default function Projects() {
       </div>
 
       {/* Projects Grid */}
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div ref={gridRef} className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((p, i) => (
           <article
             key={p.id}
