@@ -141,7 +141,7 @@ export function CommandPalette({ open, onClose }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search systems, capabilities, or sections…"
             aria-label="Search navigation"
-            className="h-10 w-full bg-transparent font-sans text-sm text-[#121210] placeholder:text-[#787770] focus:outline-none"
+            className="h-10 w-full bg-transparent font-sans text-sm text-[#121210] placeholder:text-[#5e5d56] focus:outline-none"
           />
           <kbd className="rounded-md border border-[#d5d0c5] bg-[#ebe8e2] px-2 py-0.5 font-mono text-[10px] text-[#474741]">
             ESC
@@ -168,18 +168,18 @@ export function CommandPalette({ open, onClose }) {
                 >
                   <span className="flex min-w-0 items-center gap-3">
                     <Icon
-                      className={`h-4 w-4 shrink-0 ${isSelected ? "text-[#ff3d00]" : "text-[#787770]"}`}
+                      className={`h-4 w-4 shrink-0 ${isSelected ? "text-[#c42f00]" : "text-[#5e5d56]"}`}
                       aria-hidden="true"
                     />
                     <span className="min-w-0">
                       <span className="block truncate font-display text-sm font-medium">{r.label}</span>
-                      <span className="block truncate font-mono text-[11px] text-[#787770]">
+                      <span className="block truncate font-mono text-[11px] text-[#5e5d56]">
                         {r.hint}
                       </span>
                     </span>
                   </span>
                   <ArrowUpRight
-                    className={`h-3.5 w-3.5 shrink-0 ${isSelected ? "text-[#ff3d00]" : "opacity-0"}`}
+                    className={`h-3.5 w-3.5 shrink-0 ${isSelected ? "text-[#c42f00]" : "opacity-0"}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -187,13 +187,13 @@ export function CommandPalette({ open, onClose }) {
             );
           })}
           {results.length === 0 && (
-            <li className="px-4 py-8 text-center font-mono text-xs text-[#787770]">
+            <li className="px-4 py-8 text-center font-mono text-xs text-[#5e5d56]">
               No matching results
             </li>
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-[#d5d0c5] bg-[#ebe8e2] px-4 py-2.5 text-[11px] text-[#787770] font-mono">
+        <div className="flex items-center justify-between border-t border-[#d5d0c5] bg-[#ebe8e2] px-4 py-2.5 text-[11px] text-[#5e5d56] font-mono">
           <span>Navigate with ↑↓ • Select with ↵</span>
           <span>mangalamgaud.pages.dev</span>
         </div>

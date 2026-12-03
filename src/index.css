@@ -11,8 +11,8 @@
   --border-ink: #121210;
   --text-primary: #121210;
   --text-secondary: #474741;
-  --text-dim: #787770;
-  --accent-signal: #ff3d00;
+  --text-dim: #5e5d56;
+  --accent-signal: #c83200;
   --accent-brass: #b87333;
 }
 
@@ -25,11 +25,11 @@
 
   --color-text: #121210;
   --color-text-muted: #474741;
-  --color-text-dim: #787770;
+  --color-text-dim: #5e5d56;
 
-  --color-accent: #ff3d00;
-  --color-accent-dark: #cc3100;
-  --color-signal: #ff3d00;
+  --color-accent: #c83200;
+  --color-accent-dark: #a62900;
+  --color-signal: #c83200;
   --color-brass: #b87333;
 
   --color-border: #d5d0c5;
@@ -43,8 +43,8 @@
   --transition-fast: 120ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  --font-display: "Space Grotesk Variable", "Syne Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Space Grotesk Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -152,7 +152,7 @@
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #ff3d00;
+    color: #c42f00;
     font-weight: 700;
   }
 
@@ -195,7 +195,7 @@
 
   /* Mechanical Keycap Triggers (Level +1) */
   .btn-signal {
-    background: #ff3d00;
+    background: #c83200;
     color: #ffffff;
     border: 1px solid #121210;
     border-radius: 4px;
@@ -206,7 +206,7 @@
       background-color 120ms ease;
   }
   .btn-signal:hover {
-    background: #e63700;
+    background: #b22c00;
   }
   .btn-signal:active {
     transform: translateY(2px);
@@ -305,7 +305,7 @@
   left: 16px;
   z-index: 200;
   padding: 10px 16px;
-  background: #ff3d00;
+  background: #c83200;
   color: #ffffff;
   font-family: var(--font-mono);
   font-size: 0.75rem;

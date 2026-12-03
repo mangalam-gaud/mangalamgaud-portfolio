@@ -133,7 +133,7 @@ export function RotaryEncoder({
       </div>
 
       <div className="text-center font-mono">
-        <span className="block text-[9px] font-bold uppercase tracking-wider text-[#787770]">
+        <span className="block text-[9px] font-bold uppercase tracking-wider text-[#5e5d56]">
           {label}
         </span>
         <span className="text-[11px] font-bold text-[#121210]">

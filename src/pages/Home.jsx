@@ -249,6 +249,15 @@ function DrishtipathVisionLab() {
     trackEvent("drishtipath_sensor_switch", { mode: newMode });
   };
 
+  const handleCanvasKeyDown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      const order = ["rgb", "lidar", "thermal"];
+      const next = order[(order.indexOf(mode) + 1) % order.length];
+      switchMode(next);
+    }
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5d0c5] pb-3">
@@ -275,9 +284,9 @@ function DrishtipathVisionLab() {
               aria-pressed={mode === m.id}
               aria-label={`Switch sensor stream to ${m.label}`}
               onClick={() => switchMode(m.id)}
-              className={`min-h-11 rounded-[2px] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00] ${
+              className={`min-h-11 rounded-[2px] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c42f00] ${
                 mode === m.id
-                  ? "bg-[#ff3d00] text-white"
+                  ? "bg-[#c83200] text-white"
                   : "text-[#474741] hover:text-[#121210] hover:bg-[#e3dec3]"
               }`}
             >
@@ -294,8 +303,9 @@ function DrishtipathVisionLab() {
           width={640}
           height={320}
           tabIndex={0}
-          aria-label="Drishtipath assistive ultrasonic and LoRa sensor simulation. Move pointer inside to track targets."
-          className="aspect-[2/1] w-full cursor-crosshair outline-none [touch-action:pan-y]"
+          onKeyDown={handleCanvasKeyDown}
+          aria-label="Drishtipath assistive ultrasonic and LoRa sensor simulation. Move pointer inside to track targets or press Enter or Space to cycle sensor stream mode."
+          className="aspect-[2/1] w-full cursor-crosshair focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff3d00] [touch-action:pan-y]"
         />
 
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-[#302e2b] bg-[#161513]/95 px-3 py-2 font-mono text-[10.5px] text-[#d5d0c5]">
@@ -497,6 +507,23 @@ function StratavexMeshLab() {
     });
   };
 
+  const handleCanvasKeyDown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      playPulse();
+      const count = nodesRef.current.length;
+      trackEvent("stratavex_node_deploy", {
+        node_count: count + 1,
+      });
+      setNodes((prev) => {
+        const newId = `NODE_${String(prev.length).padStart(2, "0")}`;
+        const x = 120 + ((prev.length * 73) % 400);
+        const y = 90 + ((prev.length * 53) % 160);
+        return [...prev, { id: newId, x, y, isGateway: false }];
+      });
+    }
+  };
+
   const handleTransmit = () => {
     playPacketHop();
     trackEvent("stratavex_transmit", { node_count: nodesRef.current.length });
@@ -563,9 +590,10 @@ function StratavexMeshLab() {
           width={640}
           height={320}
           tabIndex={0}
-          aria-label="Stratavex subterranean LoRa mesh topology simulation. Click anywhere to deploy relay nodes."
+          aria-label="Stratavex subterranean LoRa mesh topology simulation. Click anywhere or press Enter or Space to deploy relay nodes."
           onClick={handleCanvasClick}
-          className="aspect-[2/1] w-full cursor-pointer outline-none [touch-action:pan-y]"
+          onKeyDown={handleCanvasKeyDown}
+          className="aspect-[2/1] w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff3d00] [touch-action:pan-y]"
         />
 
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-[#302e2b] bg-[#161513]/95 px-3 py-2 font-mono text-[10.5px] text-[#d5d0c5]">
@@ -573,7 +601,7 @@ function StratavexMeshLab() {
             <span>
               NODES ACTIVE: <strong className="text-[#ff3d00]">{nodes.length}</strong>
             </span>
-            <span className="hidden sm:inline text-[#787770]">
+            <span className="hidden sm:inline text-[#9c9b92]">
               (Click scope to deploy relay nodes)
             </span>
           </div>
@@ -870,7 +898,7 @@ function FlagshipShowcase() {
               location: "flagship_showcase",
             })
           }
-          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#ff3d00] transition-colors hover:text-[#121210]"
+          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#c42f00] transition-colors hover:text-[#121210]"
         >
           <span>View All 12 Systems</span>
           <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
@@ -887,7 +915,7 @@ function FlagshipShowcase() {
             {/* Left Index + Category */}
             <div className="lg:col-span-3">
               <div className="flex items-baseline gap-3">
-                <span className="font-mono text-3xl font-bold text-[#ff3d00]">
+                <span className="font-mono text-3xl font-bold text-[#c42f00]">
                   {sys.index}
                 </span>
                 <span className="rounded-[2px] border border-[#121210] bg-[#e3dec3] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#121210]">
@@ -901,7 +929,7 @@ function FlagshipShowcase() {
 
             {/* Middle Title + Description + Architecture Pipeline */}
             <div className="lg:col-span-6">
-              <h3 className="font-display text-2xl font-bold text-[#121210] transition-colors group-hover:text-[#ff3d00]">
+              <h3 className="font-display text-2xl font-bold text-[#121210] transition-colors group-hover:text-[#c42f00]">
                 {sys.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#474741]">
@@ -920,7 +948,7 @@ function FlagshipShowcase() {
                         {step}
                       </span>
                       {i < sys.pipeline.length - 1 && (
-                        <span className="font-bold text-[#ff3d00]">&rarr;</span>
+                        <span className="font-bold text-[#c42f00]">&rarr;</span>
                       )}
                     </span>
                   ))}
@@ -933,7 +961,7 @@ function FlagshipShowcase() {
               <div className="flex gap-6 lg:flex-col lg:gap-3">
                 {sys.stats.map((st) => (
                   <div key={st.label}>
-                    <span className="block font-mono text-[10px] uppercase text-[#787770]">
+                    <span className="block font-mono text-[10px] uppercase text-[#5e5d56]">
                       {st.label}
                     </span>
                     <span className="font-mono text-lg font-bold text-[#121210]">
@@ -1067,10 +1095,10 @@ function TechnicalCreedAndDossier() {
                 key={c.title}
                 className="rounded-[4px] border border-[#d5d0c5] bg-[#f2efe9] p-5 transition-colors hover:border-[#121210]"
               >
-                <c.icon className="h-5 w-5 text-[#ff3d00]" />
-                <h4 className="mt-3 font-display text-sm font-bold text-[#121210]">
+                <c.icon className="h-5 w-5 text-[#c42f00]" />
+                <h3 className="mt-3 font-display text-sm font-bold text-[#121210]">
                   {c.title}
-                </h4>
+                </h3>
                 <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#474741]">
                   {c.desc}
                 </p>
@@ -1096,7 +1124,7 @@ export default function Home() {
       className="relative z-10 min-h-screen px-4 pt-28 pb-24 sm:px-6 lg:px-8 space-y-20 sm:space-y-28"
     >
       {/* ── SECTION 1: HERO HARDWARE-EDITORIAL SPLIT ── */}
-      <section className="mx-auto flex min-h-[min(820px,calc(100dvh-8rem))] max-w-7xl flex-col justify-center">
+      <section aria-label="Hero overview" className="mx-auto flex min-h-[min(820px,calc(100dvh-8rem))] max-w-7xl flex-col justify-center">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Typographic Identity Column */}
           <div className="min-w-0 space-y-6 lg:col-span-7">
@@ -1121,10 +1149,10 @@ export default function Home() {
             <h1 className="type-hero font-display font-black tracking-tight text-[#121210]">
               MANGALAM
               <br />
-              GAUD<span className="text-[#ff3d00]">.</span>
+              GAUD<span className="text-[#c42f00]">.</span>
             </h1>
 
-            <p className="font-mono text-sm font-bold uppercase tracking-wider text-[#ff3d00] sm:text-base">
+            <p className="font-mono text-sm font-bold uppercase tracking-wider text-[#c42f00] sm:text-base">
               Software, Security &amp; Embedded IoT Developer
             </p>
 
@@ -1169,7 +1197,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("cta_click", { label: "hero_github", location: "hero" })}
-                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#ff3d00] hover:decoration-[#ff3d00]"
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
               >
                 <span>GitHub</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1179,7 +1207,7 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("cta_click", { label: "hero_linkedin", location: "hero" })}
-                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#ff3d00] hover:decoration-[#ff3d00]"
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1187,7 +1215,7 @@ export default function Home() {
               <a
                 href={`mailto:${profile.email}?subject=${encodeURIComponent("Portfolio Inquiry — Mangalam Gaud")}`}
                 onClick={() => trackEvent("cta_click", { label: "hero_mailto", location: "hero" })}
-                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#ff3d00] hover:decoration-[#ff3d00]"
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
               >
                 <span>{profile.email}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1198,7 +1226,7 @@ export default function Home() {
                   playClick();
                   trackEvent("cta_click", { label: "hero_all_projects", location: "hero" });
                 }}
-                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium text-[#121210] underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#ff3d00] hover:decoration-[#ff3d00]"
+                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium text-[#121210] underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
               >
                 <span>12 Projects</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1208,7 +1236,7 @@ export default function Home() {
             {/* Calibrated Telemetry Strip */}
             <div className="grid grid-cols-2 gap-4 border-t border-[#d5d0c5] pt-6 sm:grid-cols-4">
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5e5d56]">
                   KES LMS PORTALS
                 </span>
                 <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
@@ -1216,15 +1244,15 @@ export default function Home() {
                 </span>
               </div>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5e5d56]">
                   PEAK / AVG SGPA
                 </span>
-                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#ff3d00]">
+                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#c42f00]">
                   9.01 / 8.11
                 </span>
               </div>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5e5d56]">
                   LORA ISM BAND
                 </span>
                 <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
@@ -1232,7 +1260,7 @@ export default function Home() {
                 </span>
               </div>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5e5d56]">
                   SYSTEMS BUILT
                 </span>
                 <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
@@ -1260,7 +1288,7 @@ export default function Home() {
               </div>
 
               {/* Silkscreened Instrument Footer */}
-              <div className="pointer-events-none flex items-center justify-between font-mono text-[10px] tracking-widest text-[#787770]">
+              <div className="pointer-events-none flex items-center justify-between font-mono text-[10px] tracking-widest text-[#9c9b92]">
                 <span>+ DRAG_TO_ORBIT</span>
                 <span>WEBGL2_CHASSIS +</span>
               </div>
@@ -1270,17 +1298,17 @@ export default function Home() {
       </section>
 
       {/* ── SECTION 2: PROVING GROUND ── */}
-      <section id="proving-ground" className="scroll-mt-28">
+      <section id="proving-ground" aria-label="Interactive benchtop hardware lab" className="scroll-mt-28">
         <ProvingGroundSection />
       </section>
 
       {/* ── SECTION 3: SWISS-EDITORIAL FLAGSHIP SHOWCASE ── */}
-      <section className="scroll-mt-28">
+      <section aria-label="Flagship systems showcase" className="scroll-mt-28">
         <FlagshipShowcase />
       </section>
 
       {/* ── SECTION 4: TECHNICAL CREED & EXECUTIVE DOSSIER ── */}
-      <section className="scroll-mt-28">
+      <section aria-label="Engineering profile and technical stack" className="scroll-mt-28">
         <TechnicalCreedAndDossier />
       </section>
     </div>
