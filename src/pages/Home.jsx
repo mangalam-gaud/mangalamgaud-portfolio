@@ -721,7 +721,7 @@ function ProvingGroundSection() {
   const [txGain, setTxGain] = useState(75);
 
   return (
-    <div className="chassis-card mx-auto w-full max-w-[1440px] p-6 sm:p-10">
+    <div className="chassis-card mx-auto w-full max-w-[1440px] p-5 sm:p-8">
       <div className="flex flex-col gap-4 border-b border-[#d5d0c5] pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <span className="eyebrow">01 // Interactive Benchtop Lab</span>
@@ -1136,7 +1136,7 @@ export default function Home() {
   return (
     <div
       ref={containerRef}
-      className="relative z-10 min-h-screen px-4 pt-28 pb-24 sm:px-6 lg:px-8 space-y-20 sm:space-y-28"
+      className="relative z-10 min-h-screen px-4 pt-26 pb-20 sm:px-6 lg:px-10 space-y-16 sm:space-y-20"
     >
       {/* ── SECTION 1: HERO HARDWARE-EDITORIAL SPLIT ── */}
       <section aria-label="Hero overview" className="mx-auto flex min-h-[min(780px,calc(100dvh-8rem))] max-w-[1440px] flex-col justify-center">
@@ -1287,7 +1287,7 @@ export default function Home() {
 
           {/* Right Recessed Matte Anodized 3D Hardware Viewport */}
           <div className="flex justify-center lg:col-span-5">
-            <div className="recessed-viewport relative flex h-[410px] sm:h-[480px] w-full max-w-[480px] flex-col justify-between p-3 sm:p-4">
+            <div className="recessed-viewport relative flex w-full max-w-[500px] flex-col gap-2.5 p-3 sm:p-4">
               {/* Silkscreened Instrument Header */}
               <div className="pointer-events-none flex items-center justify-between font-mono text-[9.5px] sm:text-[10px] tracking-widest text-[#d5d0c5]">
                 <span>+ RIG_01 // PCB</span>
@@ -1298,7 +1298,7 @@ export default function Home() {
               </div>
 
               {/* Interactive 3D Hardware PCB & Sensor Rig */}
-              <div className="relative my-auto h-[310px] sm:h-[380px] w-full">
+              <div className="relative w-full">
                 <HeroSingularityCanvas />
               </div>
 

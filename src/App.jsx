@@ -227,8 +227,8 @@ function PortfolioShell() {
               <span className="truncate font-display text-sm font-bold tracking-tight text-[#121210]">
                 Mangalam Gaud
               </span>
-              <span className="truncate font-mono text-[9px] sm:text-[9.5px] uppercase tracking-wider text-[#ff3d00] font-bold">
-                Systems &amp; Security Engineer
+              <span className="truncate font-mono text-[9px] sm:text-[9.5px] uppercase tracking-wider text-[#c42f00] font-bold">
+                Software · Security · IoT
               </span>
             </div>
           </NavLink>

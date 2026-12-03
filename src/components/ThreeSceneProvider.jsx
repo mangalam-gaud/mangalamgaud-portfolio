@@ -69,11 +69,20 @@ export function hasWebGL() {
   }
 }
 
-function HardwareCanvasPlaceholder({ activeSpec }) {
+function HardwareCanvasPlaceholder({ activeSpec, onActivate }) {
   return (
     <div
-      aria-label="Hardware rig schematic preview"
-      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[3px] bg-[#161513] px-3 pt-12 pb-24"
+      role="button"
+      tabIndex={0}
+      onClick={onActivate}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onActivate?.();
+        }
+      }}
+      aria-label={`Launch interactive 3D hardware rig (${activeSpec.title})`}
+      className="group relative flex h-full w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-[3px] bg-[#161513] p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00]"
     >
       <div
         aria-hidden="true"
@@ -81,38 +90,72 @@ function HardwareCanvasPlaceholder({ activeSpec }) {
         style={{
           backgroundImage:
             "linear-gradient(to right, rgba(242, 239, 233, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(242, 239, 233, 0.05) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
+          backgroundSize: "20px 20px",
         }}
       />
-      <div className="relative flex flex-col items-center gap-3 rounded-[4px] border border-[#302e2b] bg-[#1d1c19]/95 px-5 py-4 text-center font-mono">
-        <svg
-          width="176"
-          height="96"
-          viewBox="0 0 176 96"
-          fill="none"
-          aria-hidden="true"
-          className="opacity-90"
-        >
-          <rect x="16" y="18" width="144" height="64" rx="4" stroke="#3c6e47" strokeWidth="1.5" fill="#132217" />
-          <path d="M36 50 H70 M106 50 H136 M88 30 V10" stroke="#ff3d00" strokeWidth="1.5" strokeLinecap="round" />
-          <rect x="28" y="34" width="28" height="32" rx="2" fill="#232220" stroke="#d5d0c5" strokeWidth="1" />
-          <rect x="70" y="30" width="36" height="40" rx="2" fill="#232220" stroke="#ff3d00" strokeWidth="1.2" />
-          <rect x="120" y="36" width="28" height="28" rx="2" fill="#232220" stroke="#d5d0c5" strokeWidth="1" />
-          <circle cx="88" cy="10" r="3" fill="#ff3d00" />
-        </svg>
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#ff3d00]" aria-hidden="true" />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#f2efe9]">
-            {activeSpec.title}
-          </span>
-        </div>
-        <span className="text-[9.5px] uppercase tracking-wider text-[#d5d0c5]">
-          {activeSpec.spec}
-        </span>
-        <span className="text-[9px] uppercase tracking-widest text-[#9c9b92]">
-          INTERACTIVE 3D RIG · MOVE OR CLICK TO LAUNCH
-        </span>
-      </div>
+      <svg
+        viewBox="0 0 360 220"
+        fill="none"
+        aria-hidden="true"
+        className="relative z-10 h-full w-full max-h-[230px]"
+      >
+        {/* PCB Chassis Border & Mounting Holes */}
+        <rect x="34" y="28" width="292" height="164" rx="6" fill="#102216" stroke="#4a8858" strokeWidth="1.5" />
+        <rect x="42" y="36" width="276" height="148" rx="3" stroke="#2c5335" strokeWidth="0.75" strokeDasharray="4 3" />
+        {[
+          [46, 40],
+          [314, 40],
+          [46, 180],
+          [314, 180],
+        ].map(([cx, cy]) => (
+          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4.5" fill="#161513" stroke="#d4a359" strokeWidth="1.2" />
+        ))}
+
+        {/* Sub-GHz Antenna & SMA Feedline */}
+        <path d="M180 28 V8 M180 8 L174 14 M180 8 L186 14" stroke="#ff3d00" strokeWidth="2" strokeLinecap="round" />
+        <path d="M168 28 H192" stroke="#d4a359" strokeWidth="3" />
+        <text x="198" y="18" fill="#d4a359" fontSize="8" fontFamily="monospace">865–867 MHz ISM</text>
+
+        {/* PCB Copper Traces */}
+        <path
+          d="M114 96 H146 M214 96 H246 M180 62 V28 M114 128 H146 M214 128 H246 M180 156 V174 H292"
+          stroke="#ff3d00"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M90 144 V170 H146 M274 140 V164 H214"
+          stroke="#4a8858"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+
+        {/* VL53L1X ToF + BLE Front Module */}
+        <rect x="58" y="74" width="56" height="70" rx="3" fill="#1d1c19" stroke="#d5d0c5" strokeWidth="1.2" />
+        <circle cx="86" cy="96" r="9" fill="#0d0d0c" stroke="#ff3d00" strokeWidth="1.2" />
+        <circle cx="86" cy="96" r="3.5" fill="#ff3d00" opacity="0.85" />
+        <text x="86" y="122" textAnchor="middle" fill="#f2efe9" fontSize="8" fontFamily="monospace" fontWeight="bold">VL53L1X</text>
+        <text x="86" y="134" textAnchor="middle" fill="#9c9b92" fontSize="7" fontFamily="monospace">TOF + BLE</text>
+
+        {/* Central ESP32-C3 + Bus */}
+        <rect x="146" y="62" width="68" height="94" rx="3" fill="#232220" stroke="#ff3d00" strokeWidth="1.5" />
+        <rect x="158" y="76" width="44" height="44" rx="2" fill="#161513" stroke="#d4a359" strokeWidth="1" />
+        <text x="180" y="96" textAnchor="middle" fill="#f2efe9" fontSize="8.5" fontFamily="monospace" fontWeight="bold">ESP32-C3</text>
+        <text x="180" y="108" textAnchor="middle" fill="#ff3d00" fontSize="7" fontFamily="monospace">RISC-V</text>
+        <text x="180" y="142" textAnchor="middle" fill="#9c9b92" fontSize="7" fontFamily="monospace">SPI / I2C BUS</text>
+
+        {/* SX1276 LoRa RF Shield */}
+        <rect x="246" y="76" width="58" height="68" rx="3" fill="#1d1c19" stroke="#d5d0c5" strokeWidth="1.2" />
+        <rect x="254" y="84" width="42" height="30" rx="2" fill="#2b2a27" stroke="#9c9b92" strokeWidth="0.9" />
+        <text x="275" y="102" textAnchor="middle" fill="#f2efe9" fontSize="8" fontFamily="monospace" fontWeight="bold">SX1276</text>
+        <text x="275" y="132" textAnchor="middle" fill="#d4a359" fontSize="7" fontFamily="monospace">LORA RF</text>
+
+        {/* Dimension Callout */}
+        <path d="M34 204 H326" stroke="#5e5d56" strokeWidth="0.8" />
+        <text x="180" y="214" textAnchor="middle" fill="#9c9b92" fontSize="7.5" fontFamily="monospace">
+          CLICK OR MOVE POINTER TO LAUNCH LIVE 3D RIG
+        </text>
+      </svg>
     </div>
   );
 }
@@ -184,9 +227,9 @@ export function HeroSingularityCanvas() {
   }
 
   return (
-    <div className="relative h-full w-full select-none">
-      {/* Live Subsystem Callout Overlay */}
-      <div className="pointer-events-none absolute top-1 left-1 right-1 z-20 flex flex-col gap-0.5 rounded-[3px] border border-[#302e2b] bg-[#161513]/90 px-2.5 py-1.5">
+    <div className="flex w-full flex-col gap-2.5 select-none">
+      {/* Live Subsystem Callout Header */}
+      <div className="flex flex-col gap-0.5 rounded-[3px] border border-[#302e2b] bg-[#161513] px-2.5 py-1.5">
         <div className="flex items-center justify-between font-mono text-[9.5px] font-bold tracking-wider text-[#ff3d00]">
           <span>{activeSpec.title}</span>
           <span className="hidden sm:inline">CLICK 3D PART TO INSPECT</span>
@@ -196,37 +239,40 @@ export function HeroSingularityCanvas() {
         </span>
       </div>
 
-      {canvasReady ? (
-        <Suspense fallback={<HardwareCanvasPlaceholder activeSpec={activeSpec} />}>
-          <ThreeHardwareCanvas
-            mode={mode}
-            selectedPart={selectedPart}
-            onSelectPart={setSelectedPart}
-            onContextLostChange={setContextLost}
-          />
-        </Suspense>
-      ) : (
-        <HardwareCanvasPlaceholder activeSpec={activeSpec} />
-      )}
+      {/* Unobstructed 3D / CAD Viewport */}
+      <div className="relative h-[225px] w-full overflow-hidden rounded-[3px] border border-[#302e2b] bg-[#161513] sm:h-[265px]">
+        {canvasReady ? (
+          <Suspense fallback={<HardwareCanvasPlaceholder activeSpec={activeSpec} onActivate={() => setCanvasReady(true)} />}>
+            <ThreeHardwareCanvas
+              mode={mode}
+              selectedPart={selectedPart}
+              onSelectPart={setSelectedPart}
+              onContextLostChange={setContextLost}
+            />
+          </Suspense>
+        ) : (
+          <HardwareCanvasPlaceholder activeSpec={activeSpec} onActivate={() => setCanvasReady(true)} />
+        )}
 
-      {contextLost && (
-        <div className="absolute inset-0 z-25 flex flex-col items-center justify-center gap-2 rounded-[3px] border border-[#302e2b] bg-[#161513]/95 p-4 text-center font-mono">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff3d00]">
-            [ WEBGL CONTEXT LOST ]
-          </span>
-          <span className="text-[10px] text-[#d5d0c5]">
-            Waiting for GPU context restoration…
-          </span>
-        </div>
-      )}
+        {contextLost && (
+          <div className="absolute inset-0 z-25 flex flex-col items-center justify-center gap-2 rounded-[3px] border border-[#302e2b] bg-[#161513]/95 p-4 text-center font-mono">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff3d00]">
+              [ WEBGL CONTEXT LOST ]
+            </span>
+            <span className="text-[10px] text-[#d5d0c5]">
+              Waiting for GPU context restoration…
+            </span>
+          </div>
+        )}
+      </div>
 
-      {/* Bottom Dual Control Strip: Subsystems + Render Modes */}
-      <div className="absolute bottom-2 left-1 right-1 z-30 flex flex-col items-center gap-1.5">
+      {/* Dedicated Bottom Bezel Controls: Subsystems + Render Modes */}
+      <div className="flex flex-col items-center gap-1.5 border-t border-[#302e2b] pt-2">
         {/* Subsystem Focus Pills */}
         <div
           role="group"
           aria-label="Inspect 3D hardware subsystem"
-          className="flex flex-wrap items-center justify-center gap-1 rounded-[3px] border border-[#302e2b] bg-[#161513]/95 p-1"
+          className="flex flex-wrap items-center justify-center gap-1 rounded-[3px] border border-[#302e2b] bg-[#161513] p-1"
         >
           {Object.values(HARDWARE_SUBSYSTEMS).map((sub) => (
             <button
@@ -237,7 +283,7 @@ export function HeroSingularityCanvas() {
               className={`inline-flex min-h-11 lg:min-h-[30px] items-center rounded-[2px] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider transition-all ${
                 selectedPart === sub.id
                   ? "bg-[#e3dec3] text-[#121210]"
-                  : "text-[#787770] hover:text-[#f2efe9]"
+                  : "text-[#9c9b92] hover:text-[#f2efe9]"
               }`}
             >
               {sub.label}
@@ -249,7 +295,7 @@ export function HeroSingularityCanvas() {
         <div
           role="group"
           aria-label="3D Hardware Rig inspection modes"
-          className="flex items-center gap-1.5 rounded border border-[#302e2b] bg-[#161513]/95 p-1"
+          className="flex items-center gap-1.5 rounded border border-[#302e2b] bg-[#161513] p-1"
         >
           {[
             { id: "assembled", label: "ASSEMBLED" },
@@ -264,7 +310,7 @@ export function HeroSingularityCanvas() {
               onClick={() => switchMode(m.id)}
               className={`min-h-11 lg:min-h-[30px] rounded-[3px] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-150 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00] ${
                 mode === m.id
-                  ? "bg-[#ff3d00] text-white border border-[#121210]"
+                  ? "bg-[#c83200] text-white border border-[#121210]"
                   : "text-[#d5d0c5] hover:text-white hover:bg-[#302e2b]/60"
               }`}
             >
