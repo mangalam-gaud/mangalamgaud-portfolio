@@ -31,6 +31,8 @@ export function CommandPalette({ open, onClose }) {
   const [active, setActive] = useState(0);
   const navigate = useNavigate();
   const inputRef = useRef(null);
+  const dialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -40,9 +42,16 @@ export function CommandPalette({ open, onClose }) {
 
   useEffect(() => {
     if (open) {
+      previousFocusRef.current = document.activeElement;
       setQuery("");
       setActive(0);
       inputRef.current?.focus();
+    } else if (previousFocusRef.current) {
+      const prev = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (typeof prev.focus === "function" && prev.isConnected !== false) {
+        prev.focus();
+      }
     }
   }, [open]);
 
@@ -59,6 +68,28 @@ export function CommandPalette({ open, onClose }) {
   };
 
   const onKeyDown = (e) => {
+    if (e.key === "Tab") {
+      const focusables = dialogRef.current?.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusables || focusables.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+
     if (e.key === "Escape") {
       e.preventDefault();
       onClose();
@@ -80,6 +111,7 @@ export function CommandPalette({ open, onClose }) {
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"

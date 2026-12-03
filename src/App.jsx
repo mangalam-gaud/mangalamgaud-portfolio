@@ -188,7 +188,7 @@ function PortfolioShell() {
   }, [location.pathname, location.search]);
 
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-[#f2efe9] text-[#121210] selection:bg-[#ff3d00] selection:text-white">
+    <div className="flex min-h-dvh flex-col overflow-x-clip bg-[#f2efe9] text-[#121210] selection:bg-[#ff3d00] selection:text-white">
       <SEOHead pathname={location.pathname} />
       <PWAInstall />
       <UpdateToast />
@@ -207,6 +207,8 @@ function PortfolioShell() {
 
       {/* Top Precision Instrument Rail */}
       <header
+        inert={!headerVisible}
+        aria-hidden={!headerVisible}
         className={`fixed inset-x-0 top-0 z-[100] px-3 pt-3 sm:px-6 lg:px-8 transition-transform duration-300 ease-out ${
           headerVisible ? "translate-y-0" : "-translate-y-full pointer-events-none"
         }`}
@@ -290,7 +292,7 @@ function PortfolioShell() {
       {/* Main Content Area */}
       <main id="main" tabIndex={-1} className="relative z-10 flex-grow outline-none">
         <div ref={routeWrapRef} className="min-h-dvh">
-          <ErrorBoundary>
+          <ErrorBoundary key={location.pathname}>
             <Suspense fallback={<RouteSkeleton />}>
               <Routes location={location}>
                 <Route path="/" element={<Home />} />

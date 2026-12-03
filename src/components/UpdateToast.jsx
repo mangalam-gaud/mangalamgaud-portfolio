@@ -19,26 +19,45 @@ export function UpdateToast() {
     };
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
+    let activeReg = null;
+    let onUpdateFound = null;
+    let installingSw = null;
+    let onStateChange = null;
+
     navigator.serviceWorker.getRegistration?.().then((reg) => {
       if (cancelled || !reg) return;
       regRef.current = reg;
+      activeReg = reg;
       const announce = () => {
         if (reg.waiting && navigator.serviceWorker.controller) setUpdateReady(true);
       };
       announce();
-      reg.addEventListener("updatefound", () => {
+      onUpdateFound = () => {
+        if (installingSw && onStateChange) {
+          installingSw.removeEventListener("statechange", onStateChange);
+        }
         const sw = reg.installing;
-        sw?.addEventListener("statechange", () => {
+        if (!sw) return;
+        installingSw = sw;
+        onStateChange = () => {
           if (sw.state === "installed" && navigator.serviceWorker.controller) {
             setUpdateReady(true);
           }
-        });
-      });
+        };
+        sw.addEventListener("statechange", onStateChange);
+      };
+      reg.addEventListener("updatefound", onUpdateFound);
     });
 
     return () => {
       cancelled = true;
       navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+      if (activeReg && onUpdateFound) {
+        activeReg.removeEventListener("updatefound", onUpdateFound);
+      }
+      if (installingSw && onStateChange) {
+        installingSw.removeEventListener("statechange", onStateChange);
+      }
     };
   }, []);
 

@@ -3,6 +3,7 @@
 import {
   Component,
   createContext,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -74,7 +75,19 @@ class SceneBoundary extends Component {
     return { failed: true };
   }
   render() {
-    return this.state.failed ? null : this.props.children;
+    if (this.state.failed) {
+      return (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 rounded-[3px] border border-[#302e2b] bg-[#161513] p-4 text-center font-mono">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff3d00]">
+            [ 3D HARDWARE RIG · UNAVAILABLE ]
+          </span>
+          <span className="text-[10px] text-[#d5d0c5]">
+            WebGL renderer encountered an error.
+          </span>
+        </div>
+      );
+    }
+    return this.props.children;
   }
 }
 
@@ -138,11 +151,13 @@ function HardwareRigScene({ mode, selectedPart, onSelectPart, containerRef }) {
     container.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
 
     return () => {
       container.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
     };
   }, [containerRef]);
 
@@ -459,17 +474,32 @@ function HardwareRigScene({ mode, selectedPart, onSelectPart, containerRef }) {
  * Dedicated In-Layout Interactive 3D Hardware Rig Inspector
  */
 export function HeroSingularityCanvas() {
-  const containerRef = useRef(null);
+  const sceneCtx = useContext(ThreeSceneContext);
+  const canvasWrapRef = useRef(null);
+  const contextCleanupRef = useRef(null);
   const [mode, setMode] = useState("assembled");
   const [selectedPart, setSelectedPart] = useState("all");
-  const [canRender, setCanRender] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
+  const [standaloneCanRender, setStandaloneCanRender] = useState(false);
 
   useEffect(() => {
+    if (sceneCtx) return;
     const isReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setCanRender(!isReduced && hasWebGL());
+    setStandaloneCanRender(!isReduced && hasWebGL());
+  }, [sceneCtx]);
+
+  useEffect(() => {
+    return () => {
+      contextCleanupRef.current?.();
+      contextCleanupRef.current = null;
+    };
   }, []);
+
+  const canRender = sceneCtx
+    ? !sceneCtx.prefersReduced && sceneCtx.webgl
+    : standaloneCanRender;
 
   const switchMode = (newMode) => {
     playPulse();
@@ -493,10 +523,7 @@ export function HeroSingularityCanvas() {
   }
 
   return (
-    <div
-      ref={containerRef}
-      className="relative h-full w-full select-none cursor-grab active:cursor-grabbing"
-    >
+    <div className="relative h-full w-full select-none">
       {/* Live Subsystem Callout Overlay */}
       <div className="pointer-events-none absolute top-1 left-1 right-1 z-20 flex flex-col gap-0.5 rounded-[3px] border border-[#302e2b] bg-[#161513]/90 px-2.5 py-1.5">
         <div className="flex items-center justify-between font-mono text-[9.5px] font-bold tracking-wider text-[#ff3d00]">
@@ -508,29 +535,62 @@ export function HeroSingularityCanvas() {
         </span>
       </div>
 
-      <SceneBoundary>
-        <Canvas
-          dpr={[1, 2]}
-          frameloop="always"
-          camera={{ position: [0, 0.45, 5.2], fov: 42 }}
-          gl={{
-            antialias: true,
-            alpha: true,
-            powerPreference: "high-performance",
-            preserveDrawingBuffer: false,
-            toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.15,
-          }}
-          className="h-full w-full bg-transparent"
-        >
-          <HardwareRigScene
-            mode={mode}
-            selectedPart={selectedPart}
-            onSelectPart={setSelectedPart}
-            containerRef={containerRef}
-          />
-        </Canvas>
-      </SceneBoundary>
+      <div
+        ref={canvasWrapRef}
+        className="h-full w-full touch-none cursor-grab active:cursor-grabbing"
+      >
+        <SceneBoundary>
+          <Canvas
+            dpr={[1, 2]}
+            frameloop="always"
+            camera={{ position: [0, 0.45, 5.2], fov: 42 }}
+            gl={{
+              antialias: true,
+              alpha: true,
+              powerPreference: "high-performance",
+              preserveDrawingBuffer: false,
+              toneMapping: THREE.ACESFilmicToneMapping,
+              toneMappingExposure: 1.15,
+            }}
+            onCreated={({ gl }) => {
+              contextCleanupRef.current?.();
+              const el = gl.domElement;
+              const onLost = (e) => {
+                e.preventDefault();
+                setContextLost(true);
+              };
+              const onRestored = () => {
+                setContextLost(false);
+              };
+              el.addEventListener("webglcontextlost", onLost);
+              el.addEventListener("webglcontextrestored", onRestored);
+              contextCleanupRef.current = () => {
+                el.removeEventListener("webglcontextlost", onLost);
+                el.removeEventListener("webglcontextrestored", onRestored);
+              };
+            }}
+            className="h-full w-full bg-transparent"
+          >
+            <HardwareRigScene
+              mode={mode}
+              selectedPart={selectedPart}
+              onSelectPart={setSelectedPart}
+              containerRef={canvasWrapRef}
+            />
+          </Canvas>
+        </SceneBoundary>
+      </div>
+
+      {contextLost && (
+        <div className="absolute inset-0 z-25 flex flex-col items-center justify-center gap-2 rounded-[3px] border border-[#302e2b] bg-[#161513]/95 p-4 text-center font-mono">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#ff3d00]">
+            [ WEBGL CONTEXT LOST ]
+          </span>
+          <span className="text-[10px] text-[#d5d0c5]">
+            Waiting for GPU context restoration…
+          </span>
+        </div>
+      )}
 
       {/* Bottom Dual Control Strip: Subsystems + Render Modes */}
       <div className="absolute bottom-2 left-1 right-1 z-30 flex flex-col items-center gap-1.5">

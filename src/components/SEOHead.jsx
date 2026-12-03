@@ -5,8 +5,10 @@ import { profile, siteUrl } from "@/data.js";
 import { buildMeta, isKnownPath } from "@/lib/meta.js";
 
 export function SEOHead({ pathname }) {
-  const { title, desc, type, image, imageWidth, imageHeight } = buildMeta(pathname);
-  const isKnownRoute = isKnownPath(pathname);
+  const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "") || "/";
+  const canonicalUrl = `${siteUrl}${normalizedPath}`;
+  const { title, desc, type, image, imageWidth, imageHeight } = buildMeta(normalizedPath);
+  const isKnownRoute = isKnownPath(normalizedPath);
 
   const personEntity = {
     "@context": "https://schema.org",
@@ -47,7 +49,7 @@ export function SEOHead({ pathname }) {
       "@type": type,
       name: title,
       description: desc,
-      url: `${siteUrl}${pathname}`,
+      url: canonicalUrl,
       image: `${siteUrl}/mangalam-gaud.webp`,
       primaryImageOfPage: image,
       mainEntity: { "@id": `${siteUrl}/#person` },
@@ -76,7 +78,7 @@ export function SEOHead({ pathname }) {
     setMeta("robots", isKnownRoute ? "index,follow" : "noindex,follow");
     setMeta("og:type", "website", "property");
     setMeta("og:site_name", "Mangalam Gaud", "property");
-    setMeta("og:url", `${siteUrl}${pathname}`, "property");
+    setMeta("og:url", canonicalUrl, "property");
     setMeta("og:title", title, "property");
     setMeta("og:description", desc, "property");
     setMeta("og:image", image, "property");
@@ -95,7 +97,7 @@ export function SEOHead({ pathname }) {
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    canonical.href = `${siteUrl}${pathname === "/" ? "/" : pathname}`;
+    canonical.href = canonicalUrl;
 
     let script = document.querySelector('script[type="application/ld+json"]');
     if (!script) {
@@ -104,7 +106,7 @@ export function SEOHead({ pathname }) {
       document.head.appendChild(script);
     }
     script.textContent = jsonLd;
-  }, [pathname, title, desc, image, imageWidth, imageHeight, jsonLd, isKnownRoute]);
+  }, [canonicalUrl, title, desc, image, imageWidth, imageHeight, jsonLd, isKnownRoute]);
 
   return null;
 }

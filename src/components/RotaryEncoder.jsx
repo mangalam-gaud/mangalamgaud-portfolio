@@ -37,13 +37,24 @@ export function RotaryEncoder({
     }
   };
 
-  const onPointerUp = (e) => {
+  const endDrag = (e, shouldPlayClick = true) => {
     if (dragRef.current.active) {
       dragRef.current.active = false;
-      e.currentTarget.releasePointerCapture(e.pointerId);
-      playClick();
+      try {
+        if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore if pointer capture was already released
+      }
+      if (shouldPlayClick) {
+        playClick();
+      }
     }
   };
+
+  const onPointerUp = (e) => endDrag(e, true);
+  const onPointerCancel = (e) => endDrag(e, false);
 
   const onKeyDown = (e) => {
     if (e.key === "ArrowUp" || e.key === "ArrowRight") {
@@ -72,6 +83,7 @@ export function RotaryEncoder({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
         onKeyDown={onKeyDown}
         className="relative flex h-16 w-16 cursor-ns-resize items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00] [touch-action:none]"
       >

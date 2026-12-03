@@ -50,9 +50,12 @@ export function SmartImage({
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    setFailed(false);
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
       setLoaded(true);
+    } else {
+      setLoaded(false);
     }
   }, [src]);
 

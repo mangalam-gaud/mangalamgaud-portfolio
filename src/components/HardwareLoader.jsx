@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const SEGMENTS = 20;
 
@@ -13,19 +13,44 @@ export function HardwareLoader() {
   const [phase, setPhase] = useState(() => {
     if (typeof window === "undefined") return "done";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const seen = window.sessionStorage?.getItem("mg_calibrated") === "1";
+    let seen = false;
+    try {
+      seen = window.sessionStorage?.getItem("mg_calibrated") === "1";
+    } catch {
+      seen = false;
+    }
     return reduced || seen ? "done" : "running";
   });
   const [progress, setProgress] = useState(0);
+  const timersRef = useRef({ frame: 0, exitTimer: 0, doneTimer: 0 });
+
+  const clearScheduled = useCallback(() => {
+    const { frame, exitTimer, doneTimer } = timersRef.current;
+    if (frame) cancelAnimationFrame(frame);
+    if (exitTimer) clearTimeout(exitTimer);
+    if (doneTimer) clearTimeout(doneTimer);
+    timersRef.current = { frame: 0, exitTimer: 0, doneTimer: 0 };
+  }, []);
+
+  const handleSkip = useCallback(() => {
+    clearScheduled();
+    try {
+      window.sessionStorage?.setItem("mg_calibrated", "1");
+    } catch {
+      // Ignore
+    }
+    setPhase("done");
+  }, [clearScheduled]);
 
   useEffect(() => {
     if (phase !== "running") return;
 
-    let frame;
+    let cancelled = false;
     const start = performance.now();
     const duration = 980; // crisp sub-1s calibration sweep
 
     const tick = (now) => {
+      if (cancelled) return;
       const elapsed = now - start;
       const t = Math.min(1, elapsed / duration);
       // Ease-out cubic progression
@@ -33,21 +58,28 @@ export function HardwareLoader() {
       setProgress(Math.round(eased * 100));
 
       if (t < 1) {
-        frame = requestAnimationFrame(tick);
+        timersRef.current.frame = requestAnimationFrame(tick);
       } else {
         try {
           window.sessionStorage?.setItem("mg_calibrated", "1");
         } catch {
           // Ignore storage error
         }
-        setTimeout(() => setPhase("exiting"), 140);
-        setTimeout(() => setPhase("done"), 540);
+        timersRef.current.exitTimer = window.setTimeout(() => {
+          if (!cancelled) setPhase("exiting");
+        }, 140);
+        timersRef.current.doneTimer = window.setTimeout(() => {
+          if (!cancelled) setPhase("done");
+        }, 540);
       }
     };
 
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [phase]);
+    timersRef.current.frame = requestAnimationFrame(tick);
+    return () => {
+      cancelled = true;
+      clearScheduled();
+    };
+  }, [phase, clearScheduled]);
 
   if (phase === "done") return null;
 
@@ -57,14 +89,7 @@ export function HardwareLoader() {
     <div
       role="status"
       aria-label="Calibrating portfolio workspace"
-      onClick={() => {
-        try {
-          window.sessionStorage?.setItem("mg_calibrated", "1");
-        } catch {
-          // Ignore
-        }
-        setPhase("done");
-      }}
+      onClick={handleSkip}
       className={`fixed inset-0 z-[300] flex flex-col items-center justify-center bg-[#f2efe9] px-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         phase === "exiting" ? "-translate-y-full pointer-events-none" : "translate-y-0"
       }`}
@@ -145,9 +170,16 @@ export function HardwareLoader() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-6 font-mono text-[9.5px] uppercase tracking-widest text-[#787770]">
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          handleSkip();
+        }}
+        className="absolute bottom-6 rounded px-2 py-1 font-mono text-[9.5px] uppercase tracking-widest text-[#787770] transition-colors hover:text-[#121210] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00]"
+      >
         Click anywhere to skip
-      </div>
+      </button>
     </div>
   );
 }

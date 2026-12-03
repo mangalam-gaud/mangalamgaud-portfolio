@@ -31,8 +31,29 @@ export const Button = forwardRef(function Button(
   const cls = `${base} ${variants[variant] || variants.accent} ${className}`;
 
   if (asChild) {
+    if (React.isValidElement(children)) {
+      const childClass = [cls, children.props?.className].filter(Boolean).join(" ");
+      const content = startIcon ? (
+        <>
+          <span className="shrink-0">{startIcon}</span>
+          {children.props?.children}
+        </>
+      ) : (
+        children.props?.children
+      );
+      return React.cloneElement(
+        children,
+        {
+          ...props,
+          ref,
+          className: childClass,
+          ...(disabled ? { "aria-disabled": true } : {}),
+        },
+        content
+      );
+    }
     return (
-      <span className={cls}>
+      <span ref={ref} className={cls} {...props}>
         {startIcon && <span className="shrink-0">{startIcon}</span>}
         {children}
       </span>
