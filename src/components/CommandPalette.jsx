@@ -59,7 +59,21 @@ export function CommandPalette({ open, onClose }) {
     setActive(0);
   }, [query]);
 
+  useEffect(() => {
+    const q = query.trim();
+    if (!open || !q || results.length > 0) return;
+    const timer = window.setTimeout(() => {
+      trackCommandPalette("no_results", q);
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [open, query, results.length]);
+
   if (!open) return null;
+
+  const handleDismiss = (method) => {
+    trackCommandPalette("dismiss", method);
+    onClose();
+  };
 
   const go = (path, label) => {
     trackCommandPalette("select", label || path);
@@ -92,7 +106,7 @@ export function CommandPalette({ open, onClose }) {
 
     if (e.key === "Escape") {
       e.preventDefault();
-      onClose();
+      handleDismiss("escape");
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
       setActive((a) => (results.length ? (a + 1) % results.length : 0));
@@ -107,8 +121,8 @@ export function CommandPalette({ open, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[130] flex items-start justify-center bg-[#f2efe9]/95 px-4 pt-[14vh] backdrop-blur-xl"
-      onClick={onClose}
+      className="fixed inset-0 z-[130] flex items-start justify-center bg-[#f2efe9]/95 px-4 pt-4 sm:pt-[12dvh] backdrop-blur-xl"
+      onClick={() => handleDismiss("backdrop")}
     >
       <div
         ref={dialogRef}
@@ -117,7 +131,7 @@ export function CommandPalette({ open, onClose }) {
         aria-label="Command palette"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
-        className="w-full max-w-xl overflow-hidden rounded-[4px] border border-[#121210] bg-[#f6f3ed] shadow-[0_6px_0_#121210]"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-xl flex-col overflow-hidden rounded-[4px] border border-[#121210] bg-[#f6f3ed] shadow-[0_6px_0_#121210]"
       >
         <div className="flex items-center gap-3 border-b border-[#d5d0c5] bg-[#f6f3ed] px-4 py-3">
           <Search className="h-4 w-4 shrink-0 text-[#ff3d00]" aria-hidden="true" />
@@ -134,7 +148,7 @@ export function CommandPalette({ open, onClose }) {
           </kbd>
         </div>
 
-        <ul role="listbox" aria-label="Destinations" className="max-h-[50vh] overflow-y-auto p-2">
+        <ul role="listbox" aria-label="Destinations" className="max-h-[min(50dvh,calc(100dvh-9rem))] overflow-y-auto p-2">
           {results.map((r, i) => {
             const Icon = r.group === "Sections" ? Compass : FolderGit2;
             const isSelected = i === active;

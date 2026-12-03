@@ -37,7 +37,7 @@ import { RouteSkeleton } from "@/components/ui/Skeleton.jsx";
 import { ThreeSceneProvider } from "@/components/ThreeSceneProvider.jsx";
 import { gsap, ScrollTrigger } from "@/lib/motion.js";
 import { profile } from "@/data.js";
-import { trackPageView, trackCommandPalette } from "@/lib/analytics.js";
+import { trackPageView, trackCommandPalette, trackEvent, trackContactClick } from "@/lib/analytics.js";
 
 function lazyPage(load) {
   let reloaded = false;
@@ -235,7 +235,6 @@ function PortfolioShell() {
               { path: "/skills", label: "Skills" },
               { path: "/about", label: "Bio" },
               { path: "/experience", label: "Experience" },
-              { path: "/resume", label: "Résumé" },
               { path: "/contact", label: "Contact" },
             ].map(({ path, label }) => (
               <NavLink
@@ -258,9 +257,12 @@ function PortfolioShell() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={toggleSound}
+              onClick={() => {
+                trackEvent("sound_toggle", { enabled: !soundOn });
+                toggleSound();
+              }}
               aria-label={soundOn ? "Mute interface tactile audio" : "Enable tactile sound synthesizer"}
-              className="btn-putty flex h-9 w-9 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00]"
+              className="btn-putty flex min-h-11 min-w-11 lg:h-9 lg:w-9 lg:min-h-0 lg:min-w-0 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00]"
             >
               {soundOn ? (
                 <Volume2 className="h-4 w-4 text-[#ff3d00]" aria-hidden="true" />
@@ -273,7 +275,7 @@ function PortfolioShell() {
               type="button"
               onClick={openPalette}
               aria-label="Open command palette"
-              className="btn-putty flex h-9 items-center gap-2 px-2.5 font-mono text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00]"
+              className="btn-putty flex min-h-11 min-w-11 lg:h-9 lg:min-h-0 lg:min-w-0 items-center justify-center gap-2 px-2.5 font-mono text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00]"
             >
               <Search className="h-3.5 w-3.5 text-[#121210]" aria-hidden="true" />
               <span className="hidden sm:inline">⌘K</span>
@@ -281,7 +283,7 @@ function PortfolioShell() {
 
             <NavLink
               to="/resume"
-              className="btn-signal hidden h-9 items-center px-4 font-mono text-[11px] font-bold uppercase tracking-wider sm:inline-flex"
+              className="btn-signal hidden min-h-11 lg:h-9 lg:min-h-0 items-center px-4 font-mono text-[11px] font-bold uppercase tracking-wider sm:inline-flex"
             >
               Résumé
             </NavLink>
@@ -315,7 +317,10 @@ function PortfolioShell() {
                       <div className="mt-8">
                         <button
                           type="button"
-                          onClick={() => navigate("/")}
+                          onClick={() => {
+                            trackEvent("not_found_return_home", { from_path: location.pathname });
+                            navigate("/");
+                          }}
                           className="btn-signal inline-flex min-h-11 items-center px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-wider"
                         >
                           Return Home
@@ -347,7 +352,8 @@ function PortfolioShell() {
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#ff3d00]"
+              onClick={() => trackContactClick("github", "footer")}
+              className="inline-flex min-h-11 px-1.5 lg:min-h-0 items-center gap-1 transition-colors hover:text-[#ff3d00]"
             >
               GitHub <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
@@ -355,7 +361,8 @@ function PortfolioShell() {
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#ff3d00]"
+              onClick={() => trackContactClick("linkedin", "footer")}
+              className="inline-flex min-h-11 px-1.5 lg:min-h-0 items-center gap-1 transition-colors hover:text-[#ff3d00]"
             >
               LinkedIn <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
@@ -363,7 +370,8 @@ function PortfolioShell() {
               href={profile.x}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#ff3d00]"
+              onClick={() => trackContactClick("x", "footer")}
+              className="inline-flex min-h-11 px-1.5 lg:min-h-0 items-center gap-1 transition-colors hover:text-[#ff3d00]"
             >
               X <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
@@ -371,7 +379,8 @@ function PortfolioShell() {
               href={profile.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#ff3d00]"
+              onClick={() => trackContactClick("instagram", "footer")}
+              className="inline-flex min-h-11 px-1.5 lg:min-h-0 items-center gap-1 transition-colors hover:text-[#ff3d00]"
             >
               Instagram <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
@@ -379,7 +388,8 @@ function PortfolioShell() {
               href={profile.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#ff3d00]"
+              onClick={() => trackContactClick("youtube", "footer")}
+              className="inline-flex min-h-11 px-1.5 lg:min-h-0 items-center gap-1 transition-colors hover:text-[#ff3d00]"
             >
               YouTube <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
@@ -390,7 +400,7 @@ function PortfolioShell() {
       {/* Mobile / Tablet Ergonomic Bottom Dock */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-[92] border-t border-[#121210] bg-[#f2efe9]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-[96] border-t border-[#121210] bg-[#f2efe9]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
         {moreOpen && (
           <div className="border-b border-[#d5d0c5] bg-[#ebe8e2] p-4">
@@ -402,7 +412,7 @@ function PortfolioShell() {
                 type="button"
                 onClick={() => setMoreOpen(false)}
                 aria-label="Close drawer"
-                className="flex h-8 w-8 items-center justify-center rounded border border-[#d5d0c5] text-[#121210]"
+                className="flex h-11 w-11 items-center justify-center rounded border border-[#d5d0c5] text-[#121210]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -445,7 +455,13 @@ function PortfolioShell() {
           ))}
           <button
             type="button"
-            onClick={() => setMoreOpen((o) => !o)}
+            onClick={() =>
+              setMoreOpen((o) => {
+                const next = !o;
+                trackEvent("mobile_more_drawer_toggle", { open: next });
+                return next;
+              })
+            }
             aria-expanded={moreOpen}
             className={`flex min-h-14 flex-col items-center justify-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.1em] ${
               moreOpen ? "text-[#ff3d00] font-bold" : "text-[#474741]"

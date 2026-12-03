@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics.js";
 
 export function UpdateToast() {
   const [updateReady, setUpdateReady] = useState(false);
@@ -64,6 +65,9 @@ export function UpdateToast() {
   if (!updateReady) return null;
 
   const applyUpdate = () => {
+    trackEvent("sw_update_click", {
+      has_waiting: Boolean(regRef.current?.waiting),
+    });
     setUpdating(true);
     const waiting = regRef.current?.waiting;
     if (waiting) {
@@ -79,14 +83,14 @@ export function UpdateToast() {
     <div
       role="status"
       aria-live="polite"
-      className="cyber-card fixed bottom-20 lg:bottom-6 left-1/2 z-[95] flex -translate-x-1/2 items-center gap-3 rounded-[4px] border-[#121210] px-5 py-2.5 shadow-[0_4px_0_#121210]"
+      className="cyber-card fixed top-20 right-4 left-4 sm:left-auto sm:right-6 w-[calc(100vw-2rem)] sm:w-auto max-w-md z-[95] flex items-center justify-between gap-3 rounded-[4px] border-[#121210] px-5 py-2.5 shadow-[0_4px_0_#121210]"
     >
       <span className="font-mono text-xs font-bold text-[#121210]">A new update is available.</span>
       <button
         type="button"
         onClick={applyUpdate}
         disabled={updating}
-        className="btn-signal inline-flex min-h-8 items-center px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider disabled:opacity-60"
+        className="btn-signal inline-flex min-h-11 items-center px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider disabled:opacity-60"
       >
         {updating ? "Updating..." : "Update"}
       </button>

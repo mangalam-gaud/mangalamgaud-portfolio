@@ -12,7 +12,6 @@ export function trackEvent(eventName, params = {}) {
 
   const payload = {
     ...params,
-    timestamp: Date.now(),
   };
 
   try {

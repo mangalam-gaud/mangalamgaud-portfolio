@@ -90,7 +90,7 @@ export function HardwareLoader() {
       role="status"
       aria-label="Calibrating portfolio workspace"
       onClick={handleSkip}
-      className={`fixed inset-0 z-[300] flex flex-col items-center justify-center bg-[#f2efe9] px-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[300] flex flex-col items-center justify-center overflow-y-auto bg-[#f2efe9] px-6 py-12 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         phase === "exiting" ? "-translate-y-full pointer-events-none" : "translate-y-0"
       }`}
     >
@@ -116,11 +116,11 @@ export function HardwareLoader() {
       {/* Center Animated Hardware Monogram + Gauge */}
       <div className="relative flex flex-col items-center">
         {/* Precision MG Machined Badge */}
-        <div className="relative flex h-24 w-24 items-center justify-center rounded-[10px] border-2 border-[#121210] bg-[#161513] shadow-[0_4px_0_#121210]">
+        <div className="relative flex h-16 w-16 sm:h-24 sm:w-24 items-center justify-center rounded-[10px] border-2 border-[#121210] bg-[#161513] shadow-[0_4px_0_#121210]">
           <img
             src="/logo.svg?v=5"
             alt="MG Monogram"
-            className="h-20 w-20 transition-transform duration-300"
+            className="h-12 w-12 sm:h-20 sm:w-20 transition-transform duration-300"
             style={{
               transform: `scale(${0.92 + (progress / 100) * 0.08})`,
             }}

@@ -12,6 +12,7 @@ import {
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { playClick, playPulse } from "@/lib/sound.js";
+import { trackEvent } from "@/lib/analytics.js";
 
 const ThreeSceneContext = createContext(null);
 
@@ -262,7 +263,9 @@ function HardwareRigScene({ mode, selectedPart, onSelectPart, containerRef }) {
   const handleSelect = (partId, e) => {
     e.stopPropagation();
     playClick();
-    onSelectPart(selectedPart === partId ? "all" : partId);
+    const next = selectedPart === partId ? "all" : partId;
+    trackEvent("3d_rig_part_click", { part_id: partId, selected: next });
+    onSelectPart(next);
   };
 
   return (
@@ -504,11 +507,13 @@ export function HeroSingularityCanvas() {
   const switchMode = (newMode) => {
     playPulse();
     playClick();
+    trackEvent("3d_rig_mode_switch", { mode: newMode });
     setMode(newMode);
   };
 
   const selectSub = (partId) => {
     playClick();
+    trackEvent("3d_rig_subsystem_select", { subsystem: partId });
     setSelectedPart(partId);
   };
 
@@ -528,7 +533,7 @@ export function HeroSingularityCanvas() {
       <div className="pointer-events-none absolute top-1 left-1 right-1 z-20 flex flex-col gap-0.5 rounded-[3px] border border-[#302e2b] bg-[#161513]/90 px-2.5 py-1.5">
         <div className="flex items-center justify-between font-mono text-[9.5px] font-bold tracking-wider text-[#ff3d00]">
           <span>{activeSpec.title}</span>
-          <span>CLICK 3D PART TO INSPECT</span>
+          <span className="hidden sm:inline">CLICK 3D PART TO INSPECT</span>
         </div>
         <span className="font-mono text-[9px] tracking-wider text-[#d5d0c5]">
           {activeSpec.spec}
@@ -537,7 +542,7 @@ export function HeroSingularityCanvas() {
 
       <div
         ref={canvasWrapRef}
-        className="h-full w-full touch-none cursor-grab active:cursor-grabbing"
+        className="aspect-square w-full sm:h-[480px] touch-none cursor-grab active:cursor-grabbing"
       >
         <SceneBoundary>
           <Canvas
@@ -606,7 +611,7 @@ export function HeroSingularityCanvas() {
               type="button"
               aria-pressed={selectedPart === sub.id}
               onClick={() => selectSub(sub.id)}
-              className={`rounded-[2px] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider transition-all ${
+              className={`inline-flex min-h-11 lg:min-h-[30px] items-center rounded-[2px] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider transition-all ${
                 selectedPart === sub.id
                   ? "bg-[#e3dec3] text-[#121210]"
                   : "text-[#787770] hover:text-[#f2efe9]"
@@ -634,7 +639,7 @@ export function HeroSingularityCanvas() {
               aria-pressed={mode === m.id}
               aria-label={`Switch 3D hardware view to ${m.label}`}
               onClick={() => switchMode(m.id)}
-              className={`min-h-[30px] rounded-[3px] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-150 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00] ${
+              className={`min-h-11 lg:min-h-[30px] rounded-[3px] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-150 active:translate-y-[1px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00] ${
                 mode === m.id
                   ? "bg-[#ff3d00] text-white border border-[#121210]"
                   : "text-[#d5d0c5] hover:text-white hover:bg-[#302e2b]/60"

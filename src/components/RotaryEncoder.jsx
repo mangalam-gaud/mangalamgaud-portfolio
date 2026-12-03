@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { playClick } from "@/lib/sound.js";
+import { trackEvent } from "@/lib/analytics.js";
 
 /**
  * Teenage Engineering / Braun-inspired Tactile Rotary Potentiometer.
@@ -49,6 +50,9 @@ export function RotaryEncoder({
       }
       if (shouldPlayClick) {
         playClick();
+        if (value !== dragRef.current.startVal) {
+          trackEvent("rotary_encoder_adjust", { label, value, unit, input: "pointer" });
+        }
       }
     }
   };
@@ -60,11 +64,19 @@ export function RotaryEncoder({
     if (e.key === "ArrowUp" || e.key === "ArrowRight") {
       e.preventDefault();
       playClick();
-      onChange(Math.min(max, value + step));
+      const next = Math.min(max, value + step);
+      onChange(next);
+      if (next !== value) {
+        trackEvent("rotary_encoder_adjust", { label, value: next, unit, input: "keyboard" });
+      }
     } else if (e.key === "ArrowDown" || e.key === "ArrowLeft") {
       e.preventDefault();
       playClick();
-      onChange(Math.max(min, value - step));
+      const next = Math.max(min, value - step);
+      onChange(next);
+      if (next !== value) {
+        trackEvent("rotary_encoder_adjust", { label, value: next, unit, input: "keyboard" });
+      }
     }
   };
 
