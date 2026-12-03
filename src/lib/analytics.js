@@ -1,5 +1,5 @@
 /**
- * Unified Google Analytics 4 (G-D09HR9DHP2) and Google Tag Manager (GTM-WRGL4PDT) Telemetry Client.
+ * Unified Google Analytics 4 (G-D09HR9DHP2) and Google Tag Manager (GTM-KDD38KWS) Telemetry Client.
  */
 
 export const GA_MEASUREMENT_ID = "G-D09HR9DHP2";
