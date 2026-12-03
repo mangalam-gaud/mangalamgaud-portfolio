@@ -721,15 +721,15 @@ function ProvingGroundSection() {
   const [txGain, setTxGain] = useState(75);
 
   return (
-    <div className="chassis-card mx-auto w-full max-w-[1440px] p-5 sm:p-8">
-      <div className="flex flex-col gap-4 border-b border-[#d5d0c5] pb-6 sm:flex-row sm:items-center sm:justify-between">
+    <div className="chassis-card mx-auto w-full max-w-[1440px] p-5 sm:p-7">
+      <div className="flex flex-col gap-3 border-b border-[#d5d0c5] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <span className="eyebrow">01 // Interactive Benchtop Lab</span>
           <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#121210] sm:text-3xl">
             Live Hardware &amp; RF Simulations
           </h2>
           <p className="mt-1 max-w-xl text-xs text-[#474741]">
-            Inspect real-time edge spatial perception pipelines and subterranean Sub-GHz LoRa routing.
+            Inspect real-time edge spatial perception and Sub-GHz LoRa routing.
           </p>
         </div>
 
@@ -781,42 +781,44 @@ function ProvingGroundSection() {
         </div>
       </div>
 
-      <div
-        id="panel-simulation"
-        role="tabpanel"
-        aria-labelledby={activeTab === "drishtipath" ? "tab-drishtipath" : "tab-stratavex"}
-        className="mt-6"
-      >
-        {activeTab === "drishtipath" ? (
-          <DrishtipathVisionLab />
-        ) : (
-          <StratavexMeshLab />
-        )}
-      </div>
-
-      {/* Tactile Benchtop Rotary Console & Live RF Oscilloscope */}
-      <div className="mt-6 flex flex-col items-stretch gap-5 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] p-4 sm:flex-row sm:items-center">
-        <div className="flex items-center justify-center gap-6 border-b border-[#d5d0c5] pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
-          <RotaryEncoder
-            label="CARRIER_FREQ"
-            unit=" MHz"
-            value={carrierMhz}
-            min={433}
-            max={915}
-            step={1}
-            onChange={setCarrierMhz}
-          />
-          <RotaryEncoder
-            label="TX_GAIN"
-            unit="%"
-            value={txGain}
-            min={10}
-            max={100}
-            step={5}
-            onChange={setTxGain}
-          />
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
+        <div
+          id="panel-simulation"
+          role="tabpanel"
+          aria-labelledby={activeTab === "drishtipath" ? "tab-drishtipath" : "tab-stratavex"}
+          className="min-w-0 lg:col-span-8"
+        >
+          {activeTab === "drishtipath" ? (
+            <DrishtipathVisionLab />
+          ) : (
+            <StratavexMeshLab />
+          )}
         </div>
-        <BenchtopWaveformStrip carrierMhz={carrierMhz} txGain={txGain} />
+
+        {/* Tactile Benchtop Rotary Console & Live RF Oscilloscope */}
+        <div className="flex flex-col justify-between gap-4 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] p-4 sm:flex-row sm:items-center lg:col-span-4 lg:flex-col lg:items-stretch">
+          <div className="flex items-center justify-center gap-5 border-b border-[#d5d0c5] pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-5 lg:border-r-0 lg:border-b lg:pb-4 lg:pr-0 lg:justify-around">
+            <RotaryEncoder
+              label="CARRIER_FREQ"
+              unit=" MHz"
+              value={carrierMhz}
+              min={433}
+              max={915}
+              step={1}
+              onChange={setCarrierMhz}
+            />
+            <RotaryEncoder
+              label="TX_GAIN"
+              unit="%"
+              value={txGain}
+              min={10}
+              max={100}
+              step={5}
+              onChange={setTxGain}
+            />
+          </div>
+          <BenchtopWaveformStrip carrierMhz={carrierMhz} txGain={txGain} />
+        </div>
       </div>
     </div>
   );
