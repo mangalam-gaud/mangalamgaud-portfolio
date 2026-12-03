@@ -15,7 +15,7 @@ export default defineConfig({
           if (!id.includes("node_modules")) return undefined;
           if (id.includes("node_modules/three/")) return "vendor-three";
           if (id.includes("node_modules/@react-three/")) return "vendor-r3f";
-          if (id.includes("node_modules/gsap/") || id.includes("node_modules/framer-motion/")) {
+          if (id.includes("node_modules/gsap/")) {
             return "vendor-motion";
           }
           if (
