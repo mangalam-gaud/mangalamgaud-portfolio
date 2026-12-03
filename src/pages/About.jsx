@@ -93,7 +93,7 @@ export default function About() {
             <h3 className="font-display text-xs font-bold text-[#474741] uppercase tracking-wider">
               Core Technical Pillars
             </h3>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
               {PILLARS.map((f) => (
                 <div key={f.key} className="rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-4">
                   <h4 className="font-display text-sm font-bold text-[#ff3d00]">

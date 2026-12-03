@@ -27,7 +27,7 @@ import {
   ROLE_SUMMARIES,
 } from "@/lib/atsResume.js";
 import { playClick } from "@/lib/sound.js";
-import { trackResumeDownload } from "@/lib/analytics.js";
+import { trackEvent, trackResumeDownload } from "@/lib/analytics.js";
 import { ResumeDownloadModal } from "@/components/ResumeDownloadModal.jsx";
 
 const SHORT_ROLE_LABELS = {
@@ -113,6 +113,7 @@ export default function Resume() {
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
+      trackEvent("resume_copy_text", { role: roleFocus, context: "resume_page" });
       setCopied(true);
       if (copyTimerRef.current) {
         clearTimeout(copyTimerRef.current);
@@ -129,11 +130,12 @@ export default function Resume() {
   const handleQuickDownload = async () => {
     setDownloading(true);
     setDownloadError(null);
-    trackResumeDownload(`direct_${roleFocus}_${includePhoto ? "photo" : "text"}`);
+    trackResumeDownload("pdf", roleFocus, includePhoto ? "direct_photo" : "direct_text");
     try {
       const doc = await buildAtsResumePdf(roleFocus, includePhoto);
       doc.save(`Mangalam-Gaud-Resume-${roleFocus.toUpperCase()}${includePhoto ? "-Photo" : ""}.pdf`);
     } catch {
+      trackEvent("resume_pdf_error", { role: roleFocus, include_photo: includePhoto, context: "resume_page" });
       setDownloadError("Unable to generate PDF right now. Please try Print or another browser.");
     } finally {
       setDownloading(false);
@@ -147,7 +149,7 @@ export default function Resume() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5d0c5] pb-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#121210] transition-colors hover:text-[#ff3d00]"
+            className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold text-[#121210] transition-colors hover:text-[#ff3d00]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Return to Overview</span>
@@ -158,9 +160,11 @@ export default function Resume() {
               type="button"
               onClick={() => {
                 playClick();
-                setIncludePhoto((p) => !p);
+                const nextPhoto = !includePhoto;
+                setIncludePhoto(nextPhoto);
+                trackEvent("resume_photo_toggle", { include_photo: nextPhoto, context: "resume_page" });
               }}
-              className={`inline-flex items-center gap-1.5 rounded-[4px] border px-3 py-1.5 font-mono text-[11px] font-bold transition-all ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border px-3 py-1.5 font-mono text-[11px] font-bold transition-all ${
                 includePhoto
                   ? "border-[#121210] bg-[#ff3d00] text-white"
                   : "border-[#d5d0c5] bg-[#ebe8e2] text-[#474741] hover:border-[#121210] hover:text-[#121210]"
@@ -173,7 +177,7 @@ export default function Resume() {
             <button
               type="button"
               onClick={handleCopyPlainText}
-              className="btn-putty inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold"
+              className="btn-putty inline-flex min-h-11 items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-[#ff3d00]" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? "Copied" : "Copy Text"}</span>
@@ -181,8 +185,12 @@ export default function Resume() {
 
             <button
               type="button"
-              onClick={() => setModalOpen(true)}
-              className="btn-putty px-3 py-1.5 font-mono text-[11px] font-bold"
+              onClick={() => {
+                playClick();
+                trackEvent("resume_modal_open", { role: roleFocus, context: "resume_page" });
+                setModalOpen(true);
+              }}
+              className="btn-putty min-h-11 px-3 py-1.5 font-mono text-[11px] font-bold"
             >
               More Formats
             </button>
@@ -201,8 +209,9 @@ export default function Resume() {
                 onClick={() => {
                   playClick();
                   setRoleFocus(key);
+                  trackEvent("resume_role_switch", { role: key, context: "resume_page" });
                 }}
-                className={`rounded-[3px] px-2.5 py-1 font-mono text-[11px] font-bold transition-all ${
+                className={`min-h-11 rounded-[3px] px-2.5 py-1 font-mono text-[11px] font-bold transition-all ${
                   roleFocus === key
                     ? "bg-[#121210] text-[#f2efe9]"
                     : "border border-[#d5d0c5] bg-[#ebe8e2] text-[#474741] hover:border-[#121210] hover:text-[#121210]"
@@ -216,8 +225,11 @@ export default function Resume() {
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => window.print()}
-              className="btn-putty inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-bold"
+              onClick={() => {
+                trackEvent("resume_print", { role: roleFocus, include_photo: includePhoto });
+                window.print();
+              }}
+              className="btn-putty inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-bold"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print</span>
@@ -227,7 +239,7 @@ export default function Resume() {
               type="button"
               onClick={handleQuickDownload}
               disabled={downloading}
-              className="btn-signal inline-flex items-center gap-1.5 px-4 py-2 font-mono text-xs font-bold disabled:opacity-50"
+              className="btn-signal inline-flex min-h-11 items-center gap-1.5 px-4 py-2 font-mono text-xs font-bold disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" />
               <span>{downloading ? "Generating..." : "Download PDF"}</span>
@@ -249,7 +261,7 @@ export default function Resume() {
       <article className="min-w-0 max-w-full overflow-hidden rounded-[4px] border border-[#121210] bg-white text-zinc-900 p-5 sm:p-10 md:p-12 shadow-[0_4px_0_#121210] break-words print:border-none print:p-0 print:shadow-none print:bg-transparent">
         {/* Header */}
         <header className="border-b-2 border-[#121210] pb-4">
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row">
             <div className="min-w-0">
               <h1 className="font-display text-xl font-black tracking-tight text-[#121210] break-normal sm:text-3xl">
                 {profile.name}
@@ -265,6 +277,7 @@ export default function Resume() {
                   href="https://mangalamgaud.pages.dev"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("resume_external_link", { label: "portfolio", url: "https://mangalamgaud.pages.dev" })}
                   className="font-semibold underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00]"
                 >
                   mangalamgaud.pages.dev
@@ -273,6 +286,7 @@ export default function Resume() {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("resume_external_link", { label: "github", url: profile.github })}
                   className="underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00]"
                 >
                   github.com/mangalam-gaud
@@ -281,6 +295,7 @@ export default function Resume() {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("resume_external_link", { label: "linkedin", url: profile.linkedin })}
                   className="underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00]"
                 >
                   linkedin.com/in/mangalam-gaud
@@ -344,6 +359,7 @@ export default function Resume() {
                           href={projectUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackEvent("resume_external_link", { label: "project", project_id: p.id, url: projectUrl })}
                           className="underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00] print:no-underline"
                         >
                           {p.title}

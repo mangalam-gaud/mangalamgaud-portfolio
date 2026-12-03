@@ -57,7 +57,7 @@ export default function Education() {
               </div>
 
               {semesters.length > 0 ? (
-                <div className="mt-6 rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-5 sm:p-6 backdrop-blur-md">
+                <div className="mt-6 rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-4 sm:p-6 backdrop-blur-md">
                   <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-[#ff3d00]" />
@@ -74,7 +74,7 @@ export default function Education() {
                     {semesters.map((s) => (
                       <div
                         key={s.label}
-                        className="grid grid-cols-[100px_1fr_60px] items-center gap-4"
+                        className="grid grid-cols-[80px_1fr_44px] items-center gap-2.5 sm:grid-cols-[100px_1fr_60px] sm:gap-4"
                       >
                         <dt className="font-mono text-xs font-medium text-[#474741]">
                           {s.label}

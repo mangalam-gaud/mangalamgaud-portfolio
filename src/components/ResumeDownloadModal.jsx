@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { buildAtsResumePdf, ROLE_METADATA } from "@/lib/atsResume.js";
 import { playClick, playPulse } from "@/lib/sound.js";
-import { trackResumeDownload } from "@/lib/analytics.js";
+import { trackEvent, trackResumeDownload } from "@/lib/analytics.js";
 
 const ROLE_ICONS = {
   general: FileText,
@@ -88,7 +88,7 @@ export function ResumeDownloadModal({ open, onClose }) {
     setDownloading(true);
     setDownloadError(null);
     playPulse();
-    trackResumeDownload(`modal_${selectedRole}_${includePhoto ? "photo" : "text"}`);
+    trackResumeDownload("pdf", selectedRole, includePhoto ? "modal_photo" : "modal_text");
     try {
       const doc = await buildAtsResumePdf(selectedRole, includePhoto);
       const filename = `Mangalam-Gaud-Resume-${selectedRole.toUpperCase()}${
@@ -142,7 +142,7 @@ export function ResumeDownloadModal({ open, onClose }) {
               onClose();
             }}
             aria-label="Close modal"
-            className="btn-putty p-1.5"
+            className="btn-putty flex min-h-11 min-w-11 items-center justify-center p-1.5"
           >
             <X className="h-4 w-4" />
           </button>
@@ -174,6 +174,7 @@ export function ResumeDownloadModal({ open, onClose }) {
                   onClick={() => {
                     playClick();
                     setSelectedRole(roleKey);
+                    trackEvent("resume_role_switch", { role: roleKey, context: "resume_modal" });
                   }}
                   className={`flex flex-col text-left rounded-[4px] border p-3 transition-all duration-150 ${
                     isSelected
@@ -222,6 +223,7 @@ export function ResumeDownloadModal({ open, onClose }) {
               onClick={() => {
                 playClick();
                 setIncludePhoto(false);
+                trackEvent("resume_photo_toggle", { include_photo: false, context: "resume_modal" });
               }}
               className={`flex items-center gap-3 rounded-[4px] border p-3 transition-all ${
                 !includePhoto
@@ -246,6 +248,7 @@ export function ResumeDownloadModal({ open, onClose }) {
               onClick={() => {
                 playClick();
                 setIncludePhoto(true);
+                trackEvent("resume_photo_toggle", { include_photo: true, context: "resume_modal" });
               }}
               className={`flex items-center gap-3 rounded-[4px] border p-3 transition-all ${
                 includePhoto
@@ -279,8 +282,11 @@ export function ResumeDownloadModal({ open, onClose }) {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-[#d5d0c5] pt-5">
           <Link
             to="/resume"
-            onClick={onClose}
-            className="flex items-center gap-1.5 font-mono text-xs font-bold text-[#474741] transition-colors hover:text-[#ff3d00]"
+            onClick={() => {
+              trackEvent("resume_web_printable_click", { role: selectedRole, context: "resume_modal" });
+              onClose();
+            }}
+            className="flex min-h-11 items-center gap-1.5 font-mono text-xs font-bold text-[#474741] transition-colors hover:text-[#ff3d00]"
           >
             <span>Or read web-printable résumé</span>
             <ExternalLink className="h-3.5 w-3.5" />

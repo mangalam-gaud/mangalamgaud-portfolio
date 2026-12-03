@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { profile, education, certifications } from "@/data.js";
 import { usePageChoreography } from "@/lib/motion.js";
-import { trackContactClick, trackResumeDownload } from "@/lib/analytics.js";
+import { trackContactClick, trackEvent, trackResumeDownload } from "@/lib/analytics.js";
 
 const DEFAULT_WA_TEXT = [
   "*Portfolio Inquiry — mangalamgaud.pages.dev*",
@@ -129,7 +129,7 @@ export default function Contact() {
   })();
 
   const downloadPdf = async () => {
-    trackResumeDownload("contact_general_photo");
+    trackResumeDownload("pdf", "general", "contact_photo");
     setDownloading(true);
     setPdfError(null);
     try {
@@ -149,6 +149,10 @@ export default function Contact() {
     const trimmedName = senderName.trim();
     const trimmedMessage = message.trim();
     if (!trimmedName || !trimmedMessage) {
+      trackEvent("whatsapp_form_validation_error", {
+        missing_name: !trimmedName,
+        missing_message: !trimmedMessage,
+      });
       setFormError(
         !trimmedName && !trimmedMessage
           ? "Please enter your name/organization and a message."
@@ -165,6 +169,7 @@ export default function Contact() {
     trackContactClick("WhatsApp Form", profile.phone);
     const popup = window.open(whatsappHref, "_blank", "noopener,noreferrer");
     if (!popup) {
+      trackEvent("whatsapp_popup_blocked", { context: "contact_page" });
       setPopupBlocked(true);
       setDispatched(false);
       return;
@@ -176,6 +181,7 @@ export default function Contact() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
+      trackEvent("contact_email_copy", { email: profile.email, context: "contact_page" });
       setCopiedEmail(true);
       if (copyTimerRef.current) {
         clearTimeout(copyTimerRef.current);
@@ -223,7 +229,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="mt-5 flex items-start gap-4">
+            <div className="mt-5 flex flex-col items-start gap-4 sm:flex-row">
               <img
                 src="/mangalam-gaud.webp"
                 alt="Mangalam Rajkeshkar Gaud, B.Sc. IT Software, Security & IoT Developer in Mumbai"
@@ -233,8 +239,8 @@ export default function Contact() {
                 decoding="async"
                 className="h-20 w-20 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
               />
-              <div>
-                <h2 className="font-display text-2xl font-bold text-[#121210]">
+              <div className="min-w-0">
+                <h2 className="font-display text-xl font-bold text-[#121210] sm:text-2xl">
                   Seeking Software, Full-Stack, Security, or IoT Roles
                 </h2>
                 <p className="mt-2 text-base leading-relaxed text-[#474741]">
@@ -266,8 +272,8 @@ export default function Contact() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-[4px] bg-[#ebe8e2] text-[#ff3d00] border border-[#d5d0c5]">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <div>
-                  <h3 className="font-display text-base font-bold text-[#121210]">
+                <div className="min-w-0">
+                  <h3 className="font-display text-base font-bold text-[#121210] break-all">
                     Mangalam-Gaud-Resume-GENERAL-Photo.pdf
                   </h3>
                   <p className="font-mono text-xs text-[#474741]">
@@ -407,6 +413,7 @@ export default function Contact() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackContactClick("WhatsApp Popup Fallback", profile.phone)}
                   className="underline text-[#ff3d00]"
                 >
                   Open WhatsApp directly
@@ -422,6 +429,7 @@ export default function Contact() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackContactClick("WhatsApp Reopen", profile.phone)}
                   className="underline text-[#ff3d00]"
                 >
                   reopen WhatsApp
