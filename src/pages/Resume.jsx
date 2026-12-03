@@ -251,7 +251,7 @@ export default function Resume() {
         <header className="border-b-2 border-[#121210] pb-4">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h1 className="font-display text-2xl font-black tracking-tight text-[#121210] sm:text-3xl">
+              <h1 className="font-display text-xl font-black tracking-tight text-[#121210] break-normal sm:text-3xl">
                 {profile.name}
               </h1>
               <p className="mt-1 font-mono text-xs font-bold uppercase tracking-wider text-[#cc3100] sm:text-[13px]">
