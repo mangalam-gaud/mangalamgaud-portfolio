@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowDown,
   ArrowRight,
+  ArrowUpRight,
   Download,
   CheckCircle2,
   Cpu,
@@ -14,6 +15,7 @@ import {
   RotateCcw,
   Zap,
 } from "lucide-react";
+import { profile } from "@/data.js";
 import { HeroSingularityCanvas } from "@/components/ThreeSceneProvider.jsx";
 import { RotaryEncoder } from "@/components/RotaryEncoder.jsx";
 import { usePageChoreography } from "@/lib/motion.js";
