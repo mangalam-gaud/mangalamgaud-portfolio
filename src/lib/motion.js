@@ -41,11 +41,10 @@ export function usePageChoreography(scope, deps = []) {
         if (heroEls.length) {
           gsap.from(heroEls, {
             y: 22,
-            opacity: 0,
             duration: 0.68,
             stagger: 0.07,
             ease: "power3.out",
-            clearProps: "transform,opacity",
+            clearProps: "transform",
           });
         }
 

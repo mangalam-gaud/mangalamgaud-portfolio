@@ -120,6 +120,8 @@ export function HardwareLoader() {
           <img
             src="/logo.svg?v=5"
             alt="MG Monogram"
+            width={80}
+            height={80}
             className="h-12 w-12 sm:h-20 sm:w-20 transition-transform duration-300"
             style={{
               transform: `scale(${0.92 + (progress / 100) * 0.08})`,

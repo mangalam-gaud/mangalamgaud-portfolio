@@ -32,7 +32,6 @@ import { SkipToContent } from "@/components/SkipToContent.jsx";
 import { ErrorBoundary } from "@/components/ErrorBoundary.jsx";
 import { UpdateToast } from "@/components/UpdateToast.jsx";
 import { CommandPalette } from "@/components/CommandPalette.jsx";
-import { HardwareLoader } from "@/components/HardwareLoader.jsx";
 import { RouteSkeleton } from "@/components/ui/Skeleton.jsx";
 import { ThreeSceneProvider } from "@/components/ThreeSceneProvider.jsx";
 import { gsap, ScrollTrigger } from "@/lib/motion.js";
@@ -102,6 +101,7 @@ function PortfolioShell() {
   const [headerVisible, setHeaderVisible] = useState(true);
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
   const lastScrollY = useRef(0);
+  const isFirstRender = useRef(true);
 
   useEffect(() => {
     return subscribeSound(setSoundOn);
@@ -168,6 +168,11 @@ function PortfolioShell() {
     trackPageView(location.pathname + location.search, document.title);
     const raf = window.requestAnimationFrame(() => ScrollTrigger.refresh());
 
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return () => window.cancelAnimationFrame(raf);
+    }
+
     const el = routeWrapRef.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return () => window.cancelAnimationFrame(raf);
@@ -205,6 +210,8 @@ function PortfolioShell() {
         />
       </div>
 
+      <SkipToContent />
+
       {/* Top Precision Instrument Rail */}
       <header
         inert={!headerVisible}
@@ -213,7 +220,6 @@ function PortfolioShell() {
           headerVisible ? "translate-y-0" : "-translate-y-full pointer-events-none"
         }`}
       >
-        <SkipToContent />
         <div className="hardware-bar mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
           <NavLink to="/" className="group flex min-w-0 shrink items-center gap-2.5 sm:gap-3">
             <img src="/logo.svg?v=5" alt="MG" width={32} height={32} className="h-8 w-8 shrink-0 rounded-[4px] border border-[#121210]" />
@@ -228,7 +234,7 @@ function PortfolioShell() {
           </NavLink>
 
           {/* Clean Swiss Desktop Navigation Links */}
-          <nav className="hidden items-center gap-1 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] p-1 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] p-1 lg:flex">
             {[
               { path: "/", label: "Overview" },
               { path: "/projects", label: "Projects" },
@@ -474,7 +480,6 @@ function PortfolioShell() {
       </nav>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
-      <HardwareLoader />
     </div>
   );
 }

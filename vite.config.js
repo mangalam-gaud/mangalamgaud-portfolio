@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
-    sourcemap: false,
+    sourcemap: "hidden",
     chunkSizeWarningLimit: 1000,
     rolldownOptions: {
       output: {
