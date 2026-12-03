@@ -1,0 +1,54 @@
+# Mangalam Rajkeshkar Gaud
+
+> Portfolio and technical dossier of Mangalam Rajkeshkar Gaud — Systems, Security, Full-Stack & Embedded IoT Developer based in Kandivali East, Mumbai, India.
+
+Canonical URL: https://mangalamgaud.pages.dev
+
+## Overview
+
+Final-year B.Sc. Information Technology student at K.E.S. Shroff College, Mumbai (Expected 2027 · Peak 9.01 SGPA, 8.11 Avg). Focused on full-stack web engineering, Linux wireless security auditing, encrypted peer-to-peer / air-gapped protocols, and Sub-GHz LoRa / ESP32 embedded IoT hardware.
+
+## Primary Routes
+
+- `/`: Overview, interactive hardware/system labs, featured work, and navigation
+- `/about`: Biography, hackathons & competitions, awards, and certifications
+- `/projects`: Complete catalogue of 12 software, security, and IoT projects
+- `/projects/:id`: Detailed architecture, pipeline, highlights, and links for each project
+- `/skills`: Categorized technical skills across programming, security, Linux/networking, web/backend, databases, and cloud/tools
+- `/experience`: Open-source development, SIH 2026 Team Lead, tutoring, and committee roles
+- `/education`: Academic history and semester-wise B.Sc. IT SGPA breakdown
+- `/resume`: Print-ready résumé view and summary
+- `/contact`: Direct contact channels and inquiry form
+
+## Flagship Projects
+
+- **Stratavex** (`/projects/stratavex`): Wireless mine strata monitoring & early warning platform for Smart India Hackathon 2026 (SIH26025, Team Coal Crushers). RP2040 edge nodes, Sub-GHz LoRa 865–867 MHz, Raspberry Pi 5 gateway with local ML risk scoring & 12 V siren, and PostgreSQL/PostGIS dashboard.
+- **KES LMS** (`/projects/kes-lms`): 3-portal institutional learning management system (Admin, Faculty, Student) built for K.E.S. Shroff College with React 18, TypeScript, Express, PostgreSQL, Redis caching, RBAC, offline PWA support, and 25 automated tests.
+- **mg-fi** (`/projects/mg-fi`): Automated Python wireless security auditing suite on Kali Linux with `ip link` MAC randomisation, monitor-mode setup, 60-second `airodump-ng` CSV discovery, 3-phase audit loop (`bully`, `reaver`, handshake capture) with `aircrack-ng`/`hashcat`, and clean NetworkManager restore.
+- **Drishtipath** (`/projects/drishtipath`): Assistive spatial navigation wearable for Divyangjan (1st Place at CIIE AI Innovation and Sprints; Finalist at Avishkar 2025). Evolved from V1 (ESP32 BLE beacons) to V2 (ESP32-C3 Mini, LoRa SX127x RFM95, VL53L1X ToF), with V3 in progress on nRF.
+- **Mangaud Data Transfer** (`/projects/datatransfer`): 100% client-side air-gapped optical file transfer protocol using React 19, TypeScript, per-transfer AES-256-GCM encryption, CRC32 integrity checks, and chunked animated QR streaming.
+
+## Verified Skills
+
+- **Programming**: Java, Python, C, C++, JavaScript, TypeScript, SQL, PL/SQL
+- **Security**: `aircrack-ng`, `hashcat`, `hcxtools`, `reaver`, `bully`, `airodump-ng`, monitor mode, packet injection, MAC randomisation, AES-256-GCM, Web Crypto API, JWT, RBAC, CSRF protection, rate limiting
+- **Linux & Networking**: Debian/Ubuntu, Kali Linux, `ip link`, NetworkManager, `systemd` services, VPC subnetting, NAT, security groups, IAM, STUN/TURN, WebRTC
+- **Web & Backend**: React, React 19, Node.js, Express.js, JSP, Servlets, JDBC, PHP, REST APIs
+- **Databases**: PostgreSQL, MySQL, MongoDB, Redis, Oracle SQL, SQL*Plus
+- **Cloud & Tools**: AWS EC2, AWS VPC, Git, GitHub, Tomcat, Apache/XAMPP, VirtualBox, VS Code, Arduino IDE
+
+## Education
+
+- **B.Sc. Information Technology (TY)** — K.E.S. Shroff College, Mumbai (Expected 2027)
+  - Peak SGPA: 9.01 (Sem IV) · Average SGPA: 8.11 (Sem I: 7.45, Sem II: 8.01, Sem III: 8.09, Sem IV: 9.01, Sem V: 8.00)
+- **HSC** — Durgadevi Saraf Junior College, Maharashtra State Board (2024 · 68.04%)
+- **SSC** — D.V.M. High School & Junior College (2022 · 81.60%)
+
+## Résumé & Contact Endpoints
+
+- Résumé Page: https://mangalamgaud.pages.dev/resume
+- Contact Page: https://mangalamgaud.pages.dev/contact
+- Email: mailto:manglamgaud@gmail.com
+- GitHub: https://github.com/mangalam-gaud
+- LinkedIn: https://www.linkedin.com/in/mangalam-gaud
+- Sitemap: https://mangalamgaud.pages.dev/sitemap.xml

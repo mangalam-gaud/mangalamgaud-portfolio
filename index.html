@@ -8,12 +8,14 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
     <link rel="manifest" href="/manifest.json?v=5" />
     <link rel="canonical" href="https://mangalamgaud.pages.dev/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Mangalam Gaud — software developer in Mumbai. Security, full-stack and IoT: B.Sc. IT student building audited networks, web systems and ESP32 prototypes." />
     <meta name="author" content="Mangalam Rajkeshkar Gaud" />
     <meta name="keywords" content="Mangalam Gaud, Manglam Gaud, Mangalam Goud, Mangalam Gond, Mangalam Gowd, Mangalam Rajkeshkar, Mangalam Rajkeshkar Gaud, Mangalam Kandivali, Mangalam Gaud Kandivali East, K.E.S. Shroff College, KES Shroff College, Avishkar 2025, SIH 2026 Coal Crushers, mg-fi, mangalam gaud kaun hai, manglam gaud kaun hai, mangalam gaud ke bare me, mangalam gaud kaha rehta hai, mangalam gaud kya karta hai, mangalam gaud kes shroff college, mangalam gaud kandivali, mangalam gaud resume, mangalam gaud projects, mangalam gaud github, mangalam gaud photo, mangalam gaud portfolio, mangalam gaud mumbai, software developer Mumbai, full-stack developer, cybersecurity researcher, IoT engineer, React 19, Node.js, PostgreSQL, Kali Linux, ESP32, Drishtipath, Stratavex, KES LMS, मंगलम गौड़, मंगलम गौड़ कौन हैं, मंगलम राजकेश्कर गौड़, मंगलम गौड़ मुंबई, मंगलम गौड़ कांदिवली, मंगलम गौड़ रिज्यूमे, मंगलम गौड़ प्रोजेक्ट्स, केईएस श्रॉफ कॉलेज, स्ट्रैटावेक्स, सॉफ्टवेयर इंजीनियर मुंबई, साइबर सिक्युरिटी डेवलपर, दृष्टिपथ, मंगलम गौड, मंगलम राजकेशकर गौड, मंगलम गौड कोण आहेत, मंगलम गौड मुंबई, मंगलम गौड कांदिवली, सॉफ्टवेअर इंजिनिअर मुंबई, सायबर सिक्युरिटी डेव्हलपर" />
     <meta name="theme-color" content="#f2efe9" />
     <meta name="google-site-verification" content="V5ixfOTNAiU58TYn_l4ApUjh_O1LbK_tfVBNzspwYSk" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Mangalam Gaud" />
@@ -109,9 +111,36 @@
       gtag('config', 'G-D09HR9DHP2', {
         send_page_view: false
       });
+      (function () {
+        var loaded = false;
+        function loadAnalytics() {
+          if (loaded) return;
+          loaded = true;
+          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+            window.removeEventListener(ev, loadAnalytics, { passive: true });
+          });
+          [
+            'https://www.googletagmanager.com/gtag/js?id=G-D09HR9DHP2',
+            'https://www.googletagmanager.com/gtm.js?id=GTM-KDD38KWS'
+          ].forEach(function (src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          });
+        }
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+          window.addEventListener(ev, loadAnalytics, { once: true, passive: true });
+        });
+        window.addEventListener('load', function () {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadAnalytics, { timeout: 1500 });
+          } else {
+            window.setTimeout(loadAnalytics, 1500);
+          }
+        }, { once: true });
+      })();
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D09HR9DHP2"></script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KDD38KWS"></script>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
