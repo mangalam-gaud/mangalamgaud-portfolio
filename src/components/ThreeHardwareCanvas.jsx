@@ -438,7 +438,7 @@ export default function ThreeHardwareCanvas({
   return (
     <div
       ref={canvasWrapRef}
-      className="aspect-square w-full sm:h-[480px] touch-none cursor-grab active:cursor-grabbing"
+      className="h-full w-full touch-none cursor-grab active:cursor-grabbing"
     >
       <SceneBoundary>
         <Canvas
