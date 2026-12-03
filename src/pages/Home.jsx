@@ -22,7 +22,7 @@ import {
   playPulse,
   playPacketHop,
 } from "@/lib/sound.js";
-import { trackProjectClick } from "@/lib/analytics.js";
+import { trackEvent, trackProjectClick } from "@/lib/analytics.js";
 
 /* ─────────────────────────────────────────────────────────────────── */
 /* 1. DRISHTIPATH ASSISTIVE SPATIAL PERCEPTION SCOPE                   */
@@ -244,6 +244,7 @@ function DrishtipathVisionLab() {
   const switchMode = (newMode) => {
     playClick();
     setMode(newMode);
+    trackEvent("drishtipath_sensor_switch", { mode: newMode });
   };
 
   return (
@@ -272,7 +273,7 @@ function DrishtipathVisionLab() {
               aria-pressed={mode === m.id}
               aria-label={`Switch sensor stream to ${m.label}`}
               onClick={() => switchMode(m.id)}
-              className={`min-h-[32px] rounded-[2px] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00] ${
+              className={`min-h-11 rounded-[2px] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00] ${
                 mode === m.id
                   ? "bg-[#ff3d00] text-white"
                   : "text-[#474741] hover:text-[#121210] hover:bg-[#e3dec3]"
@@ -292,10 +293,10 @@ function DrishtipathVisionLab() {
           height={320}
           tabIndex={0}
           aria-label="Drishtipath assistive ultrasonic and LoRa sensor simulation. Move pointer inside to track targets."
-          className="h-[300px] w-full cursor-crosshair object-cover outline-none sm:h-[340px] [touch-action:pan-y]"
+          className="aspect-[2/1] w-full cursor-crosshair outline-none [touch-action:pan-y]"
         />
 
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded border border-[#302e2b] bg-[#161513]/95 px-3 py-2 font-mono text-[10.5px] text-[#d5d0c5]">
+        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-[#302e2b] bg-[#161513]/95 px-3 py-2 font-mono text-[10.5px] text-[#d5d0c5]">
           <div className="flex items-center gap-4">
             <span>
               COORD: <strong className="text-[#ff3d00]">[{telemetry.x}, {telemetry.y}]</strong>
@@ -485,6 +486,9 @@ function StratavexMeshLab() {
     const y = Math.round((e.clientY - rect.top) * (canvas.height / rect.height));
 
     playPulse();
+    trackEvent("stratavex_node_deploy", {
+      node_count: nodesRef.current.length + 1,
+    });
     setNodes((prev) => {
       const newId = `NODE_${String(prev.length).padStart(2, "0")}`;
       return [...prev, { id: newId, x, y, isGateway: false }];
@@ -493,6 +497,7 @@ function StratavexMeshLab() {
 
   const handleTransmit = () => {
     playPacketHop();
+    trackEvent("stratavex_transmit", { node_count: nodesRef.current.length });
     pulseRef.current = 1.0;
     setTransmitting(true);
     if (transmitTimerRef.current) {
@@ -506,6 +511,7 @@ function StratavexMeshLab() {
 
   const handleReset = () => {
     playClick();
+    trackEvent("stratavex_reset");
     setNodes([
       { id: "GW", x: 320, y: 50, isGateway: true },
       { id: "NODE_01", x: 180, y: 130, isGateway: false },
@@ -532,7 +538,7 @@ function StratavexMeshLab() {
             onClick={handleTransmit}
             disabled={transmitting}
             aria-label="Transmit encrypted RF data packet across subterranean LoRa mesh"
-            className="btn-signal flex min-h-[34px] items-center gap-2 px-4 py-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider disabled:opacity-50"
+            className="btn-signal flex min-h-11 items-center gap-2 px-4 py-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider disabled:opacity-50"
           >
             <Zap className="h-3.5 w-3.5" />
             <span>{transmitting ? "ROUTING..." : "TRANSMIT PACKET"}</span>
@@ -541,7 +547,7 @@ function StratavexMeshLab() {
             type="button"
             onClick={handleReset}
             aria-label="Reset mesh nodes to default topology"
-            className="btn-putty flex min-h-[34px] items-center gap-1.5 px-3.5 py-1.5 font-mono text-[10.5px] font-bold"
+            className="btn-putty flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 font-mono text-[10.5px] font-bold"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>RESET</span>
@@ -557,10 +563,10 @@ function StratavexMeshLab() {
           tabIndex={0}
           aria-label="Stratavex subterranean LoRa mesh topology simulation. Click anywhere to deploy relay nodes."
           onClick={handleCanvasClick}
-          className="h-[300px] w-full cursor-pointer object-cover outline-none sm:h-[340px] [touch-action:pan-y]"
+          className="aspect-[2/1] w-full cursor-pointer outline-none [touch-action:pan-y]"
         />
 
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded border border-[#302e2b] bg-[#161513]/95 px-3 py-2 font-mono text-[10.5px] text-[#d5d0c5]">
+        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-[#302e2b] bg-[#161513]/95 px-3 py-2 font-mono text-[10.5px] text-[#d5d0c5]">
           <div className="flex items-center gap-4">
             <span>
               NODES ACTIVE: <strong className="text-[#ff3d00]">{nodes.length}</strong>
@@ -711,8 +717,9 @@ function ProvingGroundSection() {
             onClick={() => {
               playClick();
               setActiveTab("drishtipath");
+              trackEvent("lab_tab_switch", { tab: "drishtipath" });
             }}
-            className={`flex min-h-[38px] flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-[3px] px-2.5 sm:px-4 py-1.5 font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-150 ${
+            className={`flex min-h-11 flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-[3px] px-2.5 sm:px-4 py-1.5 font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-150 ${
               activeTab === "drishtipath"
                 ? "bg-[#121210] text-[#f2efe9]"
                 : "text-[#474741] hover:text-[#121210] hover:bg-[#e3dec3]"
@@ -730,8 +737,9 @@ function ProvingGroundSection() {
             onClick={() => {
               playClick();
               setActiveTab("stratavex");
+              trackEvent("lab_tab_switch", { tab: "stratavex" });
             }}
-            className={`flex min-h-[38px] flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-[3px] px-2.5 sm:px-4 py-1.5 font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-150 ${
+            className={`flex min-h-11 flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-[3px] px-2.5 sm:px-4 py-1.5 font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-150 ${
               activeTab === "stratavex"
                 ? "bg-[#121210] text-[#f2efe9]"
                 : "text-[#474741] hover:text-[#121210] hover:bg-[#e3dec3]"
@@ -854,7 +862,13 @@ function FlagshipShowcase() {
         </div>
         <Link
           to="/projects"
-          className="group flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#ff3d00] transition-colors hover:text-[#121210]"
+          onClick={() =>
+            trackEvent("cta_click", {
+              label: "view_all_12_systems",
+              location: "flagship_showcase",
+            })
+          }
+          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#ff3d00] transition-colors hover:text-[#121210]"
         >
           <span>View All 12 Systems</span>
           <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
@@ -928,8 +942,8 @@ function FlagshipShowcase() {
               </div>
               <Link
                 to={`/projects/${sys.slug}`}
-                onClick={() => trackProjectClick(sys.slug)}
-                className="btn-putty inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider"
+                onClick={() => trackProjectClick(sys.slug, sys.title, "flagship_card")}
+                className="btn-putty inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider"
               >
                 <span>View Project</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -996,15 +1010,27 @@ function TechnicalCreedAndDossier() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 to="/resume"
-                onClick={() => playClick()}
-                className="btn-signal flex items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
+                onClick={() => {
+                  playClick();
+                  trackEvent("cta_click", {
+                    label: "view_download_resume",
+                    location: "dossier",
+                  });
+                }}
+                className="btn-signal flex min-h-11 items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
               >
                 <Download className="h-4 w-4" />
                 <span>View &amp; Download Résumé</span>
               </Link>
               <Link
                 to="/contact"
-                className="btn-putty flex items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    label: "direct_contact_link",
+                    location: "dossier",
+                  })
+                }
+                className="btn-putty flex min-h-11 items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
               >
                 <span>Direct Contact Link</span>
                 <ArrowRight className="h-4 w-4" />
@@ -1068,7 +1094,7 @@ export default function Home() {
       className="relative z-10 min-h-screen px-4 pt-28 pb-24 sm:px-6 lg:px-8 space-y-20 sm:space-y-28"
     >
       {/* ── SECTION 1: HERO HARDWARE-EDITORIAL SPLIT ── */}
-      <section className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-7xl flex-col justify-center">
+      <section className="mx-auto flex min-h-[min(820px,calc(100dvh-8rem))] max-w-7xl flex-col justify-center">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Typographic Identity Column */}
           <div className="min-w-0 space-y-6 lg:col-span-7">
@@ -1107,7 +1133,13 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#proving-ground"
-                className="btn-signal flex items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
+                onClick={() =>
+                  trackEvent("cta_click", {
+                    label: "explore_hardware_lab",
+                    location: "hero",
+                  })
+                }
+                className="btn-signal flex min-h-11 items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
               >
                 <span>Explore Hardware Lab</span>
                 <ArrowDown className="h-4 w-4" />
@@ -1115,8 +1147,14 @@ export default function Home() {
 
               <Link
                 to="/resume"
-                onClick={() => playClick()}
-                className="btn-putty flex items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
+                onClick={() => {
+                  playClick();
+                  trackEvent("cta_click", {
+                    label: "view_download_resume",
+                    location: "hero",
+                  });
+                }}
+                className="btn-putty flex min-h-11 items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
               >
                 <Download className="h-4 w-4" />
                 <span>View &amp; Download Résumé</span>
@@ -1125,35 +1163,35 @@ export default function Home() {
 
             {/* Calibrated Telemetry Strip */}
             <div className="grid grid-cols-2 gap-4 border-t border-[#d5d0c5] pt-6 sm:grid-cols-4">
-              <div>
+              <div className="min-w-0">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
                   KES LMS PORTALS
                 </span>
-                <span className="font-mono text-2xl font-bold text-[#121210]">
+                <span className="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-[#121210]">
                   3 Roles · PWA
                 </span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
                   PEAK / AVG SGPA
                 </span>
-                <span className="font-mono text-2xl font-bold text-[#ff3d00]">
+                <span className="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-[#ff3d00]">
                   9.01 / 8.11
                 </span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
                   LORA ISM BAND
                 </span>
-                <span className="font-mono text-2xl font-bold text-[#121210]">
+                <span className="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-[#121210]">
                   865 MHz
                 </span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-[#787770]">
                   SYSTEMS BUILT
                 </span>
-                <span className="font-mono text-2xl font-bold text-[#121210]">
+                <span className="font-mono text-lg sm:text-xl lg:text-2xl font-bold text-[#121210]">
                   12
                 </span>
               </div>

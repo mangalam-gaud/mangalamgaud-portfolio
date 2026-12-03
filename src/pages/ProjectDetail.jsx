@@ -43,7 +43,13 @@ export default function ProjectDetail() {
       <div className="flex min-h-dvh flex-col items-center justify-center px-5 text-center">
         <p className="font-mono text-xs uppercase tracking-widest text-[#ff3d00] font-semibold">NOT FOUND</p>
         <h1 className="type-h1 mt-2 font-bold text-[#121210]">Project Not Found</h1>
-        <Button className="mt-6" onClick={() => navigate("/projects")}>
+        <Button
+          className="mt-6 min-h-11"
+          onClick={() => {
+            trackEvent("project_detail_back", { project_id: id, source: "not_found" });
+            navigate("/projects");
+          }}
+        >
           Back to Selected Works
         </Button>
       </div>
@@ -70,8 +76,11 @@ export default function ProjectDetail() {
       <button
         type="button"
         data-hero
-        onClick={() => navigate("/projects")}
-        className="inline-flex items-center gap-2 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] px-4 py-2 font-display text-xs font-semibold text-[#474741] transition-colors hover:border-[#121210] hover:text-[#121210]"
+        onClick={() => {
+          trackEvent("project_detail_back", { project_id: project.id, source: "header" });
+          navigate("/projects");
+        }}
+        className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] px-4 py-2 font-display text-xs font-semibold text-[#474741] transition-colors hover:border-[#121210] hover:text-[#121210]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to Projects
@@ -95,7 +104,7 @@ export default function ProjectDetail() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackProjectClick(project.id, project.title, "demo_hero")}
-              className="btn-signal inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider"
+              className="btn-signal inline-flex min-h-11 items-center gap-2 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider"
             >
               <span>● Launch Live Demo</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -134,6 +143,18 @@ export default function ProjectDetail() {
                     controls
                     playsInline
                     preload="metadata"
+                    onPlay={() =>
+                      trackEvent("project_video_play", {
+                        project_id: project.id,
+                        project_title: project.title,
+                      })
+                    }
+                    onEnded={() =>
+                      trackEvent("project_video_ended", {
+                        project_id: project.id,
+                        project_title: project.title,
+                      })
+                    }
                     className="h-full w-full object-contain bg-[#161513]"
                   >
                     Your browser does not support embedded MP4 playback.
@@ -224,7 +245,7 @@ export default function ProjectDetail() {
         </div>
 
         <aside className="lg:col-span-4">
-          <div data-reveal className="cyber-card sticky top-24 space-y-6 p-6 sm:p-8">
+          <div data-reveal className="cyber-card sticky top-24 space-y-6 p-6 sm:p-8 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
             <div>
               <h2 className="font-mono text-xs uppercase tracking-wider text-[#474741] font-semibold">
                 Technology Stack

@@ -79,7 +79,7 @@ export default function Skills() {
             setSelected(null);
             trackEvent("skill_filter", { category: "all" });
           }}
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-xs font-medium transition-all ${
+          className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 font-display text-xs font-medium transition-all ${
             selected === null
               ? "btn-signal"
               : "border border-[#d5d0c5] bg-[#f6f3ed] text-[#474741] hover:border-[#121210] hover:text-[#121210]"
@@ -100,7 +100,7 @@ export default function Skills() {
                 setSelected(cat.category);
                 trackEvent("skill_filter", { category: cat.category });
               }}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-xs font-medium transition-all ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 font-display text-xs font-medium transition-all ${
                 active
                   ? "btn-signal"
                   : "border border-[#d5d0c5] bg-[#f6f3ed] text-[#474741] hover:border-[#121210] hover:text-[#121210]"

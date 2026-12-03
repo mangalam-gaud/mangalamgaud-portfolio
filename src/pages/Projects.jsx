@@ -104,7 +104,7 @@ export default function Projects() {
                 setFilter(f);
                 trackProjectFilter(f);
               }}
-              className={`inline-flex items-center gap-2 rounded-[4px] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-[4px] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${
                 active
                   ? "btn-signal"
                   : "border border-[#d5d0c5] bg-[#f6f3ed] text-[#474741] hover:border-[#121210] hover:text-[#121210]"
@@ -198,7 +198,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackProjectClick(p.id, p.title, "demo")}
-                    className="btn-signal inline-flex items-center gap-1 px-2.5 py-1 font-mono text-[10.5px] font-bold uppercase tracking-wider"
+                    className="btn-signal inline-flex min-h-11 items-center gap-1 px-3 py-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider"
                   >
                     <span>Live Demo</span>
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -207,7 +207,7 @@ export default function Projects() {
                 <Link
                   to={`/projects/${p.id}`}
                   onClick={() => trackProjectClick(p.id, p.title, "card")}
-                  className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210] hover:text-[#ff3d00] transition-colors"
+                  className="inline-flex min-h-11 items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210] hover:text-[#ff3d00] transition-colors"
                 >
                   <span>View Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -220,7 +220,7 @@ export default function Projects() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackProjectClick(p.id, p.title, "github")}
-                  className="font-mono text-xs font-semibold text-[#474741] hover:text-[#121210]"
+                  className="inline-flex min-h-11 items-center font-mono text-xs font-semibold text-[#474741] hover:text-[#121210]"
                 >
                   GitHub
                 </a>
