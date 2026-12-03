@@ -58,10 +58,7 @@ export const skills = [
   },
 ];
 
-/**
- * Every project is shown on the site. `resumeProjects` below picks the four
- * that both resume formats print, so the PDF and the PNG never drift apart.
- */
+/** Every project is shown on the site. */
 export const projects = [
   {
     id: "stratavex",
@@ -349,7 +346,7 @@ export const projects = [
   },
 ];
 
-/** The four projects both resume formats print, in the order they appear. */
+/** Fallback list of projects used if a role-specific project lookup is empty. */
 const resumeOrder = ["mg-fi", "drishtipath", "mangaud-chatting", "support-system"];
 export const resumeProjects = resumeOrder
   .map((id) => projects.find((p) => p.id === id))

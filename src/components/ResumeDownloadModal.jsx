@@ -232,7 +232,7 @@ export function ResumeDownloadModal({ open, onClose }) {
               <FileText className={`h-5 w-5 shrink-0 ${!includePhoto ? "text-[#ff3d00]" : "text-[#474741]"}`} />
               <div className="text-left">
                 <span className="block font-display text-xs font-bold text-[#121210]">
-                  Standard Text-Only (Recommended)
+                  Standard Text-Only (ATS-Strict)
                 </span>
                 <span className="block font-mono text-[10px] text-[#474741]">
                   Clean single-column layout · No photo
@@ -242,6 +242,7 @@ export function ResumeDownloadModal({ open, onClose }) {
 
             <button
               type="button"
+              aria-pressed={includePhoto}
               onClick={() => {
                 playClick();
                 setIncludePhoto(true);

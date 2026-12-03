@@ -28,7 +28,7 @@ export const ROLE_SUMMARIES = {
   iot:
     "Final-year B.Sc. IT student and embedded hardware lead (ESP32, RP2040, Sub-GHz LoRa SX127x, VL53L0X/L1X ToF). Built Drishtipath assistive wearable (1st Place CIIE, Avishkar 2025 Finalist) and Stratavex LoRa mine mesh (SIH26025, SPOC Shortlisted).",
   database:
-    "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Redis, MySQL, MongoDB, Oracle SQL). Designed schemas, indexing, and automated backups for KES LMS (3 portals) and Stratavex spatial mine telemetry.",
+    "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Redis, MySQL, MongoDB, Oracle SQL). Built data layers and automated backups for KES LMS (3 portals) and Stratavex spatial mine telemetry.",
 };
 
 export const ROLE_SKILL_ORDER = {

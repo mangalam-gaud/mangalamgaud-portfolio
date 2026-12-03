@@ -27,6 +27,7 @@ import {
   ROLE_SUMMARIES,
 } from "@/lib/atsResume.js";
 import { playClick } from "@/lib/sound.js";
+import { trackResumeDownload } from "@/lib/analytics.js";
 import { ResumeDownloadModal } from "@/components/ResumeDownloadModal.jsx";
 
 const SHORT_ROLE_LABELS = {
@@ -73,21 +74,24 @@ export default function Resume() {
       `${profile.location} | ${profile.phone} | ${profile.email}`,
       `https://mangalamgaud.pages.dev | ${profile.github} | ${profile.linkedin}`,
       "",
-      "PROFESSIONAL SUMMARY",
+      "SUMMARY",
       ROLE_SUMMARIES[roleFocus] || profile.resumeSummary,
       "",
-      `TECHNICAL SKILLS (${roleFocus.toUpperCase()} FOCUS)`,
+      "TECHNICAL SKILLS",
       ...orderedSkills.map((g) => `${g.category}: ${g.items.join(", ")}`),
       "",
-      "SELECTED ENGINEERED SYSTEMS",
-      ...tailoredProjects.flatMap((p) => [
-        `${p.title} — ${p.subtitle} (${p.facts})`,
-        `Stack: ${p.stack.join(", ")}`,
-        ...p.highlights.map((h) => `- ${h}`),
-        "",
-      ]),
-      "EXPERIENCE & LEADERSHIP",
-      ...experience.map((e) => `${e.role} | ${e.org} (${e.period})\n${e.description}`),
+      "PROJECTS",
+      ...tailoredProjects.slice(0, 3).flatMap((p, idx) => {
+        const projectUrl = p.demo || p.link;
+        return [
+          `${p.title} — ${p.subtitle} (${p.facts})${projectUrl ? ` | ${projectUrl}` : ""}`,
+          `Stack: ${p.stack.join(", ")}`,
+          ...p.highlights.slice(0, idx === 0 ? 3 : 2).map((h) => `- ${h}`),
+          "",
+        ];
+      }),
+      "EXPERIENCE",
+      ...experience.slice(0, 4).map((e) => `${e.role} | ${e.org} (${e.period})\n${e.description}`),
       "",
       "EDUCATION",
       ...education.map((ed) => {
@@ -99,9 +103,13 @@ export default function Resume() {
         return `${line}\n${sgpaLine}`;
       }),
       "",
-      "AWARDS & CERTIFICATIONS",
-      ...awards.map((a) => `- ${a}`),
-      ...resumeCertifications.map((c) => `- ${c.name} — ${c.issuer}`),
+      "AWARDS & RECOGNITION",
+      ...awards.slice(0, 3).map((a) => `- ${a}`),
+      "",
+      "CERTIFICATIONS",
+      ...resumeCertifications.map(
+        (c) => `- ${c.name} — ${c.issuer}${c.status === "pursuing" ? " (pursuing)" : ""}`
+      ),
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
@@ -121,9 +129,10 @@ export default function Resume() {
   const handleQuickDownload = async () => {
     setDownloading(true);
     setDownloadError(null);
+    trackResumeDownload(`direct_${roleFocus}_${includePhoto ? "photo" : "text"}`);
     try {
       const doc = await buildAtsResumePdf(roleFocus, includePhoto);
-      doc.save(`Mangalam-Gaud-Resume-${roleFocus.toUpperCase()}.pdf`);
+      doc.save(`Mangalam-Gaud-Resume-${roleFocus.toUpperCase()}${includePhoto ? "-Photo" : ""}.pdf`);
     } catch {
       setDownloadError("Unable to generate PDF right now. Please try Print or another browser.");
     } finally {
@@ -317,27 +326,42 @@ export default function Resume() {
         {/* 3. Projects */}
         <section className="mt-5">
           <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
-            Selected Projects
+            Projects
           </h2>
           <div className="mt-2.5 space-y-3.5 print:space-y-2.5">
-            {tailoredProjects.slice(0, 3).map((p, idx) => (
-              <div key={p.id}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                  <h3 className="font-display text-[13px] font-bold text-[#121210]">
-                    {p.title} <span className="font-normal text-zinc-600">&mdash; {p.subtitle}</span>
-                  </h3>
-                  <span className="font-mono text-[10.5px] font-medium text-zinc-500">{p.facts}</span>
+            {tailoredProjects.slice(0, 3).map((p, idx) => {
+              const projectUrl = p.demo || p.link;
+              return (
+                <div key={p.id}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <h3 className="font-display text-[13px] font-bold text-[#121210]">
+                      {projectUrl ? (
+                        <a
+                          href={projectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-zinc-300 underline-offset-2 hover:text-[#ff3d00] print:no-underline"
+                        >
+                          {p.title}
+                        </a>
+                      ) : (
+                        p.title
+                      )}{" "}
+                      <span className="font-normal text-zinc-600">&mdash; {p.subtitle}</span>
+                    </h3>
+                    <span className="font-mono text-[10.5px] font-medium text-zinc-500">{p.facts}</span>
+                  </div>
+                  <p className="mt-0.5 font-mono text-[10.5px] text-zinc-500">
+                    {p.stack.join(" · ")}
+                  </p>
+                  <ul className="mt-1.5 space-y-1 list-disc pl-4 text-[12.5px] leading-relaxed text-zinc-800 print:text-[10.5px] print:leading-snug">
+                    {p.highlights.slice(0, idx === 0 ? 3 : 2).map((h, i) => (
+                      <li key={i}>{h}</li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="mt-0.5 font-mono text-[10.5px] text-zinc-500">
-                  {p.stack.join(" · ")}
-                </p>
-                <ul className="mt-1.5 space-y-1 list-disc pl-4 text-[12.5px] leading-relaxed text-zinc-800 print:text-[10.5px] print:leading-snug">
-                  {p.highlights.slice(0, idx === 0 ? 3 : 2).map((h, i) => (
-                    <li key={i}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -390,13 +414,13 @@ export default function Resume() {
         </section>
 
         {/* 6. Awards & Certifications */}
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 print:grid-cols-1">
           <section>
             <h2 className="border-b border-zinc-300 pb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-[#121210]">
               Awards &amp; Recognition
             </h2>
             <ul className="mt-2 list-disc space-y-1 pl-4 text-[12px] leading-relaxed text-zinc-800">
-              {awards.map((a, i) => (
+              {awards.slice(0, 3).map((a, i) => (
                 <li key={i}>{a}</li>
               ))}
             </ul>

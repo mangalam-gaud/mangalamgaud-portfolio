@@ -87,6 +87,7 @@ export default function Contact() {
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
   const [downloading, setDownloading] = useState(false);
+  const [pdfError, setPdfError] = useState(null);
   const [dispatched, setDispatched] = useState(false);
   const [popupBlocked, setPopupBlocked] = useState(false);
   const [formError, setFormError] = useState(null);
@@ -128,14 +129,16 @@ export default function Contact() {
   })();
 
   const downloadPdf = async () => {
-    trackResumeDownload("pdf", "general", "direct");
+    trackResumeDownload("contact_general_photo");
     setDownloading(true);
+    setPdfError(null);
     try {
       const { buildAtsResumePdf } = await import("@/lib/atsResume.js");
       const pdf = await buildAtsResumePdf("general");
-      pdf.save("Mangalam-Gaud-Resume.pdf");
+      pdf.save("Mangalam-Gaud-Resume-GENERAL-Photo.pdf");
     } catch (err) {
       console.error("PDF download failed", err);
+      setPdfError("Unable to generate PDF right now. Please try again or visit the Résumé page.");
     } finally {
       setDownloading(false);
     }
@@ -264,7 +267,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-display text-base font-bold text-[#121210]">
-                    Mangalam-Gaud-Resume.pdf
+                    Mangalam-Gaud-Resume-GENERAL-Photo.pdf
                   </h3>
                   <p className="font-mono text-xs text-[#474741]">
                     Official Executive Résumé &bull; {certifications.filter((c) => c.showInResume !== false).length} Technical Certifications
@@ -282,6 +285,14 @@ export default function Contact() {
                 <span>{downloading ? "Generating…" : "Download PDF"}</span>
               </button>
             </div>
+            {pdfError && (
+              <p
+                role="alert"
+                className="mt-4 rounded-xl border border-[#ff3d00] bg-[#ff3d00]/10 px-3.5 py-2.5 font-mono text-xs font-bold text-[#ff3d00]"
+              >
+                {pdfError}
+              </p>
+            )}
           </div>
 
           {/* Verified Comms Channels Grid */}
