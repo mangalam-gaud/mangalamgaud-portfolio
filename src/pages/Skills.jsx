@@ -58,10 +58,10 @@ export default function Skills() {
           <span>Technical Stack &amp; Tools</span>
         </div>
         <h1 data-hero className="type-h1 mt-3 font-bold text-[#121210] tracking-tight">
-          Capabilities &amp; Technologies Matrix
+          Technical Skills
         </h1>
         <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
-          Programming languages, Linux security auditing frameworks, distributed cloud infrastructure, and embedded hardware ({totalTools} verified tools).
+          Programming languages, Linux security auditing frameworks, distributed cloud infrastructure, and embedded hardware ({totalTools} tools &amp; technologies).
         </p>
       </header>
 

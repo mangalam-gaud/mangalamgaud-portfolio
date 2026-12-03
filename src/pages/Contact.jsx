@@ -198,13 +198,13 @@ export default function Contact() {
       <header className="max-w-3xl">
         <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#ff3d00] font-semibold">
           <FileText className="h-4 w-4" aria-hidden="true" />
-          <span>Executive Dossier &amp; Direct Channels</span>
+          <span>Contact &amp; Résumé</span>
         </div>
         <h1 data-hero className="type-h1 mt-3 font-bold text-[#121210] tracking-tight">
-          Connect &amp; Candidate Evaluation
+          Contact
         </h1>
         <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
-          Evaluate credentials, download official verified documentation, or initiate a direct technical inquiry.
+          Download my résumé or reach out via email, phone, or WhatsApp.
         </p>
       </header>
 
@@ -218,7 +218,7 @@ export default function Contact() {
                 AVAILABILITY: IMMEDIATE
               </span>
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-ping" />
+                <span className="h-2 w-2 rounded-full bg-[#ff3d00]" />
                 <span className="font-mono text-xs text-[#121210]">Verified Candidate</span>
               </div>
             </div>
@@ -226,32 +226,33 @@ export default function Contact() {
             <div className="mt-5 flex items-start gap-4">
               <img
                 src="/mangalam-gaud.webp"
-                alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
+                alt="Mangalam Rajkeshkar Gaud, B.Sc. IT Software, Security & IoT Developer in Mumbai"
                 width={80}
                 height={80}
+                loading="lazy"
+                decoding="async"
                 className="h-20 w-20 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
               />
               <div>
                 <h2 className="font-display text-2xl font-bold text-[#121210]">
-                  Open to High-Impact Software Engineering Roles
+                  Seeking Software, Full-Stack, Security, or IoT Roles
                 </h2>
                 <p className="mt-2 text-base leading-relaxed text-[#474741]">
-                  Targeting Software Engineer, Distributed Systems Architect, and Cybersecurity Analyst positions.
-                  Ready to deliver robust, high-performance systems and production architectures.
+                  Looking for entry-level Software Engineer, Full-Stack, Security, or Embedded IoT roles.
                 </p>
               </div>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-[#d5d0c5] bg-[#f6f3ed] p-3.5">
+              <div className="rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-3.5">
                 <span className="font-mono text-[10px] uppercase text-[#787770] block">LOCATION</span>
                 <span className="font-display text-sm font-semibold text-[#121210]">{profile.location}</span>
               </div>
-              <div className="rounded-xl border border-[#d5d0c5] bg-[#f6f3ed] p-3.5">
+              <div className="rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-3.5">
                 <span className="font-mono text-[10px] uppercase text-[#787770] block">EDUCATION</span>
                 <span className="font-display text-sm font-semibold text-[#121210]">B.Sc. IT (2027)</span>
               </div>
-              <div className="rounded-xl border border-[#d5d0c5] bg-[#f6f3ed] p-3.5 col-span-2 sm:col-span-1">
+              <div className="rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-3.5 col-span-2 sm:col-span-1">
                 <span className="font-mono text-[10px] uppercase text-[#787770] block">CUMULATIVE AVG</span>
                 <span className="font-display text-sm font-semibold text-[#ff3d00]">{cumulativeAvg} / 10.00</span>
               </div>
@@ -262,7 +263,7 @@ export default function Contact() {
           <div data-reveal className="cyber-card p-6 sm:p-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#ebe8e2] text-[#ff3d00] border border-[#d5d0c5]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-[4px] bg-[#ebe8e2] text-[#ff3d00] border border-[#d5d0c5]">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <div>
@@ -270,7 +271,7 @@ export default function Contact() {
                     Mangalam-Gaud-Resume-GENERAL-Photo.pdf
                   </h3>
                   <p className="font-mono text-xs text-[#474741]">
-                    Official Executive Résumé &bull; {certifications.filter((c) => c.showInResume !== false).length} Technical Certifications
+                    ATS-Ready PDF Résumé &bull; {certifications.filter((c) => c.showInResume !== false).length} Technical Certifications
                   </p>
                 </div>
               </div>
@@ -279,7 +280,7 @@ export default function Contact() {
                 type="button"
                 onClick={downloadPdf}
                 disabled={downloading}
-                className="inline-flex items-center justify-center gap-2 rounded-xl btn-signal px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-[4px] btn-signal px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider disabled:opacity-50"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>{downloading ? "Generating…" : "Download PDF"}</span>
@@ -288,7 +289,7 @@ export default function Contact() {
             {pdfError && (
               <p
                 role="alert"
-                className="mt-4 rounded-xl border border-[#ff3d00] bg-[#ff3d00]/10 px-3.5 py-2.5 font-mono text-xs font-bold text-[#ff3d00]"
+                className="mt-4 rounded-[4px] border border-[#ff3d00] bg-[#ff3d00]/10 px-3.5 py-2.5 font-mono text-xs font-bold text-[#ff3d00]"
               >
                 {pdfError}
               </p>
@@ -328,7 +329,7 @@ export default function Contact() {
           </div>
 
           <p className="mt-4 text-sm leading-relaxed text-[#474741]">
-            Compose your inquiry below — it formats cleanly with your details and opens directly in WhatsApp.
+            Compose your inquiry below. It formats cleanly with your details and opens directly in WhatsApp.
           </p>
 
           <form onSubmit={handleWhatsAppDispatch} className="mt-6 flex flex-col gap-5">
@@ -347,7 +348,7 @@ export default function Contact() {
                     setSenderName(e.target.value);
                     if (formError) setFormError(null);
                   }}
-                  placeholder="e.g. Elena Rostova / Acme Systems"
+                  placeholder="e.g. Priya Sharma / Acme Labs"
                   className="mt-1.5 w-full rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] px-3.5 py-2.5 font-sans text-sm text-[#121210] placeholder:text-zinc-500 focus:border-[#ff3d00] focus:outline-none"
                 />
               </div>

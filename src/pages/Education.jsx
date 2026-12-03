@@ -23,7 +23,7 @@ export default function Education() {
           Education &amp; Academic Honors
         </h1>
         <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
-          Information Technology degree curriculum with continuous semester-over-semester SGPA growth, computer science fundamentals, and applied software engineering.
+          B.Sc. Information Technology coursework at K.E.S. Shroff College, Mumbai (Semesters I–V).
         </p>
       </header>
 
@@ -57,7 +57,7 @@ export default function Education() {
               </div>
 
               {semesters.length > 0 ? (
-                <div className="mt-6 rounded-xl border border-[#d5d0c5] bg-[#f6f3ed] p-5 sm:p-6 backdrop-blur-md">
+                <div className="mt-6 rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-5 sm:p-6 backdrop-blur-md">
                   <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-[#ff3d00]" />

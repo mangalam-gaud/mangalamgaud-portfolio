@@ -17,10 +17,10 @@ export default function Experience() {
       <header className="max-w-3xl">
         <div data-hero className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#121210]">
           <ShieldCheck className="h-3.5 w-3.5 text-[#ff3d00]" />
-          <span>Leadership &amp; Execution</span>
+          <span>Experience &amp; Leadership</span>
         </div>
         <h1 data-hero className="type-h1 mt-4 font-bold tracking-tight text-[#121210]">
-          Engineering Leadership &amp; Impact
+          Experience &amp; Leadership
         </h1>
         <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
           Open-source software, Smart India Hackathon team leadership, technical tutoring, and campus community service.

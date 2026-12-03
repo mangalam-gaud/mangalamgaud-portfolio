@@ -258,7 +258,7 @@ function DrishtipathVisionLab() {
 
         <div
           role="group"
-          aria-label="Computer vision sensor stream mode"
+          aria-label="Assistive sensor stream mode"
           className="flex items-center gap-1.5 rounded border border-[#121210] bg-[#ebe8e2] p-1"
         >
           {[
@@ -291,7 +291,7 @@ function DrishtipathVisionLab() {
           width={640}
           height={320}
           tabIndex={0}
-          aria-label="Drishtipath real-time computer vision radar simulation. Move pointer inside to track targets."
+          aria-label="Drishtipath assistive ultrasonic and LoRa sensor simulation. Move pointer inside to track targets."
           className="h-[300px] w-full cursor-crosshair object-cover outline-none sm:h-[340px] [touch-action:pan-y]"
         />
 
@@ -304,7 +304,10 @@ function DrishtipathVisionLab() {
               RANGE: <strong className="text-[#f2efe9]">{telemetry.dist} m</strong>
             </span>
             <span className="hidden sm:inline">
-              SENSOR: <strong className="text-[#d4a359]">VL53L1X ToF</strong>
+              SENSOR:{" "}
+              <strong className="text-[#d4a359]">
+                {mode === "lidar" ? "BLE RSSI" : mode === "thermal" ? "LoRa SX127x" : "VL53L1X ToF"}
+              </strong>
             </span>
           </div>
           <div>
@@ -846,7 +849,7 @@ function FlagshipShowcase() {
         <div>
           <span className="eyebrow">02 // Production Archive</span>
           <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#121210] sm:text-4xl">
-            Flagship Engineered Systems
+            Flagship Systems
           </h2>
         </div>
         <Link
@@ -928,7 +931,7 @@ function FlagshipShowcase() {
                 onClick={() => trackProjectClick(sys.slug)}
                 className="btn-putty inline-flex items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider"
               >
-                <span>Inspect Dossier</span>
+                <span>View Project</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -951,15 +954,17 @@ function TechnicalCreedAndDossier() {
             <div className="flex items-center gap-4">
               <img
                 src="/mangalam-gaud.webp"
-                alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
+                alt="Mangalam Rajkeshkar Gaud, Full-Stack, Security & IoT Developer at K.E.S. Shroff College"
                 width={64}
                 height={64}
+                loading="lazy"
+                decoding="async"
                 className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
               />
               <div>
-                <span className="eyebrow">03 // Technical Creed &amp; Dossier</span>
+                <span className="eyebrow">03 // Engineering Profile</span>
                 <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#121210] sm:text-4xl">
-                  First-Principles Engineering
+                  Background &amp; Stack
                 </h2>
               </div>
             </div>
@@ -977,7 +982,7 @@ function TechnicalCreedAndDossier() {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
                 <span>
-                  <strong>Proven Innovation:</strong> CIIE 1st Place &amp; Avishkar 2025 Finalist
+                  <strong>Awards:</strong> CIIE 1st Place &amp; Avishkar 2025 Finalist
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -1071,12 +1076,16 @@ export default function Home() {
               <img
                 src="/mangalam-gaud.webp"
                 alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
+                title="Mangalam Rajkeshkar Gaud — Software, Security & IoT Developer"
                 width={64}
                 height={64}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
               />
               <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210]">
-                <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-[#ff3d00]" />
                 <span>00 // MUMBAI · PEAK 9.01 SGPA · 8.11 AVG</span>
               </div>
             </div>

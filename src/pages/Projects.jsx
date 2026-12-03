@@ -75,10 +75,10 @@ export default function Projects() {
       <header className="max-w-3xl">
         <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#ff3d00] font-semibold">
           <Layers className="h-4 w-4" aria-hidden="true" />
-          <span>Production Systems &amp; Hardware</span>
+          <span>Systems, Security &amp; Hardware</span>
         </div>
         <h1 data-hero className="type-h1 mt-3 font-bold text-[#121210] tracking-tight">
-          Selected Engineering Masterworks
+          Selected Projects
         </h1>
         <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
           Assistive IoT hardware, 3-portal KES LMS, Sub-GHz LoRa mine telemetry, and Python/Kali security suites.
@@ -209,7 +209,7 @@ export default function Projects() {
                   onClick={() => trackProjectClick(p.id, p.title, "card")}
                   className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210] hover:text-[#ff3d00] transition-colors"
                 >
-                  <span>Read Architecture</span>
+                  <span>View Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>

@@ -12,7 +12,7 @@ const PILLARS = [
   },
   {
     key: "Full-Stack & Databases",
-    body: "Web applications built with React, TypeScript, Node.js, Express, PostgreSQL, PostGIS, and Redis — including the 3-portal KES LMS.",
+    body: "Web applications built with React, TypeScript, Node.js, Express, PostgreSQL, PostGIS, and Redis, including the 3-portal KES LMS.",
   },
   {
     key: "Embedded Hardware & IoT",
@@ -49,21 +49,28 @@ export default function About() {
         {/* Left Column: Biography & Pillars (7 cols) */}
         <section data-reveal className="cyber-card p-6 sm:p-8 lg:col-span-7">
           <div className="flex items-center justify-between border-b border-[#d5d0c5] pb-4">
-            <h2 className="font-display text-lg font-bold text-[#121210]">Executive Profile</h2>
+            <h2 className="font-display text-lg font-bold text-[#121210]">Profile</h2>
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-[#ff3d00]" />
               <span className="font-mono text-xs text-[#ff3d00] font-semibold">AVAILABLE FOR ROLES</span>
             </div>
           </div>
 
           <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-start">
+            <figure className="shrink-0 sm:max-w-[140px]">
               <img
-              src="/mangalam-gaud.webp"
-              alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
-              width={112}
-              height={112}
-              className="h-28 w-28 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
-            />
+                src="/mangalam-gaud.webp"
+                alt="Mangalam Rajkeshkar Gaud, B.Sc. IT Systems & Security Engineer in Mumbai"
+                width={112}
+                height={112}
+                loading="eager"
+                decoding="async"
+                className="h-28 w-28 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
+              />
+              <figcaption className="mt-2 font-mono text-[10px] leading-snug text-[#474741]">
+                Mangalam Rajkeshkar Gaud · B.Sc. IT, K.E.S. Shroff College, Kandivali, Mumbai
+              </figcaption>
+            </figure>
             <p className="text-base leading-relaxed text-[#474741]">{profile.bio}</p>
           </div>
 
@@ -88,7 +95,7 @@ export default function About() {
             </h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {PILLARS.map((f) => (
-                <div key={f.key} className="rounded-xl border border-[#d5d0c5] bg-[#f6f3ed] p-4">
+                <div key={f.key} className="rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-4">
                   <h4 className="font-display text-sm font-bold text-[#ff3d00]">
                     {f.key}
                   </h4>
@@ -121,11 +128,11 @@ export default function About() {
         </section>
       </div>
 
-      {/* Verified Certifications */}
+      {/* Certifications */}
       <section data-reveal className="mt-12">
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-t border-[#d5d0c5] pt-8">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#121210]">Verified Certifications</h2>
+            <h2 className="font-display text-xl font-bold text-[#121210]">Certifications</h2>
             <p className="text-sm text-[#474741]">Security auditing, robotics, systems engineering, and cloud credentials.</p>
           </div>
           <span className="font-mono text-xs text-[#787770]">

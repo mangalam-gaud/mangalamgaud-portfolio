@@ -42,7 +42,7 @@ export default function ProjectDetail() {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center px-5 text-center">
         <p className="font-mono text-xs uppercase tracking-widest text-[#ff3d00] font-semibold">NOT FOUND</p>
-        <h1 className="type-h1 mt-2 font-bold text-[#121210]">Project Dossier Unavailable</h1>
+        <h1 className="type-h1 mt-2 font-bold text-[#121210]">Project Not Found</h1>
         <Button className="mt-6" onClick={() => navigate("/projects")}>
           Back to Selected Works
         </Button>
@@ -71,10 +71,10 @@ export default function ProjectDetail() {
         type="button"
         data-hero
         onClick={() => navigate("/projects")}
-        className="inline-flex items-center gap-2 rounded-xl border border-[#d5d0c5] bg-[#ebe8e2] px-4 py-2 font-display text-xs font-semibold text-[#474741] transition-colors hover:border-[#121210] hover:text-[#121210]"
+        className="inline-flex items-center gap-2 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] px-4 py-2 font-display text-xs font-semibold text-[#474741] transition-colors hover:border-[#121210] hover:text-[#121210]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Back to All Masterworks
+        Back to Projects
       </button>
 
       <header className="mt-6 max-w-3xl">
@@ -178,7 +178,7 @@ export default function ProjectDetail() {
           )}
 
           <section data-reveal className="cyber-card p-6 sm:p-8">
-            <h2 className="font-display text-xl font-bold text-[#121210]">System Architecture &amp; Overview</h2>
+            <h2 className="font-display text-xl font-bold text-[#121210]">Overview</h2>
             <p className="mt-4 text-base leading-relaxed text-[#474741]">{project.description}</p>
 
             {Array.isArray(project.pipeline) && project.pipeline.length > 0 && (
@@ -204,7 +204,7 @@ export default function ProjectDetail() {
             )}
 
             <h3 className="font-display text-lg font-bold text-[#121210] mt-8 border-t border-[#d5d0c5] pt-6">
-              Engineering Achievements &amp; Solved Challenges
+              Implementation Highlights
             </h3>
             <ul className="mt-4 space-y-3.5">
               {project.highlights.map((h) => (
@@ -253,7 +253,7 @@ export default function ProjectDetail() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackProjectClick(project.id, project.title, "demo")}
-                      className="inline-flex min-h-11 items-center justify-between rounded-xl bg-[#ff3d00]/15 border border-[#121210] px-4 py-2 font-display text-xs font-semibold text-[#ff3d00] transition-colors hover:bg-[#ff3d00]/25"
+                      className="inline-flex min-h-11 items-center justify-between rounded-[4px] bg-[#ff3d00]/15 border border-[#121210] px-4 py-2 font-display text-xs font-semibold text-[#ff3d00] transition-colors hover:bg-[#ff3d00]/25"
                     >
                       <span>● Live Deployment</span>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -265,7 +265,7 @@ export default function ProjectDetail() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackProjectClick(project.id, project.title, "video")}
-                      className="inline-flex min-h-11 items-center justify-between rounded-xl border border-[#d5d0c5] bg-[#f6f3ed] px-4 py-2 font-display text-xs font-medium text-[#121210] transition-colors hover:border-[#121210] hover:text-[#ff3d00]"
+                      className="inline-flex min-h-11 items-center justify-between rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] px-4 py-2 font-display text-xs font-medium text-[#121210] transition-colors hover:border-[#121210] hover:text-[#ff3d00]"
                     >
                       <span>Watch Demonstration</span>
                       <Play className="h-4 w-4" aria-hidden="true" />
@@ -277,7 +277,7 @@ export default function ProjectDetail() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackProjectClick(project.id, project.title, "github")}
-                      className="inline-flex min-h-11 items-center justify-between rounded-xl border border-[#d5d0c5] bg-[#f6f3ed] px-4 py-2 font-display text-xs font-medium text-[#121210] transition-colors hover:border-[#121210] hover:text-[#ff3d00]"
+                      className="inline-flex min-h-11 items-center justify-between rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] px-4 py-2 font-display text-xs font-medium text-[#121210] transition-colors hover:border-[#121210] hover:text-[#ff3d00]"
                     >
                       <span>Repository on GitHub</span>
                       <Code2 className="h-4 w-4" aria-hidden="true" />
@@ -293,7 +293,7 @@ export default function ProjectDetail() {
                 className="w-full"
                 startIcon={<Mail className="h-4 w-4" aria-hidden="true" />}
               >
-                Discuss This Architecture
+                Ask About This Project
               </Button>
             </div>
           </div>
