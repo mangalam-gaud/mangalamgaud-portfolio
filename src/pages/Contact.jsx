@@ -128,6 +128,23 @@ export default function Contact() {
     return `https://wa.me/918591681592?text=${encodeURIComponent(lines.join("\n"))}`;
   })();
 
+  const mailtoHref = (() => {
+    const subject = `Portfolio Inquiry from ${senderName.trim() || "Visitor"}`;
+    const bodyLines = [
+      `Name / Organization: ${senderName.trim() || "Portfolio Visitor"}`,
+    ];
+    if (senderEmail.trim()) {
+      bodyLines.push(`Return Email: ${senderEmail.trim()}`);
+    }
+    bodyLines.push(
+      "",
+      message.trim() || "Hi Mangalam, I reviewed your portfolio and would like to discuss an opportunity.",
+      "",
+      "— Sent via mangalamgaud.pages.dev"
+    );
+    return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+  })();
+
   const downloadPdf = async () => {
     trackResumeDownload("pdf", "general", "contact_photo");
     setDownloading(true);
@@ -446,6 +463,14 @@ export default function Contact() {
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Send via WhatsApp</span>
               </button>
+              <a
+                href={mailtoHref}
+                onClick={() => trackContactClick("Mailto Dispatch", profile.email)}
+                className="inline-flex min-h-11 items-center justify-center gap-2 btn-putty px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Mail App</span>
+              </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}

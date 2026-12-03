@@ -336,7 +336,7 @@ function PortfolioShell() {
       </main>
 
       {/* Editorial Footer */}
-      <footer className="relative z-10 border-t border-[#d5d0c5] bg-[#ebe8e2] pb-24 pt-8 sm:pb-12">
+      <footer className="relative z-10 border-t border-[#d5d0c5] bg-[#ebe8e2] pb-24 pt-8 lg:pb-12">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-5 sm:flex-row sm:items-center sm:px-8">
           <div className="flex items-center gap-3">
             <img src="/logo.svg?v=5" alt="MG" width={24} height={24} className="h-6 w-6 rounded-[3px] border border-[#121210]" />
