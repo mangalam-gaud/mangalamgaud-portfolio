@@ -384,7 +384,7 @@ export const experience = [
   {
     role: "Civil Defence Corps Volunteer",
     org: "K.E.S. Shroff College / Community",
-    period: "2024 – Present",
+    period: "2025",
     description:
       "Participated in campus emergency readiness and community service alongside B.Sc. IT studies.",
   },
