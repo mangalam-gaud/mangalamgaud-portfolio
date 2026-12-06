@@ -175,7 +175,10 @@ export default function ProjectDetail() {
           {Array.isArray(gallery) && gallery.length > 0 && (
             <section data-reveal className="cyber-card p-6">
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#121210]">
-                Physical Hardware Prototype Evolution
+                {project.galleryTitle ||
+                  (project.id === "drishtipath"
+                    ? "Physical Hardware Prototype Evolution"
+                    : "Architecture & Interface Gallery")}
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 {gallery.map((item) => (
