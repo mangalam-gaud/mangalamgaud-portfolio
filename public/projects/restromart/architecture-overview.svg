@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" role="img" aria-label="RestroMart End-to-End Platform Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1219" />
+      <stop offset="100%" stop-color="#101D29" />
+    </linearGradient>
+    <linearGradient id="tealCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F4C5C" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0D2633" stop-opacity="0.88" />
+    </linearGradient>
+    <linearGradient id="goldCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9A55C" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#241B0D" stop-opacity="0.88" />
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="420" rx="16" fill="url(#bg)" />
+  <rect x="1" y="1" width="1118" height="418" rx="15" fill="none" stroke="#243242" stroke-width="2" />
+
+  <!-- Subtle Grid -->
+  <g stroke="#1E2D3D" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="70" x2="1120" y2="70" />
+    <line x1="373" y1="70" x2="373" y2="420" />
+    <line x1="746" y1="70" x2="746" y2="420" />
+  </g>
+
+  <!-- Title Bar -->
+  <text x="32" y="38" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">
+    RestroMart System Architecture
+  </text>
+  <text x="32" y="56" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    REACT 19 PWA  ·  EXPRESS 4 + WS + SSE  ·  LIVE AI VOICE + AUTOMATIC BACKUP ENGINE  ·  POSTGRESQL (NEON)
+  </text>
+  <rect x="936" y="20" width="152" height="28" rx="6" fill="#132531" stroke="#38BDF8" stroke-opacity="0.45" />
+  <text x="1012" y="38" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="11" font-weight="600">
+    CLOUD RUN READY
+  </text>
+
+  <!-- Column Headers -->
+  <text x="186" y="96" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2">
+    1 · CLIENT LAYER (PWA)
+  </text>
+  <text x="560" y="96" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2">
+    2 · SERVER &amp; AGENT LAYER
+  </text>
+  <text x="934" y="96" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.2">
+    3 · DATA &amp; AI SERVICES
+  </text>
+
+  <!-- Col 1 Cards -->
+  <rect x="28" y="114" width="316" height="84" rx="10" fill="url(#tealCard)" stroke="#38BDF8" stroke-opacity="0.35" />
+  <text x="46" y="140" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Buyer &amp; Supplier Workspaces</text>
+  <text x="46" y="160" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Marketplace · SOS Polls · Bulk Tenders · Slabs</text>
+  <text x="46" y="178" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">4-Digit Gate PIN · Digital Challan · Khata</text>
+
+  <rect x="28" y="214" width="316" height="84" rx="10" fill="url(#goldCard)" stroke="#FBBF24" stroke-opacity="0.45" />
+  <text x="46" y="240" fill="#FDE68A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">RestroBot Voice &amp; Trade Desk</text>
+  <text x="46" y="260" fill="#E2E8F0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">9 Indian Languages · AudioWorklet PCM Stream</text>
+  <text x="46" y="278" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="10.5">Auto-Failover: Web Speech + Backup Desk</text>
+
+  <rect x="28" y="314" width="316" height="78" rx="10" fill="#131E2A" stroke="#2B3D52" />
+  <text x="46" y="340" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Deal Room Chat &amp; PWA Shell</text>
+  <text x="46" y="360" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Live SSE Updates · Installable Offline Shell</text>
+  <text x="46" y="378" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">SSR SEO Meta · JSON-LD · Dynamic Sitemap</text>
+
+  <!-- Col 2 Cards -->
+  <rect x="402" y="114" width="316" height="84" rx="10" fill="#132230" stroke="#38BDF8" stroke-opacity="0.4" />
+  <text x="420" y="140" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Express API &amp; RBAC Security</text>
+  <text x="420" y="160" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">HttpOnly Cookies · Refresh Rotation · CSRF</text>
+  <text x="420" y="178" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="10.5">Strict Buyer/Supplier Isolation · Stream Tickets</text>
+
+  <rect x="402" y="214" width="316" height="84" rx="10" fill="url(#goldCard)" stroke="#FBBF24" stroke-opacity="0.55" />
+  <text x="420" y="240" fill="#FDE68A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Dual-Engine Procurement Agent</text>
+  <text x="420" y="260" fill="#E2E8F0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Live AI Tool Calling + Live Voice WS Bridge</text>
+  <text x="420" y="278" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="10.5">Backup Command Engine (Zero-Downtime)</text>
+
+  <rect x="402" y="314" width="316" height="78" rx="10" fill="#131E2A" stroke="#2B3D52" />
+  <text x="420" y="340" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Domain &amp; Spatial Engine</text>
+  <text x="420" y="360" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Haversine 5/25 km Tiers · Slab Pricing Math</text>
+  <text x="420" y="378" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">Confirmation-Gated Writes · Audit Ledger</text>
+
+  <!-- Col 3 Cards -->
+  <rect x="776" y="114" width="316" height="122" rx="10" fill="#0F2622" stroke="#34D399" stroke-opacity="0.45" />
+  <text x="794" y="142" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Neon PostgreSQL (15+ Tables)</text>
+  <text x="794" y="164" fill="#A7F3D0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Businesses · Catalog SKUs · Orders · Challans</text>
+  <text x="794" y="184" fill="#A7F3D0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">SOS Polls · Bids · Deal Rooms · Khata Ledger</text>
+  <text x="794" y="204" fill="#A7F3D0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Contracts · KYC Docs · Revoked Auth Tokens</text>
+  <text x="794" y="224" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10.5">Pooled Runtime + Unpooled Migrations</text>
+
+  <rect x="776" y="256" width="316" height="136" rx="10" fill="#182032" stroke="#818CF8" stroke-opacity="0.45" />
+  <text x="794" y="284" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Server-Side AI &amp; Failover</text>
+  <text x="794" y="306" fill="#C7D2FE" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Primary: Gemini Multimodal &amp; Live Audio API</text>
+  <text x="794" y="326" fill="#FDE68A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">Backup: Local Live-DB Command Engine</text>
+  <text x="794" y="348" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">Keys strictly server-side (never exposed)</text>
+  <text x="794" y="368" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">100% tool &amp; RBAC parity across both modes</text>
+
+  <!-- Connecting Arrows -->
+  <line x1="344" y1="156" x2="398" y2="156" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)" />
+  <line x1="344" y1="256" x2="398" y2="256" stroke="#FBBF24" stroke-width="2" marker-end="url(#arrowGold)" />
+  <line x1="344" y1="353" x2="398" y2="353" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)" />
+
+  <line x1="718" y1="156" x2="772" y2="156" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)" />
+  <line x1="718" y1="256" x2="772" y2="302" stroke="#FBBF24" stroke-width="2" marker-end="url(#arrowGold)" />
+  <line x1="718" y1="340" x2="772" y2="206" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)" />
+</svg>

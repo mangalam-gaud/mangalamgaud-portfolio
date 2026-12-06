@@ -81,7 +81,7 @@ export default function Projects() {
           Selected Projects
         </h1>
         <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
-          Assistive IoT hardware, 3-portal KES LMS, Sub-GHz LoRa mine telemetry, and Python/Kali security suites.
+          B2B voice-AI procurement (RestroMart), assistive IoT hardware, 3-portal KES LMS, LoRa telemetry, and Python/Kali security tools.
         </p>
       </header>
 

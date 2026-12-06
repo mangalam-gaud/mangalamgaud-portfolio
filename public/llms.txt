@@ -12,7 +12,7 @@ Final-year B.Sc. Information Technology student at K.E.S. Shroff College, Mumbai
 
 - `/`: Overview, interactive hardware/system labs, featured work, and navigation
 - `/about`: Biography, hackathons & competitions, awards, and certifications
-- `/projects`: Complete catalogue of 12 software, security, and IoT projects
+- `/projects`: Complete catalogue of 13 software, security, and IoT projects
 - `/projects/:id`: Detailed architecture, pipeline, highlights, and links for each project
 - `/skills`: Categorized technical skills across programming, security, Linux/networking, web/backend, databases, and cloud/tools
 - `/experience`: Open-source development, SIH 2026 Team Lead, tutoring, and committee roles
@@ -22,8 +22,9 @@ Final-year B.Sc. Information Technology student at K.E.S. Shroff College, Mumbai
 
 ## Flagship Projects
 
+- **RestroMart** (`/projects/restromart`): Full-stack hyperlocal B2B culinary procurement platform for Mumbai, Vasai-Virar & Vashi APMC built with React 19, TypeScript, Express, Neon PostgreSQL (15+ tables), SSE, WebSockets, and a dual-engine multilingual Gemini Live Voice + DB-backed Backup Command Desk.
 - **Stratavex** (`/projects/stratavex`): Wireless mine strata monitoring & early warning platform for Smart India Hackathon 2026 (SIH26025, Team Coal Crushers). RP2040 edge nodes, Sub-GHz LoRa 865–867 MHz, Raspberry Pi 5 gateway with local ML risk scoring & 12 V siren, and PostgreSQL/PostGIS dashboard.
-- **KES LMS** (`/projects/kes-lms`): 3-portal institutional learning management system (Admin, Faculty, Student) built for K.E.S. Shroff College with React 18, TypeScript, Express, PostgreSQL, Redis caching, RBAC, offline PWA support, and 25 automated tests.
+- **KES LMS** (`/projects/kes-lms`): 3-portal institutional learning management system (Admin, Faculty, Student) built for K.E.S. Shroff College with React 18, TypeScript, Express, PostgreSQL, Redis caching, RBAC, and offline PWA support.
 - **mg-fi** (`/projects/mg-fi`): Automated Python wireless security auditing suite on Kali Linux with `ip link` MAC randomisation, monitor-mode setup, 60-second `airodump-ng` CSV discovery, 3-phase audit loop (`bully`, `reaver`, handshake capture) with `aircrack-ng`/`hashcat`, and clean NetworkManager restore.
 - **Drishtipath** (`/projects/drishtipath`): Assistive spatial navigation wearable for Divyangjan (1st Place at CIIE AI Innovation and Sprints; Finalist at Avishkar 2025). Evolved from V1 (ESP32 BLE beacons) to V2 (ESP32-C3 Mini, LoRa SX127x RFM95, VL53L1X ToF), with V3 in progress on nRF.
 - **Mangaud Data Transfer** (`/projects/datatransfer`): 100% client-side air-gapped optical file transfer protocol using React 19, TypeScript, per-transfer AES-256-GCM encryption, CRC32 integrity checks, and chunked animated QR streaming.

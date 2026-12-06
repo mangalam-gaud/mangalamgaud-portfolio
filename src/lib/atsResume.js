@@ -11,24 +11,24 @@ import {
 } from "@/data";
 
 export const ROLE_PROJECT_IDS = {
-  general: ["kes-lms", "drishtipath", "stratavex"],
+  general: ["restromart", "kes-lms", "drishtipath"],
   security: ["mg-fi", "datatransfer", "mangaud-chatting"],
-  fullstack: ["kes-lms", "support-system", "collegehub"],
+  fullstack: ["restromart", "kes-lms", "support-system"],
   iot: ["drishtipath", "stratavex", "mg-fi"],
-  database: ["kes-lms", "stratavex", "collegehub"],
+  database: ["restromart", "kes-lms", "stratavex"],
 };
 
 export const ROLE_SUMMARIES = {
   general:
-    "Final-year B.Sc. IT student in Mumbai (Peak 9.01 SGPA, 8.11/10 Avg) seeking entry-level Software, Full-Stack, Security, Database, or IoT roles. Built the 3-portal KES LMS (RBAC, PostgreSQL, Redis) and led Drishtipath assistive hardware to 1st Place at CIIE AI Innovation.",
+    "Final-year B.Sc. IT student in Mumbai (Peak 9.01 SGPA, 8.11/10 Avg) seeking Software, Full-Stack, Security, Database, or IoT roles. Built RestroMart (B2B PostgreSQL/SSE + Voice AI), 3-portal KES LMS, and Drishtipath (1st Place CIIE).",
   security:
     "Final-year B.Sc. IT student and security developer (Kali Linux, Python, AES-256-GCM, WebRTC, JWT/RBAC). Built mg-fi (automated 802.11 wireless auditing suite), client-side encrypted QR file transfer, and zero-storage P2P chat.",
   fullstack:
-    "Final-year B.Sc. IT student and full-stack developer (React, Node.js, Express, PostgreSQL, Redis, MySQL). Built the 3-portal KES LMS with role-based access control, offline PWA support, and automated PostgreSQL backups.",
+    "Final-year B.Sc. IT student and full-stack developer (React 19, TypeScript, Node.js, Express, PostgreSQL, Redis). Built RestroMart (B2B procurement PWA with SSE, WebSockets & Voice AI) and 3-portal KES LMS (RBAC, offline PWA).",
   iot:
     "Final-year B.Sc. IT student and embedded hardware lead (ESP32, RP2040, Sub-GHz LoRa SX127x, VL53L0X/L1X ToF). Built Drishtipath assistive wearable (1st Place CIIE, Avishkar 2025 Finalist) and Stratavex LoRa mine mesh (SIH26025, SPOC Shortlisted).",
   database:
-    "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Redis, MySQL, MongoDB, Oracle SQL). Built data layers and automated backups for KES LMS (3 portals) and Stratavex spatial mine telemetry.",
+    "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Neon, Redis, MySQL, MongoDB, Oracle SQL). Built data layers for RestroMart (15+ tables), KES LMS (3 portals), and Stratavex mine telemetry.",
 };
 
 export const ROLE_SKILL_ORDER = {

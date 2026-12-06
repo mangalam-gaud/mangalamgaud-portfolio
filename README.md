@@ -16,6 +16,7 @@ I build full-stack web platforms, Linux/Python wireless security tooling, and em
 
 | System | Focus | Key Engineering & Recognition | Links |
 | :--- | :--- | :--- | :--- |
+| **RestroMart** | Full-Stack · PostgreSQL · Voice AI · WS | Hyperlocal B2B culinary procurement network for Mumbai/MMR with Haversine SOS reverse bidding, 4-digit Gate PINs, Khata credit ledger, SSE Deal Room, and a 9-language Gemini Live Voice + Backup Engine. | [Live Demo](https://ais-pre-rh46l7p4vdjabs5zrd35xp-774161828322.asia-southeast1.run.app) · [GitHub](https://github.com/mangalam-gaud/restromart) · [Case Study](https://mangalamgaud.pages.dev/projects/restromart) |
 | **Drishtipath** | Embedded IoT · Assistive Hardware | Wearable spatial navigation for visually impaired users (Divyangjan). Progressed from V1 (ESP32 BLE + ultrasonic) to V2 (3D-printed LoRa `SX127x` + `VL53L1X` ToF guidance). **1st Place at CIIE AI Innovation** & **Avishkar 2025 Finalist**. | [Case Study & Video](https://mangalamgaud.pages.dev/projects/drishtipath) · [GitHub](https://github.com/mangalam-gaud/drishtipath) |
 | **Stratavex** | Sub-GHz LoRa Mesh · PostGIS · Edge ML | Underground mine strata monitoring & early-warning platform (`SIH26025` Team Lead). Uses `RP2040` edge nodes on the `865–867 MHz` ISM band, Raspberry Pi 5 local ML risk scoring, 12V siren relay, and SQLite store-and-forward. | [Live Demo](https://coal-crushers.vercel.app/) · [Video](https://youtu.be/h-IpWhzkaA0) · [Dossier](https://mangalamgaud.pages.dev/projects/stratavex) |
 | **KES LMS** | Full-Stack · PostgreSQL · Redis | Three-portal institutional learning management platform (admin, faculty, student) with RBAC, automated backups, and offline PWA support. | [Architecture](https://mangalamgaud.pages.dev/projects/kes-lms) |
@@ -23,7 +24,7 @@ I build full-stack web platforms, Linux/Python wireless security tooling, and em
 | **Mangaud Data Transfer** | React · Web Crypto (`AES-256-GCM`) | Client-side air-gapped optical file transfer using chunked, compressed QR streams, per-transfer `AES-256-GCM` encryption, and `CRC32` integrity checks. | [Live Demo](https://mangaud-datatransfer.vercel.app/) · [GitHub](https://github.com/mangalam-gaud/mangaud-datatransfer) · [Dossier](https://mangalamgaud.pages.dev/projects/datatransfer) |
 | **MANGAUD Chat** | WebRTC · PeerJS · E2EE | Zero-persistence peer-to-peer encrypted messenger over direct WebRTC data channels with per-message random IVs and zero local storage. | [Dossier](https://mangalamgaud.pages.dev/projects/mangaud-chatting) |
 
-All 12 engineered systems are documented at [mangalamgaud.pages.dev/projects](https://mangalamgaud.pages.dev/projects).
+All 13 engineered systems are documented at [mangalamgaud.pages.dev/projects](https://mangalamgaud.pages.dev/projects).
 
 ---
 

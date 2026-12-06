@@ -61,6 +61,40 @@ export const skills = [
 /** Every project is shown on the site. */
 export const projects = [
   {
+    id: "restromart",
+    title: "RestroMart",
+    subtitle: "Hyperlocal & Bulk B2B Culinary Procurement Network",
+    stack: ["React 19", "TypeScript", "Express", "PostgreSQL", "Gemini AI", "WebSockets"],
+    image: "/projects/restromart.jpg",
+    gallery: [
+      {
+        src: "/projects/restromart/architecture-overview.svg",
+        label: "End-to-End Architecture — React 19 PWA, Express/SSE/WS, Dual AI + Backup Engine & Neon PostgreSQL",
+      },
+      {
+        src: "/projects/restromart/culinary-market.jpg",
+        label: "Mumbai, Vasai-Virar & Vashi APMC Wholesale Buyer & Supplier Workspace",
+      },
+    ],
+    facts: "15+ Neon PostgreSQL tables · Live Voice AI + Backup Engine",
+    link: "https://github.com/mangalam-gaud/restromart",
+    demo: "https://ais-pre-rh46l7p4vdjabs5zrd35xp-774161828322.asia-southeast1.run.app",
+    featured: true,
+    pipeline: [
+      "React 19 + TypeScript PWA (Buyer & Supplier Workspaces)",
+      "Node 22 + Express 4 API · SSE Event Bus · Live Voice WS",
+      "Dual AI Desk (Gemini Live Audio + DB-Backed Backup Engine)",
+      "Neon PostgreSQL (15+ Tables · Gate PIN · Khata Ledger)",
+    ],
+    description:
+      "Full-stack hyperlocal B2B food procurement platform for Mumbai, Vasai-Virar, and Vashi APMC connecting restaurants, messes, and caterers with verified wholesale suppliers. Combines Haversine 3-tier geo-routing (<= 5 km Instant SOS reverse bidding), dynamic volume slab pricing, 4-digit Gate PIN delivery handovers, Khata credit ledger settlement, real-time SSE Deal Room chat, and a multilingual (9 Indian languages) RestroBot Live Voice + automatic Backup Command Desk.",
+    highlights: [
+      "Built Buyer & Supplier portals with Haversine routing, bulk tenders, volume slabs, and 4-digit Gate PINs",
+      "Engineered dual-mode RestroBot Voice + Trade Desk (9 languages) with confirmation-gated Postgres backup failover",
+      "Secured auth with bcrypt (>= 12), HttpOnly refresh rotation, 409 session isolation, and SSE live updates",
+    ],
+  },
+  {
     id: "stratavex",
     title: "Stratavex",
     subtitle: "Wireless Mine Strata Monitoring & Early Warning",

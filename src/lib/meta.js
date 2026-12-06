@@ -48,6 +48,7 @@ const DEFAULT_IMAGE_ALT = "Mangalam Gaud — Systems & Security Engineer";
 
 const PROJECT_IMAGE_DIMENSIONS = {
   drishtipath: { imageWidth: 930, imageHeight: 1280 },
+  restromart: { imageWidth: 1376, imageHeight: 768 },
 };
 
 function getImageType(imagePath) {

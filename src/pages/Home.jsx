@@ -15,7 +15,7 @@ import {
   RotateCcw,
   Zap,
 } from "lucide-react";
-import { profile } from "@/data.js";
+import { profile, projects } from "@/data.js";
 import { HeroSingularityCanvas } from "@/components/ThreeSceneProvider.jsx";
 import { RotaryEncoder } from "@/components/RotaryEncoder.jsx";
 import { usePageChoreography } from "@/lib/motion.js";
@@ -830,6 +830,20 @@ function ProvingGroundSection() {
 const FLAGSHIP_SYSTEMS = [
   {
     index: "01",
+    slug: "restromart",
+    image: "/projects/restromart.jpg",
+    title: "RestroMart",
+    category: "B2B Procurement · PostgreSQL · Voice AI",
+    badge: "Live · Neon + AI",
+    desc: "Mumbai B2B kitchen procurement platform with Gate PIN, Khata ledger, SSE chat, and 9-language Voice AI.",
+    stats: [
+      { label: "Database", val: "15+ PG Tables" },
+      { label: "Voice & Backup", val: "9 Languages" },
+    ],
+    pipeline: ["React 19 PWA", "Express + SSE", "Gemini Live + Backup", "Neon PostgreSQL"],
+  },
+  {
+    index: "02",
     slug: "drishtipath",
     image: "/projects/drishtipath/drishtipath-v2.jpeg",
     title: "Drishtipath",
@@ -843,7 +857,7 @@ const FLAGSHIP_SYSTEMS = [
     pipeline: ["BLE (V1)", "LoRa SX127x (V2)", "VL53L1X ToF", "Buzzer Alerts"],
   },
   {
-    index: "02",
+    index: "03",
     slug: "kes-lms",
     image: "/projects/kes-lms.jpg",
     title: "KES LMS",
@@ -857,7 +871,7 @@ const FLAGSHIP_SYSTEMS = [
     pipeline: ["React 18", "Express RBAC", "Redis", "PostgreSQL", "Debian"],
   },
   {
-    index: "03",
+    index: "04",
     slug: "stratavex",
     image: "/projects/stratavex.jpg",
     title: "Stratavex",
@@ -871,7 +885,7 @@ const FLAGSHIP_SYSTEMS = [
     pipeline: ["RP2040 Edge", "LoRa SF10–SF12", "RPi 5 Gateway", "PostGIS"],
   },
   {
-    index: "04",
+    index: "05",
     slug: "mg-fi",
     image: "/projects/mg-fi.jpg",
     title: "mg-fi Wireless Suite",
@@ -906,7 +920,7 @@ function FlagshipShowcase() {
           }
           className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#c42f00] transition-colors hover:text-[#121210]"
         >
-          <span>View All 12 Systems</span>
+          <span>View All {projects.length} Systems</span>
           <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
         </Link>
       </div>
@@ -1245,7 +1259,7 @@ export default function Home() {
                 }}
                 className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium text-[#121210] underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
               >
-                <span>12 Projects</span>
+                <span>{projects.length} Projects</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -1281,7 +1295,7 @@ export default function Home() {
                   SYSTEMS BUILT
                 </span>
                 <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
-                  12
+                  {projects.length}
                 </span>
               </div>
             </div>
