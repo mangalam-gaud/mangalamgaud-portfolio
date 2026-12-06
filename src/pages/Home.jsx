@@ -830,20 +830,6 @@ function ProvingGroundSection() {
 const FLAGSHIP_SYSTEMS = [
   {
     index: "01",
-    slug: "restromart",
-    image: "/projects/restromart.jpg",
-    title: "RestroMart",
-    category: "B2B Procurement · PostgreSQL · Voice AI",
-    badge: "Live · Neon + AI",
-    desc: "Mumbai B2B kitchen procurement platform with Gate PIN, Khata ledger, SSE chat, and 9-language Voice AI.",
-    stats: [
-      { label: "Database", val: "15+ PG Tables" },
-      { label: "Voice & Backup", val: "9 Languages" },
-    ],
-    pipeline: ["React 19 PWA", "Express + SSE", "Gemini Live + Backup", "Neon PostgreSQL"],
-  },
-  {
-    index: "02",
     slug: "drishtipath",
     image: "/projects/drishtipath/drishtipath-v2.jpeg",
     title: "Drishtipath",
@@ -857,21 +843,7 @@ const FLAGSHIP_SYSTEMS = [
     pipeline: ["BLE (V1)", "LoRa SX127x (V2)", "VL53L1X ToF", "Buzzer Alerts"],
   },
   {
-    index: "03",
-    slug: "kes-lms",
-    image: "/projects/kes-lms.jpg",
-    title: "KES LMS",
-    category: "Full-Stack · RBAC",
-    badge: "3 Portals · PWA",
-    desc: "Admin, faculty, and student portals with RBAC, Redis, and offline PWA.",
-    stats: [
-      { label: "Architecture", val: "3 Role Portals" },
-      { label: "Stack", val: "RBAC · PWA" },
-    ],
-    pipeline: ["React 18", "Express RBAC", "Redis", "PostgreSQL", "Debian"],
-  },
-  {
-    index: "04",
+    index: "02",
     slug: "stratavex",
     image: "/projects/stratavex.jpg",
     title: "Stratavex",
@@ -885,18 +857,18 @@ const FLAGSHIP_SYSTEMS = [
     pipeline: ["RP2040 Edge", "LoRa SF10–SF12", "RPi 5 Gateway", "PostGIS"],
   },
   {
-    index: "05",
-    slug: "mg-fi",
-    image: "/projects/mg-fi.jpg",
-    title: "mg-fi Wireless Suite",
-    category: "Security · Kali Linux",
-    badge: "3-Phase Loop",
-    desc: "Automated 802.11 discovery, handshake capture, and key auditing.",
+    index: "03",
+    slug: "mangaud-chatting",
+    image: "/projects/mangaud-chatting.jpg",
+    title: "MANGAUD Chat",
+    category: "WebRTC · E2EE Messenger",
+    badge: "Zero Storage · PWA",
+    desc: "Browser P2P encrypted messenger using WebRTC data channels and per-message AES-256-GCM.",
     stats: [
-      { label: "Discovery Scan", val: "60 Seconds" },
-      { label: "Tooling", val: "aircrack-ng + hashcat" },
+      { label: "Encryption", val: "AES-256-GCM" },
+      { label: "Persistence", val: "Zero Storage" },
     ],
-    pipeline: ["MAC Randomise", "airodump-ng", "bully / reaver", "hashcat"],
+    pipeline: ["Web Crypto API", "PeerJS WebRTC", "STUN / TURN", "Zero Storage"],
   },
 ];
 
