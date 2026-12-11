@@ -411,9 +411,16 @@ export const experience = [
   {
     role: "Core Organising Committee Member",
     org: "IndiaNext Hackathon",
-    period: "2025",
+    period: "2026 – 2027",
     description:
       "Handled event logistics, participant registration, and mentor coordination during the hackathon.",
+  },
+  {
+    role: "Event Volunteer",
+    org: "DevFest Mumbai 2026 — GDG MAD & GDG Cloud Mumbai",
+    period: "Dec 2026",
+    description:
+      "Volunteered at DevFest Mumbai 2026 (Dec 5, The Ballard Pier Downtown Experience Center, Fort, Mumbai), supporting on-ground developer conference operations across Android, Flutter, Firebase, Google Cloud, Web, and AI/ML tracks.",
   },
   {
     role: "Civil Defence Corps Volunteer",
@@ -475,9 +482,14 @@ export const participation = [
     note: "Drishtipath",
   },
   {
+    event: "DevFest Mumbai 2026",
+    outcome: "Event Volunteer — GDG MAD & GDG Cloud Mumbai",
+    note: "Ballard Pier, Mumbai · Dec 5, 2026",
+  },
+  {
     event: "IndiaNext Hackathon",
     outcome: "Core organising committee",
-    note: "",
+    note: "2026 – 2027",
   },
   {
     event: "Student Research Conference 2025",
