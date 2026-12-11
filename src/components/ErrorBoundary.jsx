@@ -15,20 +15,20 @@ export class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-dvh flex-col items-center justify-center bg-[#040406] px-5 text-center">
-          <div className="cyber-card max-w-md p-8">
-            <h1 className="mt-3 font-display text-2xl font-bold text-[#121210]">
-              An unexpected render anomaly occurred.
+        <div className="flex min-h-dvh flex-col items-center justify-center bg-[#2958d4] px-5 text-center">
+          <div className="gx-card-lg max-w-md bg-[#fff4c1] p-8">
+            <h1 className="type-h2 text-[#16121c]">
+              Unable to display this page cleanly.
             </h1>
-            <p className="mt-2 text-sm text-[#474741]">
-              Reloading fetches the latest deployment.
+            <p className="mt-2 text-sm text-[#4f4759]">
+              Reloading fetches the latest build.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-6 inline-flex min-h-11 items-center rounded-xl btn-signal px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-wider"
+              className="gx-pill-btn mt-6 inline-flex min-h-11 items-center px-6 py-2.5 text-xs uppercase tracking-wider"
             >
-              Reload Experience
+              Reload Page
             </button>
           </div>
         </div>

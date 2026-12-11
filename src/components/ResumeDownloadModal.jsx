@@ -108,29 +108,26 @@ export function ResumeDownloadModal({ open, onClose }) {
       aria-modal="true"
       aria-labelledby="resume-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#121210]/70 backdrop-blur-sm"
+      className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#16121c]/70 backdrop-blur-sm"
     >
       <div
         ref={dialogRef}
-        className="relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-[4px] border border-[#121210] bg-[#f2efe9] p-6 sm:p-8 shadow-[0_6px_0_#121210]"
+        className="gx-card-lg relative max-h-[90dvh] w-full max-w-xl overflow-y-auto bg-[#fff4c1] p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-[#d5d0c5] pb-4">
+        <div className="flex items-start justify-between border-b-2 border-[#16121c] pb-4">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
-              <span className="font-mono text-xs uppercase tracking-widest text-[#ff3d00] font-bold">
-                ATS PDF Builder
-              </span>
-            </div>
+            <span className="gx-tag bg-[#e4f25c] text-[#16121c]">
+              ATS PDF Builder
+            </span>
             <h2
               id="resume-modal-title"
-              className="mt-1.5 font-display text-2xl font-bold text-[#121210] tracking-tight"
+              className="mt-2 font-display text-2xl font-extrabold text-[#16121c] tracking-tight"
             >
               Download Résumé
             </h2>
-            <p className="mt-1 text-xs text-[#474741]">
+            <p className="mt-1 text-xs text-[#4f4759]">
               Select your target engineering focus and preferred document format.
             </p>
           </div>
@@ -142,7 +139,7 @@ export function ResumeDownloadModal({ open, onClose }) {
               onClose();
             }}
             aria-label="Close modal"
-            className="btn-putty flex min-h-11 min-w-11 items-center justify-center p-1.5"
+            className="gx-pill-secondary flex min-h-11 min-w-11 items-center justify-center p-1.5"
           >
             <X className="h-4 w-4" />
           </button>
@@ -176,24 +173,24 @@ export function ResumeDownloadModal({ open, onClose }) {
                     setSelectedRole(roleKey);
                     trackEvent("resume_role_switch", { role: roleKey, context: "resume_modal" });
                   }}
-                  className={`flex flex-col text-left rounded-[4px] border p-3 transition-all duration-150 ${
+                  className={`flex flex-col text-left rounded-2xl border-2 p-3 transition-all duration-150 ${
                     isSelected
-                      ? "border-[#121210] bg-[#e3dec3] shadow-[0_2px_0_#121210]"
-                      : "border-[#d5d0c5] bg-[#f6f3ed] hover:border-[#121210]"
+                      ? "border-[#16121c] bg-[#ffe24d] shadow-[3px_3px_0_#16121c]"
+                      : "border-[#16121c] bg-white hover:bg-[#f9eecf]"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Icon className={`h-4 w-4 ${isSelected ? "text-[#ff3d00]" : "text-[#474741]"}`} />
-                      <span className="font-display text-xs font-bold text-[#121210]">
+                      <Icon className={`h-4 w-4 ${isSelected ? "text-[#16121c]" : "text-[#2958d4]"}`} />
+                      <span className="font-display text-xs font-bold text-[#16121c]">
                         {meta.label}
                       </span>
                     </div>
                     {isSelected && (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#ff3d00] shrink-0" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#16121c] shrink-0" />
                     )}
                   </div>
-                  <p className="mt-1.5 font-mono text-[10px] leading-snug text-[#474741]">
+                  <p className="mt-1.5 font-mono text-[10px] leading-snug text-[#4f4759]">
                     {meta.subtitle}
                   </p>
                 </button>
@@ -225,18 +222,18 @@ export function ResumeDownloadModal({ open, onClose }) {
                 setIncludePhoto(false);
                 trackEvent("resume_photo_toggle", { include_photo: false, context: "resume_modal" });
               }}
-              className={`flex items-center gap-3 rounded-[4px] border p-3 transition-all ${
+              className={`flex items-center gap-3 rounded-2xl border-2 p-3 transition-all ${
                 !includePhoto
-                  ? "border-[#121210] bg-[#e3dec3] shadow-[0_2px_0_#121210]"
-                  : "border-[#d5d0c5] bg-[#f6f3ed] hover:border-[#121210]"
+                  ? "border-[#16121c] bg-[#ffe24d] shadow-[3px_3px_0_#16121c]"
+                  : "border-[#16121c] bg-white hover:bg-[#f9eecf]"
               }`}
             >
-              <FileText className={`h-5 w-5 shrink-0 ${!includePhoto ? "text-[#ff3d00]" : "text-[#474741]"}`} />
+              <FileText className={`h-5 w-5 shrink-0 ${!includePhoto ? "text-[#16121c]" : "text-[#2958d4]"}`} />
               <div className="text-left">
-                <span className="block font-display text-xs font-bold text-[#121210]">
+                <span className="block font-display text-xs font-bold text-[#16121c]">
                   Standard Text-Only (ATS-Strict)
                 </span>
-                <span className="block font-mono text-[10px] text-[#474741]">
+                <span className="block font-mono text-[10px] text-[#4f4759]">
                   Clean single-column layout · No photo
                 </span>
               </div>
@@ -250,18 +247,18 @@ export function ResumeDownloadModal({ open, onClose }) {
                 setIncludePhoto(true);
                 trackEvent("resume_photo_toggle", { include_photo: true, context: "resume_modal" });
               }}
-              className={`flex items-center gap-3 rounded-[4px] border p-3 transition-all ${
+              className={`flex items-center gap-3 rounded-2xl border-2 p-3 transition-all ${
                 includePhoto
-                  ? "border-[#121210] bg-[#e3dec3] shadow-[0_2px_0_#121210]"
-                  : "border-[#d5d0c5] bg-[#f6f3ed] hover:border-[#121210]"
+                  ? "border-[#16121c] bg-[#ffe24d] shadow-[3px_3px_0_#16121c]"
+                  : "border-[#16121c] bg-white hover:bg-[#f9eecf]"
               }`}
             >
-              <UserCheck className={`h-5 w-5 shrink-0 ${includePhoto ? "text-[#ff3d00]" : "text-[#474741]"}`} />
+              <UserCheck className={`h-5 w-5 shrink-0 ${includePhoto ? "text-[#16121c]" : "text-[#2958d4]"}`} />
               <div className="text-left">
-                <span className="block font-display text-xs font-bold text-[#121210]">
+                <span className="block font-display text-xs font-bold text-[#16121c]">
                   With Portrait Photo
                 </span>
-                <span className="block font-mono text-[10px] text-[#474741]">
+                <span className="block font-mono text-[10px] text-[#4f4759]">
                   Includes verified portrait thumbnail
                 </span>
               </div>
@@ -279,14 +276,14 @@ export function ResumeDownloadModal({ open, onClose }) {
         )}
 
         {/* 3. Action Buttons */}
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-[#d5d0c5] pt-5">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t-2 border-[#16121c] pt-5">
           <Link
             to="/resume"
             onClick={() => {
               trackEvent("resume_web_printable_click", { role: selectedRole, context: "resume_modal" });
               onClose();
             }}
-            className="flex min-h-11 items-center gap-1.5 font-mono text-xs font-bold text-[#474741] transition-colors hover:text-[#ff3d00]"
+            className="flex min-h-11 items-center gap-1.5 font-mono text-xs font-medium text-[#2958d4] transition-colors hover:underline"
           >
             <span>Or read web-printable résumé</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -296,7 +293,7 @@ export function ResumeDownloadModal({ open, onClose }) {
             type="button"
             onClick={handleDownload}
             disabled={downloading}
-            className="btn-signal flex min-h-[44px] items-center justify-center gap-2 px-6 py-2.5 font-mono text-xs font-bold uppercase tracking-wider disabled:opacity-50"
+            className="gx-pill-btn flex min-h-[44px] items-center justify-center gap-2 px-6 py-2.5 text-xs uppercase tracking-wider disabled:opacity-50"
           >
             <Download className="h-4 w-4" />
             <span>{downloading ? "Compiling PDF..." : `Download ${selectedRole.toUpperCase()} Résumé (PDF)`}</span>

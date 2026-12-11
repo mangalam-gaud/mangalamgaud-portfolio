@@ -3,112 +3,118 @@
 import { useRef } from "react";
 import { education } from "@/data.js";
 import { usePageChoreography } from "@/lib/motion.js";
-import { GraduationCap, CheckCircle2, TrendingUp } from "lucide-react";
+import { CheckCircle2, TrendingUp } from "lucide-react";
 
 export default function Education() {
   const scopeRef = useRef(null);
   usePageChoreography(scopeRef);
 
   return (
-    <div
-      ref={scopeRef}
-      className="mx-auto min-h-dvh w-full max-w-7xl px-4 pb-24 pt-28 sm:px-6 lg:px-8 lg:pt-32"
-    >
-      <header className="max-w-3xl">
-        <div data-hero className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#121210]">
-          <GraduationCap className="h-3.5 w-3.5 text-[#ff3d00]" />
-          <span>Academic Foundation</span>
+    <div ref={scopeRef} className="w-full overflow-x-clip">
+      <header className="border-b-2 border-[#16121c] bg-[#2958d4] px-5 pb-12 pt-28 text-[#fff4c1] sm:px-8 lg:pt-32">
+        <div className="mx-auto max-w-[1120px]">
+          <span data-hero className="gx-tag bg-[#e4f25c] text-[#16121c]">
+            K.E.S. Shroff College · Mumbai
+          </span>
+          <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <h1 data-hero className="type-h1 text-[#fff4c1]">
+              Education &amp; Academic Honors
+            </h1>
+            <p data-hero className="max-w-md font-sans text-base text-[#eef2ff]">
+              B.Sc. Information Technology Semesters I–V alongside HSC and SSC credentials.
+            </p>
+          </div>
         </div>
-        <h1 data-hero className="type-h1 mt-4 font-bold tracking-tight text-[#121210]">
-          Education &amp; Academic Honors
-        </h1>
-        <p data-hero className="mt-3 text-base text-[#474741] sm:text-lg">
-          B.Sc. Information Technology coursework at K.E.S. Shroff College, Mumbai (Semesters I–V).
-        </p>
       </header>
 
-      <div className="mt-12 max-w-4xl space-y-6">
-        {education.map((edu, i) => {
-          const semesters = edu.semesters ?? [];
-          const avg = semesters.length
-            ? semesters.reduce((sum, s) => sum + s.sgpa, 0) / semesters.length
-            : 0;
+      <div className="bg-[#fff4c1] px-5 pb-20 pt-14 sm:px-8">
+        <div className="mx-auto max-w-[960px] space-y-6">
+          {education.map((edu, i) => {
+            const semesters = edu.semesters ?? [];
+            const avg = semesters.length
+              ? semesters.reduce((sum, s) => sum + s.sgpa, 0) / semesters.length
+              : 0;
 
-          return (
-            <article key={edu.degree} data-batch-item className="cyber-card p-6 sm:p-8">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#d5d0c5] pb-4">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#ff3d00]">
-                      0{i + 1}
+            return (
+              <article key={edu.degree} data-reveal className="gx-card-lg p-6 sm:p-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-[#16121c]/15 pb-4">
+                  <div className="flex items-baseline gap-3">
+                    <span className="tabular-mono flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#16121c] bg-[#ffe24d] text-xs font-bold text-[#16121c]">
+                      {i + 1}
                     </span>
-                    <span className="text-zinc-600">/</span>
-                    <h2 className="font-display text-xl font-bold text-[#121210]">
-                      {edu.degree}
-                    </h2>
+                    <div>
+                      <h2 className="font-display text-xl font-extrabold text-[#16121c] sm:text-2xl">
+                        {edu.degree}
+                      </h2>
+                      <p className="mt-0.5 font-sans text-sm font-semibold text-[#4f4759]">
+                        {edu.org}
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-1 font-mono text-xs font-medium text-[#121210]">
-                    {edu.org}
-                  </p>
+                  <span className="rounded-full border-2 border-[#16121c] bg-[#3ed598] px-3.5 py-1 tabular-mono text-xs font-medium text-[#16121c]">
+                    {edu.period}
+                  </span>
                 </div>
-                <span className="inline-flex items-center rounded-full border border-[#d5d0c5] bg-[#ebe8e2] px-3 py-1 font-mono text-xs font-medium text-[#474741]">
-                  {edu.period}
-                </span>
-              </div>
 
-              {semesters.length > 0 ? (
-                <div className="mt-6 rounded-[4px] border border-[#d5d0c5] bg-[#f6f3ed] p-4 sm:p-6 backdrop-blur-md">
-                  <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <TrendingUp className="h-4 w-4 text-[#ff3d00]" />
-                      <span className="text-xs font-medium uppercase tracking-wider text-[#474741]">
-                        Semester SGPA Trajectory
+                {semesters.length > 0 ? (
+                  <div className="mt-6 rounded-2xl border-2 border-[#16121c] bg-[#f9eecf] p-5 sm:p-6">
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-[#2958d4]" aria-hidden="true" />
+                        <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#16121c]">
+                          Semester SGPA Trajectory
+                        </span>
+                      </div>
+                      <span className="rounded-full border-2 border-[#16121c] bg-[#ffe24d] px-3.5 py-1 tabular-mono text-xs font-bold text-[#16121c]">
+                        Cumulative Avg: {avg.toFixed(2)} / 10.00
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-2.5 py-0.5 font-mono text-xs font-bold text-[#121210]">
-                      Cumulative Avg: {avg.toFixed(2)} / 10.00
-                    </span>
-                  </div>
 
-                  <dl className="space-y-3.5">
-                    {semesters.map((s) => (
-                      <div
-                        key={s.label}
-                        className="grid grid-cols-[80px_1fr_44px] items-center gap-2.5 sm:grid-cols-[100px_1fr_60px] sm:gap-4"
-                      >
-                        <dt className="font-mono text-xs font-medium text-[#474741]">
-                          {s.label}
-                        </dt>
+                    <dl className="space-y-4">
+                      {semesters.map((s) => (
                         <div
-                          className="h-2.5 overflow-hidden rounded-full bg-[#ebe8e2] border border-[#d5d0c5]"
-                          aria-hidden="true"
+                          key={s.label}
+                          className="grid grid-cols-[88px_1fr_48px] items-center gap-3 sm:grid-cols-[110px_1fr_64px] sm:gap-4"
                         >
+                          <dt className="font-mono text-xs font-medium text-[#16121c]">
+                            {s.label}
+                          </dt>
                           <div
-                            data-bar-fill
-                            className="h-full origin-left rounded-full bg-[#ff3d00]"
-                            style={{ width: `${(s.sgpa / 10) * 100}%` }}
-                          />
+                            className="h-3 overflow-hidden rounded-full border-2 border-[#16121c] bg-white"
+                            aria-hidden="true"
+                          >
+                            <div
+                              data-bar-fill
+                              className="h-full origin-left bg-[#2958d4]"
+                              style={{ width: `${(s.sgpa / 10) * 100}%` }}
+                            />
+                          </div>
+                          <dd className="text-right tabular-mono text-xs font-bold text-[#16121c]">
+                            {s.sgpa.toFixed(2)}
+                          </dd>
                         </div>
-                        <dd className="text-right font-mono text-xs font-bold tabular-nums text-[#121210]">
-                          {s.sgpa.toFixed(2)}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                      ))}
+                    </dl>
 
-                  {edu.note && (
-                    <div className="mt-5 flex items-center gap-2 border-t border-[#d5d0c5] pt-3.5 text-xs text-[#474741]">
-                      <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
-                      <span>{edu.note}</span>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <p className="mt-4 font-mono text-sm text-[#474741]">{edu.details}</p>
-              )}
-            </article>
-          );
-        })}
+                    {edu.note && (
+                      <div className="mt-5 flex items-center gap-2 border-t-2 border-dashed border-[#16121c]/20 pt-4 font-sans text-xs font-medium text-[#4f4759]">
+                        <CheckCircle2
+                          className="h-4 w-4 shrink-0 text-[#2958d4]"
+                          aria-hidden="true"
+                        />
+                        <span>{edu.note}</span>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <p className="mt-4 tabular-mono text-sm font-medium text-[#16121c]">
+                    {edu.details}
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

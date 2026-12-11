@@ -145,11 +145,11 @@ export default function Resume() {
   return (
     <div className="mx-auto min-h-dvh w-full min-w-0 max-w-4xl overflow-x-hidden px-4 pb-28 pt-28 sm:px-6 lg:pt-32">
       {/* Top Controls Bar (Hidden during print) */}
-      <div className="print:hidden mb-6 space-y-3 rounded-[4px] border border-[#121210] bg-[#f6f3ed] p-4 shadow-[0_2px_0_#121210]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5d0c5] pb-3">
+      <div className="print:hidden gx-card-lg mb-6 space-y-3 bg-[#f9eecf] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#16121c]/15 pb-3">
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold text-[#121210] transition-colors hover:text-[#ff3d00]"
+            className="inline-flex min-h-11 items-center gap-2 font-sans text-xs font-bold text-[#16121c] transition-colors hover:text-[#2958d4]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Return to Overview</span>
@@ -158,16 +158,17 @@ export default function Resume() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              aria-pressed={includePhoto}
               onClick={() => {
                 playClick();
                 const nextPhoto = !includePhoto;
                 setIncludePhoto(nextPhoto);
                 trackEvent("resume_photo_toggle", { include_photo: nextPhoto, context: "resume_page" });
               }}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-[4px] border px-3 py-1.5 font-mono text-[11px] font-bold transition-all ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-[#16121c] px-4 py-1.5 font-sans text-xs font-bold transition-all ${
                 includePhoto
-                  ? "border-[#121210] bg-[#ff3d00] text-white"
-                  : "border-[#d5d0c5] bg-[#ebe8e2] text-[#474741] hover:border-[#121210] hover:text-[#121210]"
+                  ? "bg-[#3ed598] text-[#16121c] shadow-[2px_2px_0_#16121c]"
+                  : "bg-white text-[#4f4759] hover:bg-[#fff4c1]"
               }`}
             >
               <UserCheck className="h-3.5 w-3.5" />
@@ -177,9 +178,9 @@ export default function Resume() {
             <button
               type="button"
               onClick={handleCopyPlainText}
-              className="btn-putty inline-flex min-h-11 items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold"
+              className="gx-pill-secondary inline-flex min-h-11 items-center gap-1.5 px-4 py-1.5 font-sans text-xs font-bold"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-[#ff3d00]" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? <Check className="h-3.5 w-3.5 text-[#2958d4]" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? "Copied" : "Copy Text"}</span>
             </button>
 
@@ -190,7 +191,7 @@ export default function Resume() {
                 trackEvent("resume_modal_open", { role: roleFocus, context: "resume_page" });
                 setModalOpen(true);
               }}
-              className="btn-putty min-h-11 px-3 py-1.5 font-mono text-[11px] font-bold"
+              className="gx-pill-secondary min-h-11 px-4 py-1.5 font-sans text-xs font-bold"
             >
               More Formats
             </button>
@@ -199,22 +200,23 @@ export default function Resume() {
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#787770]">
+            <span className="mr-1 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#4f4759]">
               Role:
             </span>
             {Object.keys(ROLE_METADATA).map((key) => (
               <button
                 key={key}
                 type="button"
+                aria-pressed={roleFocus === key}
                 onClick={() => {
                   playClick();
                   setRoleFocus(key);
                   trackEvent("resume_role_switch", { role: key, context: "resume_page" });
                 }}
-                className={`min-h-11 rounded-[3px] px-2.5 py-1 font-mono text-[11px] font-bold transition-all ${
+                className={`min-h-10 rounded-full border-2 border-[#16121c] px-3.5 py-1 font-sans text-xs font-bold transition-all ${
                   roleFocus === key
-                    ? "bg-[#121210] text-[#f2efe9]"
-                    : "border border-[#d5d0c5] bg-[#ebe8e2] text-[#474741] hover:border-[#121210] hover:text-[#121210]"
+                    ? "bg-[#2958d4] text-[#fff4c1] shadow-[2px_2px_0_#16121c]"
+                    : "bg-white text-[#16121c] hover:bg-[#ffe24d]"
                 }`}
               >
                 {SHORT_ROLE_LABELS[key] || ROLE_METADATA[key].label}
@@ -229,7 +231,7 @@ export default function Resume() {
                 trackEvent("resume_print", { role: roleFocus, include_photo: includePhoto });
                 window.print();
               }}
-              className="btn-putty inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 font-mono text-xs font-bold"
+              className="gx-pill-secondary inline-flex min-h-11 items-center gap-1.5 px-4 py-2 text-xs font-bold"
             >
               <Printer className="h-3.5 w-3.5" />
               <span>Print</span>
@@ -239,7 +241,7 @@ export default function Resume() {
               type="button"
               onClick={handleQuickDownload}
               disabled={downloading}
-              className="btn-signal inline-flex min-h-11 items-center gap-1.5 px-4 py-2 font-mono text-xs font-bold disabled:opacity-50"
+              className="gx-pill-btn inline-flex min-h-11 items-center gap-1.5 px-5 py-2 text-xs font-bold disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" />
               <span>{downloading ? "Generating..." : "Download PDF"}</span>
@@ -250,7 +252,7 @@ export default function Resume() {
         {downloadError && (
           <p
             role="alert"
-            className="rounded-[3px] border border-[#ff3d00] bg-[#ff3d00]/10 px-3 py-2 font-mono text-[11px] font-bold text-[#ff3d00]"
+            className="rounded-xl border-2 border-[#16121c] bg-[#ff6fb1]/35 px-3 py-2 font-sans text-xs font-bold text-[#16121c]"
           >
             {downloadError}
           </p>
@@ -258,7 +260,7 @@ export default function Resume() {
       </div>
 
       {/* The Printable ATS Document Sheet */}
-      <article className="min-w-0 max-w-full overflow-hidden rounded-[4px] border border-[#121210] bg-white text-zinc-900 p-5 sm:p-10 md:p-12 shadow-[0_4px_0_#121210] break-words print:border-none print:p-0 print:shadow-none print:bg-transparent">
+      <article className="gx-card-lg min-w-0 max-w-full overflow-hidden bg-white text-zinc-900 p-5 sm:p-10 md:p-12 break-words print:border-none print:p-0 print:shadow-none print:bg-transparent">
         {/* Header */}
         <header className="border-b-2 border-[#121210] pb-4">
           <div className="flex flex-col-reverse items-start justify-between gap-4 sm:flex-row">

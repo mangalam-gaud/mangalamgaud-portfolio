@@ -70,15 +70,15 @@ export function PWAInstall() {
       aria-label="Install web application"
       className="fixed inset-x-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[85] lg:bottom-6 lg:inset-x-auto lg:right-6 lg:w-auto"
     >
-      <div className="cyber-card flex items-center gap-3 rounded-[4px] border-[#121210] px-4 py-3 shadow-[0_4px_0_#121210]">
-        <Download className="h-4 w-4 text-[#ff3d00] shrink-0" aria-hidden="true" />
-        <p className="min-w-0 flex-1 truncate font-mono text-xs text-[#474741]">
+      <div className="gx-card flex items-center gap-3 bg-[#fff4c1] px-4 py-3">
+        <Download className="h-4 w-4 text-[#2958d4] shrink-0" aria-hidden="true" />
+        <p className="min-w-0 flex-1 truncate font-sans text-xs font-medium text-[#16121c]">
           Install portfolio app for offline access
         </p>
         <button
           type="button"
           onClick={installApp}
-          className="btn-signal inline-flex min-h-11 items-center px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider"
+          className="gx-pill-btn inline-flex min-h-10 items-center px-3.5 py-1.5 text-xs"
         >
           Install
         </button>

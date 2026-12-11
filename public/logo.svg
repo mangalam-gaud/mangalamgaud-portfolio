@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Machined Anodized Charcoal Chassis -->
-  <rect x="2" y="2" width="60" height="60" rx="8" fill="#161513" stroke="#121210" stroke-width="2.5" />
-  <!-- Subtle Inner Hairline Bezel -->
-  <rect x="6" y="6" width="52" height="52" rx="5" stroke="#302E2B" stroke-width="1" />
-  <!-- Architectural Geometric M -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#2958D4" stroke="#16121C" stroke-width="3" />
   <path
     d="M14 44V20H20.5L26.5 32.5L32.5 20H39V44H33.5V29.5L28 40.5H25L19.5 29.5V44H14Z"
-    fill="#F2EFE9"
+    fill="#FFF4C1"
   />
-  <!-- Precision G Cutaway with Signal Vermilion Terminal -->
   <path
     d="M50 24.5C48.2 21.6 45.2 20 41.8 20C36.6 20 33 23.8 33 32C33 40.2 36.6 44 42 44C46.5 44 49.8 41.2 50.4 36.2V31.5H42.2V35.8H45.6C45.2 38.4 43.8 39.6 41.9 39.6C39.2 39.6 38 37.2 38 32C38 26.8 39.3 24.4 42 24.4C43.7 24.4 45 25.3 45.7 27H50V24.5Z"
-    fill="#F2EFE9"
+    fill="#FFF4C1"
   />
-  <!-- Signal Vermilion Hardware LED -->
-  <circle cx="50" cy="14" r="3.5" fill="#FF3D00" />
+  <circle cx="50" cy="14" r="4" fill="#FFE24D" stroke="#16121C" stroke-width="1.5" />
 </svg>

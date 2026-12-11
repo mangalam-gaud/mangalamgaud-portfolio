@@ -1,1319 +1,904 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState, useRef, lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowDown,
-  ArrowRight,
   ArrowUpRight,
+  ArrowRight,
   Download,
-  CheckCircle2,
-  Cpu,
-  Radio,
-  Shield,
-  Server,
-  RotateCcw,
-  Zap,
+  Mail,
+  Play,
+  Image as ImageIcon,
+  MessageCircle,
+  Plus,
+  Minus,
 } from "lucide-react";
-import { profile, projects } from "@/data.js";
-import { HeroSingularityCanvas } from "@/components/ThreeSceneProvider.jsx";
-import { RotaryEncoder } from "@/components/RotaryEncoder.jsx";
-import { usePageChoreography } from "@/lib/motion.js";
-import {
-  playClick,
-  playPulse,
-  playPacketHop,
-} from "@/lib/sound.js";
-import { trackEvent, trackProjectClick } from "@/lib/analytics.js";
-
-/* ─────────────────────────────────────────────────────────────────── */
-/* 1. DRISHTIPATH ASSISTIVE SPATIAL PERCEPTION SCOPE                   */
-/* ─────────────────────────────────────────────────────────────────── */
-function DrishtipathVisionLab() {
-  const canvasRef = useRef(null);
-  const [mode, setMode] = useState("rgb"); // rgb, lidar, thermal
-  const [telemetry, setTelemetry] = useState({
-    x: 160,
-    y: 120,
-    dist: 1.45,
-    conf: 99.2,
-    latency: 11.2,
-  });
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    let reduceMotion = motionQuery?.matches ?? false;
-
-    let animId;
-    let target = { x: canvas.width / 2, y: canvas.height / 2 };
-    let current = { x: canvas.width / 2, y: canvas.height / 2 };
-    let frame = 0;
-    let lastTelemetry = { x: Math.round(current.x), y: Math.round(current.y) };
-
-    const drawFrame = () => {
-      frame++;
-
-      if (reduceMotion) {
-        current.x = target.x;
-        current.y = target.y;
-      } else {
-        current.x += (target.x - current.x) * 0.12;
-        current.y += (target.y - current.y) * 0.12;
-      }
-
-      const w = canvas.width;
-      const h = canvas.height;
-
-      // Matte Anodized Charcoal oscilloscope background
-      ctx.fillStyle = mode === "thermal" ? "#1a1310" : "#161513";
-      ctx.fillRect(0, 0, w, h);
-
-      // Calibrated drafting gridlines
-      ctx.strokeStyle =
-        mode === "thermal"
-          ? "rgba(255, 61, 0, 0.14)"
-          : "rgba(242, 239, 233, 0.08)";
-      ctx.lineWidth = 1;
-
-      const step = 40;
-      for (let x = 0; x < w; x += step) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-      for (let y = 0; y < h; y += step) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
-
-      if (mode === "lidar") {
-        for (let r = 30; r < 240; r += 36) {
-          ctx.beginPath();
-          ctx.arc(w / 2, h, r, Math.PI, Math.PI * 2);
-          ctx.strokeStyle = "rgba(212, 163, 89, 0.25)";
-          ctx.stroke();
-        }
-        const scanAngle = reduceMotion
-          ? Math.PI * 1.5
-          : Math.PI + ((Math.sin(frame * 0.03) + 1) / 2) * Math.PI;
-        ctx.beginPath();
-        ctx.moveTo(w / 2, h);
-        ctx.lineTo(
-          w / 2 + Math.cos(scanAngle) * 260,
-          h + Math.sin(scanAngle) * 260
-        );
-        ctx.strokeStyle = "rgba(255, 61, 0, 0.75)";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.lineWidth = 1;
-      } else if (mode === "thermal") {
-        const grad = ctx.createRadialGradient(
-          current.x,
-          current.y,
-          10,
-          current.x,
-          current.y,
-          130
-        );
-        grad.addColorStop(0, "rgba(255, 61, 0, 0.45)");
-        grad.addColorStop(0.5, "rgba(212, 163, 89, 0.22)");
-        grad.addColorStop(1, "rgba(22, 21, 19, 0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-      }
-
-      // Stereoscopic sensor rays from dual camera array
-      ctx.strokeStyle = "rgba(212, 163, 89, 0.38)";
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(0, h);
-      ctx.lineTo(current.x, current.y);
-      ctx.moveTo(w, h);
-      ctx.lineTo(current.x, current.y);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Target bounding reticle
-      const boxW = 92;
-      const boxH = 74;
-      const bx = current.x - boxW / 2;
-      const by = current.y - boxH / 2;
-
-      ctx.strokeStyle = mode === "lidar" ? "#d4a359" : "#ff3d00";
-      ctx.lineWidth = 2;
-      const corner = 12;
-
-      ctx.beginPath();
-      ctx.moveTo(bx, by + corner);
-      ctx.lineTo(bx, by);
-      ctx.lineTo(bx + corner, by);
-
-      ctx.moveTo(bx + boxW - corner, by);
-      ctx.lineTo(bx + boxW, by);
-      ctx.lineTo(bx + boxW, by + corner);
-
-      ctx.moveTo(bx, by + boxH - corner);
-      ctx.lineTo(bx, by + boxH);
-      ctx.lineTo(bx + corner, by + boxH);
-
-      ctx.moveTo(bx + boxW - corner, by + boxH);
-      ctx.lineTo(bx + boxW, by + boxH);
-      ctx.lineTo(bx + boxW, by + boxH - corner);
-      ctx.stroke();
-
-      // Center crosshair
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(current.x, current.y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = "#ff3d00";
-      ctx.fill();
-
-      // HUD Label above bounding box
-      ctx.fillStyle = "#f2efe9";
-      ctx.font = "bold 10px monospace";
-      const distVal = (
-        0.5 +
-        (Math.hypot(current.x - w / 2, current.y - h) / 300) * 3.5
-      ).toFixed(2);
-      ctx.fillText(`OBSTACLE_LOCK // ${distVal}M`, bx, by - 8);
-
-      const nextX = Math.round(current.x);
-      const nextY = Math.round(current.y);
-      const moved = nextX !== lastTelemetry.x || nextY !== lastTelemetry.y;
-      if ((reduceMotion || frame % 15 === 0) && moved) {
-        lastTelemetry = { x: nextX, y: nextY };
-        setTelemetry({
-          x: nextX,
-          y: nextY,
-          dist: parseFloat(distVal),
-          conf: parseFloat((98.6 + Math.sin(frame * 0.1) * 1.1).toFixed(1)),
-          latency: parseFloat((10.8 + Math.cos(frame * 0.08) * 1.4).toFixed(1)),
-        });
-      }
-    };
-
-    const render = () => {
-      drawFrame();
-      if (!reduceMotion) {
-        animId = requestAnimationFrame(render);
-      }
-    };
-
-    const onPointerMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      target.x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      target.y = (e.clientY - rect.top) * (canvas.height / rect.height);
-      if (reduceMotion) {
-        drawFrame();
-      }
-    };
-
-    const onMotionChange = (e) => {
-      reduceMotion = e.matches;
-      cancelAnimationFrame(animId);
-      if (reduceMotion) {
-        drawFrame();
-      } else {
-        animId = requestAnimationFrame(render);
-      }
-    };
-
-    canvas.addEventListener("pointermove", onPointerMove);
-    motionQuery?.addEventListener?.("change", onMotionChange);
-
-    if (reduceMotion) {
-      drawFrame();
-    } else {
-      animId = requestAnimationFrame(render);
-    }
-
-    return () => {
-      cancelAnimationFrame(animId);
-      canvas.removeEventListener("pointermove", onPointerMove);
-      motionQuery?.removeEventListener?.("change", onMotionChange);
-    };
-  }, [mode]);
-
-  const switchMode = (newMode) => {
-    playClick();
-    setMode(newMode);
-    trackEvent("drishtipath_sensor_switch", { mode: newMode });
-  };
-
-  const handleCanvasKeyDown = (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      const order = ["rgb", "lidar", "thermal"];
-      const next = order[(order.indexOf(mode) + 1) % order.length];
-      switchMode(next);
-    }
-  };
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5d0c5] pb-3">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#121210]">
-            Drishtipath · ToF &amp; BLE Proximity Simulator (Divyangjan)
-          </span>
-        </div>
-
-        <div
-          role="group"
-          aria-label="Assistive sensor stream mode"
-          className="flex items-center gap-1.5 rounded border border-[#121210] bg-[#ebe8e2] p-1"
-        >
-          {[
-            { id: "rgb", label: "VL53L1X TOF" },
-            { id: "lidar", label: "BLE RSSI" },
-            { id: "thermal", label: "LORA SX127X" },
-          ].map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              aria-pressed={mode === m.id}
-              aria-label={`Switch sensor stream to ${m.label}`}
-              onClick={() => switchMode(m.id)}
-              className={`min-h-11 rounded-[2px] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c42f00] ${
-                mode === m.id
-                  ? "bg-[#c83200] text-white"
-                  : "text-[#474741] hover:text-[#121210] hover:bg-[#e3dec3]"
-              }`}
-            >
-              {m.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Recessed Oscilloscope Viewport */}
-      <div className="recessed-viewport relative overflow-hidden">
-        <canvas
-          ref={canvasRef}
-          width={640}
-          height={320}
-          tabIndex={0}
-          onKeyDown={handleCanvasKeyDown}
-          aria-label="Drishtipath assistive ultrasonic and LoRa sensor simulation. Move pointer inside to track targets or press Enter or Space to cycle sensor stream mode."
-          className="aspect-[2/1] w-full cursor-crosshair focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff3d00] [touch-action:pan-y]"
-        />
-
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-[#302e2b] bg-[#161513]/95 px-3 py-2 font-mono text-[10.5px] text-[#d5d0c5]">
-          <div className="flex items-center gap-4">
-            <span>
-              COORD: <strong className="text-[#ff3d00]">[{telemetry.x}, {telemetry.y}]</strong>
-            </span>
-            <span>
-              RANGE: <strong className="text-[#f2efe9]">{telemetry.dist} m</strong>
-            </span>
-            <span className="hidden sm:inline">
-              SENSOR:{" "}
-              <strong className="text-[#d4a359]">
-                {mode === "lidar" ? "BLE RSSI" : mode === "thermal" ? "LoRa SX127x" : "VL53L1X ToF"}
-              </strong>
-            </span>
-          </div>
-          <div>
-            LINK: <strong className="text-[#ff3d00]">LoRa SX127x</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────── */
-/* 2. STRATAVEX SUB-GHZ LORA MESH TOPOLOGY PLAYGROUND                  */
-/* ─────────────────────────────────────────────────────────────────── */
-function StratavexMeshLab() {
-  const canvasRef = useRef(null);
-  const [nodes, setNodes] = useState([
-    { id: "GW", x: 320, y: 50, isGateway: true },
-    { id: "NODE_01", x: 180, y: 130, isGateway: false },
-    { id: "NODE_02", x: 440, y: 140, isGateway: false },
-    { id: "NODE_03", x: 140, y: 230, isGateway: false },
-    { id: "NODE_04", x: 300, y: 210, isGateway: false },
-    { id: "NODE_05", x: 490, y: 240, isGateway: false },
-  ]);
-  const [transmitting, setTransmitting] = useState(false);
-  const pulseRef = useRef(0);
-  const nodesRef = useRef(nodes);
-  const transmittingRef = useRef(transmitting);
-  const transmitTimerRef = useRef(null);
-  const drawFrameRef = useRef(null);
-
-  useEffect(() => {
-    nodesRef.current = nodes;
-    transmittingRef.current = transmitting;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
-      drawFrameRef.current?.();
-    }
-  }, [nodes, transmitting]);
-
-  useEffect(() => {
-    return () => {
-      if (transmitTimerRef.current) {
-        clearTimeout(transmitTimerRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    let reduceMotion = motionQuery?.matches ?? false;
-    let animId;
-    let frame = 0;
-
-    const drawFrame = () => {
-      frame++;
-      const currentNodes = nodesRef.current;
-      const isTransmitting = transmittingRef.current;
-
-      const w = canvas.width;
-      const h = canvas.height;
-
-      ctx.fillStyle = "#161513";
-      ctx.fillRect(0, 0, w, h);
-
-      // Subterranean depth grid
-      ctx.strokeStyle = "rgba(213, 208, 197, 0.08)";
-      ctx.lineWidth = 1;
-      for (let y = 60; y < h; y += 60) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-
-        ctx.fillStyle = "rgba(213, 208, 197, 0.35)";
-        ctx.font = "9px monospace";
-        ctx.fillText(`DEPTH -${y}M`, 10, y - 5);
-      }
-
-      // Draw mesh interconnections
-      const activePulse = reduceMotion ? (isTransmitting ? 0.6 : 0) : pulseRef.current;
-      currentNodes.forEach((n1, i) => {
-        currentNodes.slice(i + 1).forEach((n2) => {
-          const dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);
-          if (dist < 220) {
-            ctx.beginPath();
-            ctx.moveTo(n1.x, n1.y);
-            ctx.lineTo(n2.x, n2.y);
-            ctx.strokeStyle =
-              activePulse > 0
-                ? `rgba(255, 61, 0, ${0.4 + activePulse * 0.5})`
-                : "rgba(212, 163, 89, 0.32)";
-            ctx.lineWidth = activePulse > 0 ? 2 : 1;
-            ctx.stroke();
-          }
-        });
-      });
-
-      if (!reduceMotion && pulseRef.current > 0) {
-        pulseRef.current = Math.max(0, pulseRef.current - 0.015);
-      }
-
-      // Draw relay nodes
-      currentNodes.forEach((n) => {
-        if (!reduceMotion && pulseRef.current > 0) {
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, 12 + (1 - pulseRef.current) * 35, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(255, 61, 0, ${pulseRef.current * 0.65})`;
-          ctx.stroke();
-        }
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.isGateway ? 9 : 6, 0, Math.PI * 2);
-        ctx.fillStyle = n.isGateway ? "#ff3d00" : "#f2efe9";
-        ctx.fill();
-
-        ctx.strokeStyle = "#121210";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = "#f2efe9";
-        ctx.font = "bold 9px monospace";
-        ctx.fillText(n.id, n.x + 11, n.y + 3);
-      });
-
-      if (!reduceMotion && Math.floor(frame) % 90 === 0 && isTransmitting) {
-        playPacketHop();
-      }
-    };
-
-    drawFrameRef.current = drawFrame;
-
-    const render = () => {
-      drawFrame();
-      if (!reduceMotion) {
-        animId = requestAnimationFrame(render);
-      }
-    };
-
-    const onMotionChange = (e) => {
-      reduceMotion = e.matches;
-      cancelAnimationFrame(animId);
-      if (reduceMotion) {
-        drawFrame();
-      } else {
-        animId = requestAnimationFrame(render);
-      }
-    };
-
-    motionQuery?.addEventListener?.("change", onMotionChange);
-
-    if (reduceMotion) {
-      drawFrame();
-    } else {
-      animId = requestAnimationFrame(render);
-    }
-
-    return () => {
-      cancelAnimationFrame(animId);
-      drawFrameRef.current = null;
-      motionQuery?.removeEventListener?.("change", onMotionChange);
-    };
-  }, []);
-
-  const handleCanvasClick = (e) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const x = Math.round((e.clientX - rect.left) * (canvas.width / rect.width));
-    const y = Math.round((e.clientY - rect.top) * (canvas.height / rect.height));
-
-    playPulse();
-    trackEvent("stratavex_node_deploy", {
-      node_count: nodesRef.current.length + 1,
-    });
-    setNodes((prev) => {
-      const newId = `NODE_${String(prev.length).padStart(2, "0")}`;
-      return [...prev, { id: newId, x, y, isGateway: false }];
-    });
-  };
-
-  const handleCanvasKeyDown = (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      playPulse();
-      const count = nodesRef.current.length;
-      trackEvent("stratavex_node_deploy", {
-        node_count: count + 1,
-      });
-      setNodes((prev) => {
-        const newId = `NODE_${String(prev.length).padStart(2, "0")}`;
-        const x = 120 + ((prev.length * 73) % 400);
-        const y = 90 + ((prev.length * 53) % 160);
-        return [...prev, { id: newId, x, y, isGateway: false }];
-      });
-    }
-  };
-
-  const handleTransmit = () => {
-    playPacketHop();
-    trackEvent("stratavex_transmit", { node_count: nodesRef.current.length });
-    pulseRef.current = 1.0;
-    setTransmitting(true);
-    if (transmitTimerRef.current) {
-      clearTimeout(transmitTimerRef.current);
-    }
-    transmitTimerRef.current = setTimeout(() => {
-      setTransmitting(false);
-      transmitTimerRef.current = null;
-    }, 1200);
-  };
-
-  const handleReset = () => {
-    playClick();
-    trackEvent("stratavex_reset");
-    setNodes([
-      { id: "GW", x: 320, y: 50, isGateway: true },
-      { id: "NODE_01", x: 180, y: 130, isGateway: false },
-      { id: "NODE_02", x: 440, y: 140, isGateway: false },
-      { id: "NODE_03", x: 140, y: 230, isGateway: false },
-      { id: "NODE_04", x: 300, y: 210, isGateway: false },
-      { id: "NODE_05", x: 490, y: 240, isGateway: false },
-    ]);
-  };
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5d0c5] pb-3">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#ff3d00] animate-pulse" />
-          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#121210]">
-            Stratavex · Sub-GHz LoRa Mesh Playground
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleTransmit}
-            disabled={transmitting}
-            aria-label="Transmit encrypted RF data packet across subterranean LoRa mesh"
-            className="btn-signal flex min-h-11 items-center gap-2 px-4 py-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider disabled:opacity-50"
-          >
-            <Zap className="h-3.5 w-3.5" />
-            <span>{transmitting ? "ROUTING..." : "TRANSMIT PACKET"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleReset}
-            aria-label="Reset mesh nodes to default topology"
-            className="btn-putty flex min-h-11 items-center gap-1.5 px-3.5 py-1.5 font-mono text-[10.5px] font-bold"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>RESET</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="recessed-viewport relative overflow-hidden">
-        <canvas
-          ref={canvasRef}
-          width={640}
-          height={320}
-          tabIndex={0}
-          aria-label="Stratavex subterranean LoRa mesh topology simulation. Click anywhere or press Enter or Space to deploy relay nodes."
-          onClick={handleCanvasClick}
-          onKeyDown={handleCanvasKeyDown}
-          className="aspect-[2/1] w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff3d00] [touch-action:pan-y]"
-        />
-
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded border border-[#302e2b] bg-[#161513]/95 px-3 py-2 font-mono text-[10.5px] text-[#d5d0c5]">
-          <div className="flex items-center gap-4">
-            <span>
-              NODES ACTIVE: <strong className="text-[#ff3d00]">{nodes.length}</strong>
-            </span>
-            <span className="hidden sm:inline text-[#9c9b92]">
-              (Click scope to deploy relay nodes)
-            </span>
-          </div>
-          <div>
-            BAND: <strong className="text-[#d4a359]">865–867 MHz · SF10–12</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────── */
-/* 3. PROVING GROUND INSTRUMENT BAY                                    */
-/* ─────────────────────────────────────────────────────────────────── */
-function BenchtopWaveformStrip({ carrierMhz, txGain }) {
-  const waveRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = waveRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    let reduceMotion = motionQuery?.matches ?? false;
-    let animId;
-    let phase = 0;
-
-    const drawFrame = () => {
-      if (!reduceMotion) {
-        phase += 0.08;
-      }
-
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.fillStyle = "#161513";
-      ctx.fillRect(0, 0, w, h);
-
-      // Centerline
-      ctx.strokeStyle = "rgba(213, 208, 197, 0.14)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, h / 2);
-      ctx.lineTo(w, h / 2);
-      ctx.stroke();
-
-      // Modulated RF Waveform
-      const freqScale = 0.03 + ((carrierMhz - 433) / 482) * 0.12;
-      const amp = (txGain / 100) * (h * 0.36);
-
-      ctx.strokeStyle = "#ff3d00";
-      ctx.lineWidth = 1.75;
-      ctx.beginPath();
-      for (let x = 0; x < w; x++) {
-        const envelope = Math.sin(x * 0.02 - phase * 0.6);
-        const y = h / 2 + Math.sin(x * freqScale + phase) * amp * (0.65 + 0.35 * envelope);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    };
-
-    const draw = () => {
-      drawFrame();
-      if (!reduceMotion) {
-        animId = requestAnimationFrame(draw);
-      }
-    };
-
-    const onMotionChange = (e) => {
-      reduceMotion = e.matches;
-      cancelAnimationFrame(animId);
-      if (reduceMotion) {
-        drawFrame();
-      } else {
-        animId = requestAnimationFrame(draw);
-      }
-    };
-
-    motionQuery?.addEventListener?.("change", onMotionChange);
-
-    if (reduceMotion) {
-      drawFrame();
-    } else {
-      animId = requestAnimationFrame(draw);
-    }
-
-    return () => {
-      cancelAnimationFrame(animId);
-      motionQuery?.removeEventListener?.("change", onMotionChange);
-    };
-  }, [carrierMhz, txGain]);
-
-  return (
-    <div className="recessed-viewport relative flex-1 overflow-hidden p-2">
-      <div className="mb-1 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-wider text-[#d5d0c5]">
-        <span>RF_CARRIER_SCOPE // CH1</span>
-        <span className="text-[#ff3d00] font-bold">
-          {carrierMhz}.0 MHz · {txGain}% PWR
-        </span>
-      </div>
-      <canvas
-        ref={waveRef}
-        width={480}
-        height={64}
-        aria-label="Live modulated RF carrier oscilloscope"
-        className="h-16 w-full rounded-[2px]"
-      />
-    </div>
-  );
-}
-
-function ProvingGroundSection() {
-  const [activeTab, setActiveTab] = useState("drishtipath");
-  const [carrierMhz, setCarrierMhz] = useState(868);
-  const [txGain, setTxGain] = useState(75);
-
-  return (
-    <div className="chassis-card mx-auto w-full max-w-[1440px] p-5 sm:p-7">
-      <div className="flex flex-col gap-3 border-b border-[#d5d0c5] pb-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <span className="eyebrow">01 // Interactive Benchtop Lab</span>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#121210] sm:text-3xl">
-            Live Hardware &amp; RF Simulations
-          </h2>
-          <p className="mt-1 max-w-xl text-xs text-[#474741]">
-            Inspect real-time edge spatial perception and Sub-GHz LoRa routing.
-          </p>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="Proving Ground simulation modules"
-          className="flex w-full flex-wrap items-center gap-1.5 rounded border border-[#121210] bg-[#ebe8e2] p-1 sm:w-auto sm:flex-nowrap sm:gap-2 shrink-0"
-        >
-          <button
-            type="button"
-            role="tab"
-            id="tab-drishtipath"
-            aria-selected={activeTab === "drishtipath"}
-            aria-controls="panel-simulation"
-            onClick={() => {
-              playClick();
-              setActiveTab("drishtipath");
-              trackEvent("lab_tab_switch", { tab: "drishtipath" });
-            }}
-            className={`flex min-h-11 flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-[3px] px-2.5 sm:px-4 py-1.5 font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-150 ${
-              activeTab === "drishtipath"
-                ? "bg-[#121210] text-[#f2efe9]"
-                : "text-[#474741] hover:text-[#121210] hover:bg-[#e3dec3]"
-            }`}
-          >
-            <Cpu className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
-            <span>Drishtipath HUD</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            id="tab-stratavex"
-            aria-selected={activeTab === "stratavex"}
-            aria-controls="panel-simulation"
-            onClick={() => {
-              playClick();
-              setActiveTab("stratavex");
-              trackEvent("lab_tab_switch", { tab: "stratavex" });
-            }}
-            className={`flex min-h-11 flex-1 sm:flex-initial items-center justify-center gap-1.5 sm:gap-2 rounded-[3px] px-2.5 sm:px-4 py-1.5 font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-150 ${
-              activeTab === "stratavex"
-                ? "bg-[#121210] text-[#f2efe9]"
-                : "text-[#474741] hover:text-[#121210] hover:bg-[#e3dec3]"
-            }`}
-          >
-            <Radio className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
-            <span>Stratavex Mesh</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
-        <div
-          id="panel-simulation"
-          role="tabpanel"
-          aria-labelledby={activeTab === "drishtipath" ? "tab-drishtipath" : "tab-stratavex"}
-          className="min-w-0 lg:col-span-8"
-        >
-          {activeTab === "drishtipath" ? (
-            <DrishtipathVisionLab />
-          ) : (
-            <StratavexMeshLab />
-          )}
-        </div>
-
-        {/* Tactile Benchtop Rotary Console & Live RF Oscilloscope */}
-        <div className="flex flex-col justify-between gap-4 rounded-[4px] border border-[#d5d0c5] bg-[#ebe8e2] p-4 sm:flex-row sm:items-center lg:col-span-4 lg:flex-col lg:items-stretch">
-          <div className="flex items-center justify-center gap-5 border-b border-[#d5d0c5] pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-5 lg:border-r-0 lg:border-b lg:pb-4 lg:pr-0 lg:justify-around">
-            <RotaryEncoder
-              label="CARRIER_FREQ"
-              unit=" MHz"
-              value={carrierMhz}
-              min={433}
-              max={915}
-              step={1}
-              onChange={setCarrierMhz}
-            />
-            <RotaryEncoder
-              label="TX_GAIN"
-              unit="%"
-              value={txGain}
-              min={10}
-              max={100}
-              step={5}
-              onChange={setTxGain}
-            />
-          </div>
-          <BenchtopWaveformStrip carrierMhz={carrierMhz} txGain={txGain} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────── */
-/* 4. SWISS-EDITORIAL FLAGSHIP SYSTEMS INDEX                           */
-/* ─────────────────────────────────────────────────────────────────── */
-const FLAGSHIP_SYSTEMS = [
+import { projects, education, profile } from "@/data.js";
+import { SmartImage } from "@/components/ui/Skeleton.jsx";
+import { usePageChoreography, useMagnetic } from "@/lib/motion.js";
+import { trackProjectClick, trackContactClick, trackEvent } from "@/lib/analytics.js";
+
+const ResumeDownloadModal = lazy(() =>
+  import("@/components/ResumeDownloadModal.jsx").then((m) => ({ default: m.ResumeDownloadModal }))
+);
+
+const SPOTLIGHT_META = [
+  { id: "drishtipath", badge: "1ST PLACE CIIE", badgeBg: "bg-[#ffe24d]" },
+  { id: "stratavex", badge: "SIH 2026 SPOC", badgeBg: "bg-[#3ed598]" },
+  { id: "mangaud-chatting", badge: "E2EE WEBRTC", badgeBg: "bg-[#b9a2ff]" },
+];
+
+const SPOTLIGHT_SYSTEMS = SPOTLIGHT_META.map((m) => ({
+  ...projects.find((p) => p.id === m.id),
+  badge: m.badge,
+  badgeBg: m.badgeBg,
+})).filter((p) => Boolean(p?.id));
+
+const PIPELINE_EXPLORER_IDS = ["drishtipath", "stratavex", "restromart", "kes-lms"];
+const PIPELINE_PROJECTS = PIPELINE_EXPLORER_IDS.map((id) =>
+  projects.find((p) => p.id === id)
+).filter(Boolean);
+
+const STEP_FLOW = [
+  { n: "1", title: "Scope & Schema", desc: "Normalized SQL tables, role matrices & hardware BOM.", bg: "bg-[#ffe24d]" },
+  { n: "2", title: "Core Engine", desc: "React 19 UI, Express APIs & SSE/WebSocket buses.", bg: "bg-[#ffe24d]" },
+  { n: "3", title: "Crypto & Auth", desc: "bcrypt, JWT rotation, AES-256-GCM & strict RBAC.", bg: "bg-[#ffe24d]" },
+  { n: "4", title: "Edge & RF Link", desc: "ESP32-C3, RP2040, VL53L1X & Sub-GHz 865 MHz LoRa.", bg: "bg-[#ffe24d]" },
+  { n: "5", title: "Stage & Ship", desc: "Automated tests, live demos & bare-metal deployment.", bg: "bg-[#3ed598]" },
+];
+
+const RECEIPT_DECK = [
   {
-    index: "01",
-    slug: "drishtipath",
-    image: "/projects/drishtipath/drishtipath-v2.jpeg",
-    title: "Drishtipath",
-    category: "Assistive IoT · Navigation",
-    badge: "CIIE 1st Place",
-    desc: "Wearable ESP32/LoRa spatial guidance for visually impaired users.",
-    stats: [
-      { label: "Hardware", val: "ESP32-C3 + ToF" },
-      { label: "Recognition", val: "CIIE 1st Place" },
-    ],
-    pipeline: ["BLE (V1)", "LoRa SX127x (V2)", "VL53L1X ToF", "Buzzer Alerts"],
+    bg: "bg-[#ffe24d] text-[#16121c]",
+    rotate: -3,
+    bigNum: "13",
+    title: "shipped public repositories",
+    desc: "Every tile opens source code, pipeline docs, and live builds.",
+    icon: "alien",
   },
   {
-    index: "02",
-    slug: "stratavex",
-    image: "/projects/stratavex.jpg",
-    title: "Stratavex",
-    category: "Sub-GHz LoRa · Mine IoT",
-    badge: "SIH 2026 · SPOC",
-    desc: "RP2040 LoRa mine monitoring mesh with Raspberry Pi 5 gateway.",
-    stats: [
-      { label: "ISM Band", val: "865–867 MHz" },
-      { label: "Storage", val: "SQLite + PostGIS" },
-    ],
-    pipeline: ["RP2040 Edge", "LoRa SF10–SF12", "RPi 5 Gateway", "PostGIS"],
+    bg: "bg-[#2958d4] text-[#fff4c1]",
+    rotate: 3,
+    title: "Peak 9.01 SGPA in Sem IV",
+    desc: "8.11 cumulative average across Sem I–V at K.E.S. Shroff College.",
+    icon: "terminal",
   },
   {
-    index: "03",
-    slug: "mangaud-chatting",
-    image: "/projects/mangaud-chatting.jpg",
-    title: "MANGAUD Chat",
-    category: "WebRTC · E2EE Messenger",
-    badge: "Zero Storage · PWA",
-    desc: "Browser P2P encrypted messenger using WebRTC data channels and per-message AES-256-GCM.",
-    stats: [
-      { label: "Encryption", val: "AES-256-GCM" },
-      { label: "Persistence", val: "Zero Storage" },
-    ],
-    pipeline: ["Web Crypto API", "PeerJS WebRTC", "STUN / TURN", "Zero Storage"],
+    bg: "bg-[#b9a2ff] text-[#16121c]",
+    rotate: -2,
+    title: "1st Place at CIIE AI Innovation",
+    desc: "Built Drishtipath wearable & reached Avishkar 2025 Research Finals.",
+    icon: "bolt",
+  },
+  {
+    bg: "bg-[#3ed598] text-[#16121c]",
+    rotate: 3,
+    title: "865 MHz LoRa Mine Mesh",
+    desc: "Led Team Coal Crushers (SIH26025) to Smart India Hackathon 2026 shortlist.",
+    icon: "sparkle",
+  },
+  {
+    bg: "bg-[#ff6fb1] text-[#16121c]",
+    rotate: -3,
+    title: "Role-Tailored ATS PDFs",
+    desc: "Compile 5 clean 1-page résumés right inside the browser in 1 click.",
+    icon: "joystick",
   },
 ];
 
-function FlagshipShowcase() {
+const FAQ_LEFT = [
+  {
+    q: "What engineering roles am I targeting?",
+    a: "Software Engineer, Full-Stack Developer (React / Node / PostgreSQL), Cybersecurity Analyst / Pentesting Tooling, and Embedded IoT Engineer.",
+  },
+  {
+    q: "Which web & database systems are verified in production?",
+    a: "RestroMart (15+ Neon PostgreSQL tables, Haversine routing, Gemini Live Voice + Backup Engine) and KES LMS (3 separate Admin/Faculty/Student portals, Redis caching, 25 automated tests).",
+  },
+  {
+    q: "How does the Drishtipath assistive wearable work?",
+    a: "Started on ESP32 BLE + RSSI proximity estimation (V1) and evolved to ESP32-C3 Mini + LoRa SX127x (RFM95) + VL53L1X time-of-flight sensing (V2), winning 1st Place at CIIE and reaching Avishkar 2025 Finals.",
+  },
+];
+
+const FAQ_RIGHT = [
+  {
+    q: "What security & cryptography builds are in this portfolio?",
+    a: "mg-fi (automated Python/Kali wireless auditing loop over airodump-ng, bully, reaver, hashcat), MANGAUD Chat (AES-256-GCM over ephemeral WebRTC), and Mangaud Data Transfer (air-gapped animated QR encryption).",
+  },
+  {
+    q: "How can recruiters test or inspect projects live?",
+    a: "Flagship builds include direct live demos (RestroMart, Stratavex, MANGAUD Chat, Data Transfer) plus full GitHub repositories, architectural node pipelines, and a live Drishtipath hardware video.",
+  },
+  {
+    q: "How can we reach out or grab an ATS-ready résumé?",
+    a: "Click Résumé anywhere in the navigation bar to compile a role-specific 1-page PDF instantaneously, or jump to /contact for one-tap WhatsApp, email, and address copy.",
+  },
+];
+
+function DeckSticker({ kind }) {
+  if (kind === "alien") {
+    return (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path
+          d="M11 6h4v4h6V6h4v4h4v6h3v6h-4v4h-4v4h-4v-4h-4v4h-4v-4H8v-4H4v-6h3v-6h4V6z"
+          fill="#3ed598"
+          stroke="#16121c"
+          strokeWidth="2.2"
+        />
+        <rect x="11" y="14" width="4" height="4" fill="#16121c" />
+        <rect x="21" y="14" width="4" height="4" fill="#16121c" />
+      </svg>
+    );
+  }
+  if (kind === "terminal") {
+    return (
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+        <rect x="5" y="7" width="32" height="22" rx="4" fill="#ffe24d" stroke="#16121c" strokeWidth="2.5" />
+        <rect x="10" y="12" width="22" height="12" rx="2" fill="#16121c" />
+        <path d="M13 17l3 2.5-3 2.5M18 22h6" stroke="#3ed598" strokeWidth="2" strokeLinecap="round" />
+        <path d="M14 29v5h14v-5" stroke="#16121c" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+  if (kind === "bolt") {
+    return (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path
+          d="M21 3L8 20h9l-2 13 13-17h-9l2-13z"
+          fill="#ffe24d"
+          stroke="#16121c"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (kind === "sparkle") {
+    return (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path
+          d="M18 3l3.5 11.5L33 18l-11.5 3.5L18 33l-3.5-11.5L3 18l11.5-3.5L18 3z"
+          fill="#fff4c1"
+          stroke="#16121c"
+          strokeWidth="2.3"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
   return (
-    <div className="mx-auto w-full max-w-[1440px]">
-      <div className="flex flex-col items-start justify-between gap-4 border-b border-[#121210] pb-6 sm:flex-row sm:items-end">
-        <div>
-          <span className="eyebrow">02 // Production Archive</span>
-          <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#121210] sm:text-4xl">
-            Flagship Systems
-          </h2>
-        </div>
-        <Link
-          to="/projects"
-          onClick={() =>
-            trackEvent("cta_click", {
-              label: "view_all_12_systems",
-              location: "flagship_showcase",
-            })
-          }
-          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#c42f00] transition-colors hover:text-[#121210]"
-        >
-          <span>View All {projects.length} Systems</span>
-          <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
-        </Link>
-      </div>
-
-      {/* Asymmetric Flush Swiss Chassis Rows */}
-      <div className="mt-8 border-t border-[#121210]">
-        {FLAGSHIP_SYSTEMS.map((sys) => (
-          <div
-            key={sys.slug}
-            className="group grid grid-cols-1 gap-6 border-b border-[#d5d0c5] py-8 transition-colors hover:bg-[#ebe8e2]/60 lg:grid-cols-12 lg:items-start lg:px-4"
-          >
-            {/* Left Index + Visual Preview */}
-            <div className="lg:col-span-3 space-y-3">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-3xl font-bold text-[#c42f00]">
-                  {sys.index}
-                </span>
-                <span className="rounded-[2px] border border-[#121210] bg-[#e3dec3] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#121210]">
-                  {sys.badge}
-                </span>
-              </div>
-              <span className="block font-mono text-[10.5px] uppercase tracking-wider text-[#474741]">
-                {sys.category}
-              </span>
-              <div className="overflow-hidden rounded-[4px] border border-[#121210] bg-[#161513] aspect-[16/9]">
-                <img
-                  src={sys.image}
-                  alt={`${sys.title} preview`}
-                  width={360}
-                  height={202}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-              </div>
-            </div>
-
-            {/* Middle Title + Description + Architecture Pipeline */}
-            <div className="lg:col-span-6">
-              <h3 className="font-display text-2xl font-bold text-[#121210] transition-colors group-hover:text-[#c42f00]">
-                {sys.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#474741]">
-                {sys.desc}
-              </p>
-
-              {/* System Architecture Pipeline */}
-              <div className="mt-4 rounded-[3px] border border-[#d5d0c5] bg-[#f6f3ed] p-3">
-                <span className="mb-1.5 block font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#121210]">
-                  System Architecture Pipeline
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
-                  {sys.pipeline.map((step, i) => (
-                    <span key={step} className="flex items-center gap-1.5">
-                      <span className="rounded-[2px] border border-[#d5d0c5] bg-[#f2efe9] px-2 py-0.5 text-[#121210] font-medium">
-                        {step}
-                      </span>
-                      {i < sys.pipeline.length - 1 && (
-                        <span className="font-bold text-[#c42f00]">&rarr;</span>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Metrics + Deep Dive Link */}
-            <div className="flex flex-col justify-between gap-4 lg:col-span-3 lg:items-end lg:text-right">
-              <div className="flex gap-6 lg:flex-col lg:gap-3">
-                {sys.stats.map((st) => (
-                  <div key={st.label}>
-                    <span className="block font-mono text-[10px] uppercase text-[#5e5d56]">
-                      {st.label}
-                    </span>
-                    <span className="font-mono text-lg font-bold text-[#121210]">
-                      {st.val}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <Link
-                to={`/projects/${sys.slug}`}
-                onClick={() => trackProjectClick(sys.slug, sys.title, "flagship_card")}
-                className="btn-putty inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider"
-              >
-                <span>View Project</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <svg width="42" height="38" viewBox="0 0 42 38" fill="none" aria-hidden="true">
+      <rect x="4" y="18" width="34" height="14" rx="4" fill="#2958d4" stroke="#16121c" strokeWidth="2.4" />
+      <circle cx="13" cy="25" r="3" fill="#ffe24d" stroke="#16121c" strokeWidth="1.8" />
+      <circle cx="29" cy="25" r="2.5" fill="#3ed598" stroke="#16121c" strokeWidth="1.8" />
+      <path d="M21 18V9" stroke="#16121c" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="21" cy="7" r="4.5" fill="#ffe24d" stroke="#16121c" strokeWidth="2.2" />
+    </svg>
   );
 }
 
-/* ─────────────────────────────────────────────────────────────────── */
-/* 5. TECHNICAL CREED & EXECUTIVE DOSSIER                              */
-/* ─────────────────────────────────────────────────────────────────── */
-function TechnicalCreedAndDossier() {
+export default function Home() {
+  const scopeRef = useRef(null);
+  const resumeCtaRef = useRef(null);
+  const bottomResumeRef = useRef(null);
+
+  const [playDrishtiVideo, setPlayDrishtiVideo] = useState(false);
+  const [selectedPipelineId, setSelectedPipelineId] = useState(
+    PIPELINE_PROJECTS[0]?.id || "drishtipath"
+  );
+  const [modalOpen, setModalOpen] = useState(false);
+
+  usePageChoreography(scopeRef);
+  useMagnetic(resumeCtaRef, 0.2);
+  useMagnetic(bottomResumeRef, 0.2);
+
+  const selectedPipelineProject =
+    PIPELINE_PROJECTS.find((p) => p.id === selectedPipelineId) || PIPELINE_PROJECTS[0];
+
+  const semesters = education[0]?.semesters ?? [];
+  const avgSgpa = semesters.length
+    ? (semesters.reduce((sum, s) => sum + s.sgpa, 0) / semesters.length).toFixed(2)
+    : "8.11";
+  const peakSgpa = semesters.length
+    ? Math.max(...semesters.map((s) => s.sgpa)).toFixed(2)
+    : "9.01";
+
+  const tickerText =
+    "DRISHTIPATH · 1ST PLACE CIIE   ✦   STRATAVEX · SIH 2026 SPOC   ✦   RESTROMART · 15+ POSTGRES TABLES   ✦   KES LMS · 3 PORTALS   ✦   MG-FI · KALI WIRELESS SUITE   ✦   MANGAUD CHAT · ZERO PERSISTENCE   ✦   PEAK 9.01 SGPA · MUMBAI   ✦   ";
+
   return (
-    <div className="mx-auto w-full max-w-[1440px]">
-      <div className="chassis-card p-8 sm:p-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <div className="flex items-center gap-4">
-              <img
-                src="/mangalam-gaud.webp"
-                alt="Mangalam Rajkeshkar Gaud, Full-Stack, Security & IoT Developer at K.E.S. Shroff College"
-                width={64}
-                height={64}
-                loading="lazy"
-                decoding="async"
-                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
-              />
-              <div>
-                <span className="eyebrow">03 // Engineering Profile</span>
-                <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#121210] sm:text-4xl">
-                  Background &amp; Stack
-                </h2>
-              </div>
+    <div ref={scopeRef} className="w-full overflow-x-clip">
+      {/* ===================================================================== */}
+      {/* 1. HERO — Electric Royal Cobalt with Parallax Stickers & Clouds       */}
+      {/* ===================================================================== */}
+      <section className="relative flex min-h-[calc(100svh-84px)] flex-col justify-center overflow-hidden bg-[#2958d4] px-5 pb-20 pt-24 text-center sm:px-8 sm:pb-20 sm:pt-24">
+        {/* Parallax Floating Arcade & Hardware Vectors (Desktop perimeter) */}
+        <div
+          aria-hidden="true"
+          data-parallax-y="-52"
+          className="pointer-events-none absolute left-[5%] top-24 hidden lg:block"
+        >
+          <svg width="86" height="86" viewBox="0 0 86 86" fill="none">
+            <path
+              d="M50 10L18 48h21l-5 28 34-39H46l4-27z"
+              fill="#ff6fb1"
+              stroke="#16121c"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
+        <div
+          aria-hidden="true"
+          data-parallax-y="-72"
+          className="pointer-events-none absolute right-[6%] top-44 hidden lg:block"
+        >
+          <svg width="78" height="66" viewBox="0 0 78 66" fill="none" className="rotate-[10deg]">
+            <path
+              d="M22 6h8v8h18V6h8v8h10v14h8v14h-8v8H54v8H44v-8H34v8H24v-8H12v-8H4V28h8V14h10V6z"
+              fill="#3ed598"
+              stroke="#16121c"
+              strokeWidth="3.2"
+            />
+            <rect x="24" y="24" width="8" height="8" fill="#16121c" />
+            <rect x="46" y="24" width="8" height="8" fill="#16121c" />
+          </svg>
+        </div>
+
+        <div
+          aria-hidden="true"
+          data-parallax-y="-34"
+          className="pointer-events-none absolute bottom-16 left-[4%] z-20 hidden -rotate-[12deg] md:block"
+        >
+          <svg width="112" height="92" viewBox="0 0 112 92" fill="none">
+            <rect
+              x="8"
+              y="34"
+              width="96"
+              height="44"
+              rx="10"
+              fill="#7c3aed"
+              stroke="#16121c"
+              strokeWidth="3.5"
+            />
+            <circle cx="34" cy="52" r="8" fill="#3ed598" stroke="#16121c" strokeWidth="2.5" />
+            <circle cx="56" cy="56" r="8" fill="#ff6fb1" stroke="#16121c" strokeWidth="2.5" />
+            <circle cx="48" cy="40" r="6" fill="#ffe24d" stroke="#16121c" strokeWidth="2.5" />
+            <path d="M80 46V20" stroke="#16121c" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="80" cy="16" r="10" fill="#ff5424" stroke="#16121c" strokeWidth="3" />
+          </svg>
+        </div>
+
+        {/* Spinning Subtle Cream Stars */}
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="#fff4c1"
+          className="gx-star-spin pointer-events-none absolute left-[12%] top-[56%] hidden sm:block"
+        >
+          <path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" />
+        </svg>
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="#fff4c1"
+          className="gx-star-spin pointer-events-none absolute right-[13%] top-[24%] hidden sm:block"
+          style={{ animationDelay: "-2s" }}
+        >
+          <path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" />
+        </svg>
+
+        {/* Hero Centerpiece Content */}
+        <div className="relative z-10 mx-auto max-w-[780px]">
+          <div data-hero className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#16121c] bg-[#fff4c1] px-4 py-1.5 shadow-[3px_3px_0_#16121c]">
+            <img
+              src="/mangalam-gaud.webp"
+              alt="Mangalam Gaud"
+              width={24}
+              height={24}
+              className="h-6 w-6 rounded-full border border-[#16121c] object-cover object-top"
+            />
+            <span className="font-mono text-xs font-medium text-[#16121c]">
+              Mangalam Gaud presents
+            </span>
+          </div>
+
+          {/* Chunky Outlined Display Lockup Inspired by OFF CAMPUS */}
+          <div data-hero className="mt-4 select-none sm:mt-5">
+            <p
+              className="font-display text-5xl font-extrabold tracking-tight text-[#fff4c1] sm:text-7xl lg:text-[5.25rem]"
+              style={{
+                lineHeight: 0.94,
+                paintOrder: "stroke fill",
+                WebkitTextStroke: "6px #16121c",
+                textShadow: "5px 5px 0 #16121c",
+              }}
+            >
+              SYSTEMS
+              <br />
+              ENGINEERING
+            </p>
+          </div>
+
+          <div data-hero className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            <span className="gx-tag bg-[#3ed598] text-[#16121c]">
+              B.Sc. IT · Mumbai
+            </span>
+            <span className="gx-tag bg-[#ffe24d] text-[#16121c]">
+              Peak {peakSgpa} SGPA
+            </span>
+            <span className="gx-tag bg-[#ffffff] text-[#16121c]">
+              {projects.length} Shipped Builds
+            </span>
+          </div>
+
+          <h1
+            data-hero
+            className="mx-auto mt-4 max-w-[24ch] font-display text-[32px] font-extrabold leading-[1.1] text-[#fff4c1] sm:mt-5 sm:text-[42px]"
+          >
+            Real software, Linux security &amp; embedded IoT hardware.
+          </h1>
+
+          <p
+            data-hero
+            className="mx-auto mt-4 max-w-[48ch] font-sans text-base leading-relaxed text-[#eef2ff] sm:text-[17px]"
+          >
+            From multi-portal React &amp; PostgreSQL applications to Kali Linux security suites and
+            award-winning Sub-GHz LoRa wearables. Built in Mumbai.
+          </p>
+
+          <div
+            data-hero
+            className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:mt-7"
+          >
+            <a
+              href="#spotlights"
+              className="gx-pill-btn inline-flex min-h-[52px] items-center gap-2 px-7 text-[16px]"
+            >
+              <span>Pick a system to inspect</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+
+            <button
+              ref={resumeCtaRef}
+              type="button"
+              onClick={() => {
+                trackEvent("open_resume_modal", { source: "hero" });
+                setModalOpen(true);
+              }}
+              className="gx-pill-secondary inline-flex min-h-[52px] items-center gap-2 px-6 text-[15px]"
+            >
+              <Download className="h-4 w-4 text-[#2958d4]" aria-hidden="true" />
+              <span>Download Résumé</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Layered Bottom Cream Clouds */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 600 130"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute -bottom-1 left-0 z-10 h-20 w-[55%] sm:h-28"
+        >
+          <path
+            d="M0 130V55c28-22 65-18 85 8 18-36 74-42 102-8 25-26 70-20 88 12 24-18 65-12 78 18 22-8 50 4 62 24 22-4 45 6 58 21H0z"
+            fill="#fff4c1"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 600 130"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute -bottom-1 right-0 z-10 h-20 w-[55%] sm:h-28"
+        >
+          <path
+            d="M600 130V45c-32-24-75-16-94 14-22-38-80-36-104-2-24-22-66-14-84 16-24-16-62-8-76 20-26-6-52 8-64 26-24-2-48 4-62 11H600z"
+            fill="#fff4c1"
+          />
+        </svg>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 2. DIAGONAL -2deg ACID LIME TICKER (Overlaps Seam Cleanly)             */}
+      {/* ===================================================================== */}
+      <div className="relative z-20 -mt-7 overflow-hidden py-5 -my-4">
+        <div className="gx-ticker-band -mx-16 py-2.5 sm:py-3">
+          <div className="gx-marquee-track font-mono text-[13px] font-medium uppercase tracking-wide">
+            <span>{tickerText}</span>
+            <span aria-hidden="true">{tickerText}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* ===================================================================== */}
+      {/* 3. WARM CREAM SPOTLIGHTS — Strictly 3 Flagship Home Cards             */}
+      {/* ===================================================================== */}
+      <section
+        id="spotlights"
+        aria-labelledby="spotlights-heading"
+        className="bg-[#fff4c1] px-5 pb-20 pt-16 sm:px-8 lg:py-20"
+      >
+        <div className="mx-auto max-w-[1120px]">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2
+                id="spotlights-heading"
+                className="font-display text-[34px] font-extrabold leading-[1.1] text-[#16121c] sm:text-[40px]"
+              >
+                Pick a featured system
+              </h2>
+              <p className="mt-2 font-sans text-base text-[#4f4759]">
+                Inspect three flagship deployments across hardware, Sub-GHz LoRa, and WebRTC crypto.
+              </p>
             </div>
-            <p className="mt-4 text-base leading-relaxed text-[#474741]">
-              Full-stack PostgreSQL/Redis platforms, encrypted P2P protocols, and Sub-GHz LoRa hardware.
+            <Link
+              to="/projects"
+              className="gx-pill-secondary inline-flex min-h-10 shrink-0 items-center gap-2 px-4 py-2 text-xs font-bold"
+            >
+              <span>All {projects.length} projects</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-9 grid gap-5 md:grid-cols-3">
+            {SPOTLIGHT_SYSTEMS.map((p, idx) => {
+              const isDrishti = p.id === "drishtipath";
+              return (
+                <article
+                  key={p.id}
+                  data-reveal
+                  className="gx-card gx-card-hover flex flex-col justify-between p-4"
+                >
+                  <div>
+                    {/* 16:10 Parallax Frame */}
+                    <div
+                      data-parallax-frame
+                      className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 border-[#16121c] bg-[#16121c]"
+                    >
+                      {isDrishti && playDrishtiVideo && p.localVideo ? (
+                        <video
+                          src={p.localVideo}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <SmartImage
+                          src={p.image}
+                          alt={`${p.title} visual showcase`}
+                          width={1200}
+                          height={750}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          fetchPriority={idx === 0 ? "high" : undefined}
+                          wrapperClassName="h-full w-full"
+                          className="parallax-media h-full w-full object-cover"
+                          data-parallax-img
+                        />
+                      )}
+                      <span
+                        className={`absolute left-3 top-3 z-20 rounded-full border-2 border-[#16121c] px-2.5 py-0.5 font-mono text-[10.5px] font-medium uppercase text-[#16121c] ${p.badgeBg}`}
+                      >
+                        {p.badge}
+                      </span>
+                    </div>
+
+                    <div className="mt-4">
+                      <h3 className="font-display text-xl font-extrabold text-[#16121c]">
+                        {p.title}
+                      </h3>
+                      <p className="mt-0.5 font-sans text-sm text-[#4f4759]">
+                        {p.subtitle}
+                      </p>
+                      <p className="mt-2 tabular-mono text-xs font-medium text-[#2958d4]">
+                        {p.facts}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-2">
+                    <Link
+                      to={`/projects/${p.id}`}
+                      onClick={() => trackProjectClick(p.id, p.title, "home_flagship_card")}
+                      className="gx-pill-btn inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 px-4 text-sm"
+                    >
+                      <span>Inspect</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+
+                    {isDrishti && p.localVideo && (
+                      <button
+                        type="button"
+                        onClick={() => setPlayDrishtiVideo((v) => !v)}
+                        aria-label={playDrishtiVideo ? "Show Drishtipath photo" : "Play Drishtipath hardware video"}
+                        className="gx-pill-secondary flex h-11 w-11 shrink-0 items-center justify-center p-0"
+                        title={playDrishtiVideo ? "View Photo" : "Watch Hardware Reel"}
+                      >
+                        {playDrishtiVideo ? (
+                          <ImageIcon className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <p className="mt-5 font-sans text-xs font-medium text-[#4f4759]">
+            Explore all {projects.length} shipped systems with stack breakdowns, source links, and interactive filters on{" "}
+            <Link to="/projects" className="font-bold text-[#2958d4] underline underline-offset-2">
+              Engineering Works
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 4. ROYAL COBALT SPLIT NARRATIVE — "Real systems. Zero fluff."         */}
+      {/* ===================================================================== */}
+      <section className="border-y-2 border-[#16121c] bg-[#2958d4] px-5 py-20 text-[#fff4c1] sm:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-[1120px] gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
+            <h2
+              className="font-display text-[36px] font-extrabold leading-[1.06] tracking-[-0.01em] text-[#fff4c1] sm:text-[48px]"
+            >
+              What makes this engineering real?
+            </h2>
+            <p className="mt-4 font-sans text-lg font-medium leading-snug text-[#eef2ff]">
+              Built cleanly across{" "}
+              <span className="font-bold text-[#ffe24d]">
+                full-stack cloud, Linux security &amp; edge RF hardware.
+              </span>
+            </p>
+            <p className="mt-4 font-sans text-base text-[#ffffff]/70">
+              Not{" "}
+              <span className="line-through decoration-[#ffe24d] decoration-2">mock dashboards</span>
+              ,{" "}
+              <span className="line-through decoration-[#ffe24d] decoration-2">toy wrappers</span>{" "}
+              or{" "}
+              <span className="line-through decoration-[#ffe24d] decoration-2">
+                fake metrics
+              </span>
+              .
+            </p>
+            <p className="mt-4 max-w-[48ch] font-sans text-base leading-relaxed text-[#e6ecff]">
+              Final-year B.Sc. IT builder in Mumbai ({peakSgpa} Peak SGPA). Everything listed
+              here is backed by shipped source repositories, multi-portal SQL schemas, Kali Python
+              auditing tools, or physical hardware prototypes.
             </p>
 
-            <div className="mt-8 space-y-3 font-mono text-xs text-[#121210]">
-              <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
-                <span>
-                  <strong>Academic Foundation:</strong> B.Sc. IT (Peak 9.01 SGPA · 8.11 Avg)
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
-                <span>
-                  <strong>Awards:</strong> CIIE 1st Place &amp; Avishkar 2025 Finalist
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
-                <span>
-                  <strong>Full-Stack:</strong> 3-portal KES LMS (RBAC, Redis, PostgreSQL)
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                to="/resume"
-                onClick={() => {
-                  playClick();
-                  trackEvent("cta_click", {
-                    label: "view_download_resume",
-                    location: "dossier",
-                  });
-                }}
-                className="btn-signal flex min-h-11 items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
+                to="/about"
+                className="gx-pill-btn inline-flex min-h-11 items-center gap-2 px-5 text-sm"
               >
-                <Download className="h-4 w-4" />
-                <span>View &amp; Download Résumé</span>
-              </Link>
-              <Link
-                to="/contact"
-                onClick={() =>
-                  trackEvent("cta_click", {
-                    label: "direct_contact_link",
-                    location: "dossier",
-                  })
-                }
-                className="btn-putty flex min-h-11 items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
-              >
-                <span>Direct Contact Link</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>Read full bio &amp; awards</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {[
-              {
-                icon: Cpu,
-                title: "Assistive Hardware",
-                desc: "ESP32-C3, BLE beacons, VL53L1X ToF sensors",
-              },
-              {
-                icon: Server,
-                title: "Full-Stack & Databases",
-                desc: "React 19, Express, PostgreSQL, PostGIS, Redis",
-              },
-              {
-                icon: Radio,
-                title: "Sub-GHz LoRa IoT",
-                desc: "RP2040, 865–867 MHz ISM, Raspberry Pi 5 gateway",
-              },
-              {
-                icon: Shield,
-                title: "Security & Crypto",
-                desc: "Kali/Python wireless audits, AES-256-GCM, WebRTC",
-              },
-            ].map((c) => (
-              <div
-                key={c.title}
-                className="rounded-[4px] border border-[#d5d0c5] bg-[#f2efe9] p-5 transition-colors hover:border-[#121210]"
-              >
-                <c.icon className="h-5 w-5 text-[#c42f00]" />
-                <h3 className="mt-3 font-display text-sm font-bold text-[#121210]">
-                  {c.title}
+          {/* 3 Stacked Color-Coded Tactile Beat Cards */}
+          <div className="flex flex-col gap-5" data-parallax-y="-22">
+            <article className="gx-card-lg gx-card-lg-hover bg-[#ffe24d] p-6">
+              <h3 className="font-display text-xl font-extrabold text-[#16121c]">
+                Production systems don&rsquo;t wait for graduation.
+              </h3>
+              <p className="mt-1.5 font-sans text-sm leading-relaxed text-[#16121c]/85">
+                Shipped RestroMart (15+ Neon PostgreSQL tables, Haversine routing &amp; live Voice
+                AI) and 3-portal KES LMS with RBAC and Redis caching.
+              </p>
+            </article>
+
+            <article className="gx-card-lg gx-card-lg-hover bg-[#3ed598] p-6">
+              <h3 className="font-display text-xl font-extrabold text-[#16121c]">
+                Security built at packet &amp; cipher level.
+              </h3>
+              <p className="mt-1.5 font-sans text-sm leading-relaxed text-[#16121c]/85">
+                Wrote automated Kali wireless auditing (`mg-fi` with aircrack-ng/hashcat) plus
+                zero-persistence AES-256-GCM WebRTC and animated QR air-gapped transfer.
+              </p>
+            </article>
+
+            <article className="gx-card-lg gx-card-lg-hover bg-[#ff6fb1] p-6">
+              <h3 className="font-display text-xl font-extrabold text-[#16121c]">
+                Hardware tested from breadboard to finals.
+              </h3>
+              <p className="mt-1.5 font-sans text-sm leading-relaxed text-[#16121c]/85">
+                Led Drishtipath wearable (ESP32-C3 + LoRa SX127x + VL53L1X) to 1st Place at CIIE
+                and Avishkar 2025 Finals, plus SIH 2026 shortlisting for Stratavex.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 5. BUTTERCREAM INTERACTIVE STEPPER + LIVE ARCHITECTURE EXPLORER       */}
+      {/* ===================================================================== */}
+      <section className="bg-[#f9eecf] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-[1120px]">
+          <h2 className="font-display text-[34px] font-extrabold leading-[1.1] text-[#16121c] sm:text-[40px]">
+            How every system ships
+          </h2>
+
+          {/* 5-Column Horizontal Stepper */}
+          <div className="relative mt-10 grid gap-6 md:grid-cols-5">
+            {STEP_FLOW.map((step, i) => (
+              <div key={step.n} className="relative">
+                {/* Dashed connector on desktop */}
+                {i < STEP_FLOW.length - 1 && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-14 right-0 top-6 hidden border-t-2 border-dashed border-[#16121c] md:block"
+                  />
+                )}
+                <div
+                  className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#16121c] font-display text-lg font-extrabold text-[#16121c] shadow-[3px_3px_0_#16121c] ${step.bg}`}
+                >
+                  {step.n}
+                </div>
+                <h3 className="mt-4 font-display text-lg font-extrabold text-[#16121c]">
+                  {step.title}
                 </h3>
-                <p className="mt-1 font-mono text-[11px] leading-relaxed text-[#474741]">
-                  {c.desc}
+                <p className="mt-1.5 font-sans text-sm leading-relaxed text-[#4f4759]">
+                  {step.desc}
                 </p>
               </div>
             ))}
           </div>
+
+          {/* Signature GrowthX White Rounded Explorer Deck */}
+          {selectedPipelineProject && (
+            <div className="gx-card-lg mt-12 p-6 sm:p-9">
+              <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-start">
+                <div>
+                  <span className="gx-tag bg-[#ffe24d] text-[#16121c]">
+                    LIVE SYSTEM TOPOLOGY · PICK ONE
+                  </span>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {PIPELINE_PROJECTS.map((proj) => {
+                      const active = proj.id === selectedPipelineProject.id;
+                      return (
+                        <button
+                          key={proj.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setSelectedPipelineId(proj.id);
+                            trackEvent("home_topology_select", { project_id: proj.id });
+                          }}
+                          className={`rounded-full border-2 border-[#16121c] px-4 py-1.5 font-sans text-xs font-bold transition-colors duration-150 ${
+                            active
+                              ? "bg-[#2958d4] text-[#fff4c1] shadow-[2px_2px_0_#16121c]"
+                              : "bg-[#f9eecf] text-[#16121c] hover:bg-[#ffe24d]"
+                          }`}
+                        >
+                          {proj.title}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <h3 className="mt-5 font-display text-2xl font-extrabold text-[#16121c]">
+                    {selectedPipelineProject.title} — {selectedPipelineProject.subtitle}
+                  </h3>
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#4f4759]">
+                    {selectedPipelineProject.description}
+                  </p>
+
+                  {/* Arrow-Connected Pill Pipeline Flow */}
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    {selectedPipelineProject.pipeline.map((node, idx) => (
+                      <div key={node} className="flex items-center gap-2">
+                        <span
+                          className={`rounded-full border-2 border-[#16121c] px-3.5 py-1.5 font-sans text-xs font-bold text-[#16121c] ${
+                            idx === selectedPipelineProject.pipeline.length - 1
+                              ? "bg-[#ffe24d] shadow-[2px_2px_0_#16121c]"
+                              : "bg-[#f9eecf]"
+                          }`}
+                        >
+                          {node}
+                        </span>
+                        {idx < selectedPipelineProject.pipeline.length - 1 && (
+                          <span aria-hidden="true" className="font-mono text-sm font-bold text-[#16121c]">
+                            →
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Stacked Cream & Acid-Lime Callouts */}
+                <div className="flex flex-col gap-4">
+                  <div className="rounded-2xl border-2 border-[#16121c] bg-[#fff4c1] p-4 sm:p-5">
+                    <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#16121c]">
+                      Verified Highlights
+                    </p>
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#16121c]">
+                      {selectedPipelineProject.highlights?.[0] || selectedPipelineProject.facts}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border-2 border-[#16121c] bg-[#e4f25c] p-4 sm:p-5">
+                    <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#16121c]">
+                      Academic &amp; Award Record
+                    </p>
+                    <p className="mt-2 font-sans text-sm font-medium leading-relaxed text-[#16121c]">
+                      Peak {peakSgpa} SGPA (Avg {avgSgpa}) · K.E.S. Shroff College · 1st Place CIIE
+                      &amp; SIH 2026 SPOC Shortlisted.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-dashed border-[#16121c]/35 pt-4 font-sans text-xs text-[#4f4759]">
+                <span>
+                  <strong className="text-[#16121c]">Stack:</strong>{" "}
+                  {selectedPipelineProject.stack.join(" · ")}
+                </span>
+                <Link
+                  to={`/projects/${selectedPipelineProject.id}`}
+                  className="inline-flex items-center gap-1 font-bold text-[#2958d4] underline underline-offset-4"
+                >
+                  <span>Open full {selectedPipelineProject.title} breakdown</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
-      </div>
-    </div>
-  );
-}
+      </section>
 
-/* ─────────────────────────────────────────────────────────────────── */
-/* MAIN HOMEPAGE COMPONENT                                             */
-/* ─────────────────────────────────────────────────────────────────── */
-export default function Home() {
-  const containerRef = useRef(null);
-  usePageChoreography(containerRef);
+      {/* ===================================================================== */}
+      {/* 6. DEEP NIGHT PLUM — 5-Card Tilted Playing-Card Receipt Deck          */}
+      {/* ===================================================================== */}
+      <section className="border-y-2 border-[#16121c] bg-[#21182d] px-5 py-20 text-[#fff4c1] sm:px-8">
+        <div className="mx-auto max-w-[1120px]">
+          <h2 className="font-display text-[34px] font-extrabold leading-[1.1] text-[#fff4c1] sm:text-[40px]">
+            Verified by the numbers
+          </h2>
 
-  return (
-    <div
-      ref={containerRef}
-      className="relative z-10 min-h-screen px-4 pt-26 pb-20 sm:px-6 lg:px-10 space-y-16 sm:space-y-20"
-    >
-      {/* ── SECTION 1: HERO HARDWARE-EDITORIAL SPLIT ── */}
-      <section aria-label="Hero overview" className="mx-auto flex min-h-[min(780px,calc(100dvh-8rem))] max-w-[1440px] flex-col justify-center">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left Typographic Identity Column */}
-          <div className="min-w-0 space-y-6 lg:col-span-7">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {RECEIPT_DECK.map((card, i) => (
+              <article
+                key={card.title}
+                data-parallax-tilt={card.rotate}
+                style={{ "--r": `${card.rotate}deg` }}
+                className={`gx-deck-card flex flex-col justify-between p-5 ${card.bg}`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  {card.bigNum ? (
+                    <span
+                      data-count-to={card.bigNum}
+                      className="gx-big-num text-[64px]"
+                    >
+                      {card.bigNum}
+                    </span>
+                  ) : (
+                    <DeckSticker kind={card.icon} />
+                  )}
+                  {card.bigNum && <DeckSticker kind={card.icon} />}
+                  {!card.bigNum && (
+                    <span className="tabular-mono rounded-full border-2 border-[#16121c] bg-white/90 px-2 py-0.5 text-[10px] font-bold text-[#16121c]">
+                      0{i + 1}
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-6">
+                  <h3 className="font-display text-lg font-extrabold leading-snug">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1.5 font-sans text-xs leading-relaxed opacity-90">
+                    {card.desc}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* 7. WARM CREAM — 2-Column Tactile Native <details> Q&A + Quick Connect */}
+      {/* ===================================================================== */}
+      <section className="bg-[#fff4c1] px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-[1120px]">
+          <h2 className="font-display text-[34px] font-extrabold leading-[1.1] text-[#16121c] sm:text-[40px]">
+            Quick answers for teams
+          </h2>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {[FAQ_LEFT, FAQ_RIGHT].map((col, colIdx) => (
+              <div key={colIdx} className="flex flex-col gap-3.5">
+                {col.map((item) => (
+                  <details
+                    key={item.q}
+                    className="gx-faq group rounded-[14px] border-2 border-[#16121c] bg-white px-5 py-4 shadow-[3px_3px_0_#16121c] transition-shadow open:shadow-[4px_4px_0_#16121c]"
+                  >
+                    <summary className="flex cursor-pointer items-center justify-between gap-4 font-display text-base font-bold text-[#16121c]">
+                      <span>{item.q}</span>
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#16121c] bg-[#ffe24d]">
+                        <Plus className="h-3.5 w-3.5 group-open:hidden" aria-hidden="true" />
+                        <Minus className="hidden h-3.5 w-3.5 group-open:block" aria-hidden="true" />
+                      </span>
+                    </summary>
+                    <p className="mt-3 border-t-2 border-dashed border-[#16121c]/20 pt-3 font-sans text-sm leading-relaxed text-[#4f4759]">
+                      {item.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          {/* Direct Action Box */}
+          <div className="gx-card-lg mt-12 flex flex-col items-start justify-between gap-6 bg-[#f9eecf] p-6 sm:flex-row sm:items-center sm:p-8">
+            <div>
+              <h3 className="font-display text-2xl font-extrabold text-[#16121c]">
+                Ready to collaborate or schedule an interview?
+              </h3>
+              <p className="mt-1 font-sans text-sm text-[#4f4759]">
+                Reach out directly on WhatsApp, email, or grab a customized 1-page PDF résumé.
+              </p>
+            </div>
+
             <div className="flex flex-wrap items-center gap-3">
-              <img
-                src="/mangalam-gaud.webp"
-                alt="Mangalam Rajkeshkar Gaud — Systems & Security Engineer in Mumbai"
-                title="Mangalam Rajkeshkar Gaud — Software, Security & IoT Developer"
-                width={64}
-                height={64}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-[4px] border border-[#121210] bg-[#ebe8e2] object-cover object-top shadow-[0_2px_0_#121210]"
-              />
-              <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#121210] bg-[#e3dec3] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#121210]">
-                <span className="h-2 w-2 rounded-full bg-[#ff3d00]" />
-                <span>00 // MUMBAI · PEAK 9.01 SGPA · 8.11 AVG</span>
-              </div>
-            </div>
-
-            <h1 className="type-hero font-display font-black tracking-tight text-[#121210]">
-              MANGALAM
-              <br />
-              GAUD<span className="text-[#c42f00]">.</span>
-            </h1>
-
-            <p className="font-mono text-sm font-bold uppercase tracking-wider text-[#c42f00] sm:text-base">
-              Software, Security &amp; Embedded IoT Developer
-            </p>
-
-            <p className="max-w-xl font-sans text-base leading-relaxed text-[#474741]">
-              Building full-stack web apps, Kali/Python security tools, and ESP32/LoRa IoT hardware in Mumbai.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <a
-                href="#proving-ground"
-                onClick={() =>
-                  trackEvent("cta_click", {
-                    label: "explore_hardware_lab",
-                    location: "hero",
-                  })
-                }
-                className="btn-signal flex min-h-11 items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
+              <button
+                ref={bottomResumeRef}
+                type="button"
+                onClick={() => {
+                  trackEvent("open_resume_modal", { source: "home_bottom" });
+                  setModalOpen(true);
+                }}
+                className="gx-pill-btn inline-flex min-h-11 items-center gap-2 px-5 text-sm"
               >
-                <span>Explore Hardware Lab</span>
-                <ArrowDown className="h-4 w-4" />
-              </a>
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Résumé PDF</span>
+              </button>
 
               <Link
-                to="/resume"
-                onClick={() => {
-                  playClick();
-                  trackEvent("cta_click", {
-                    label: "view_download_resume",
-                    location: "hero",
-                  });
-                }}
-                className="btn-putty flex min-h-11 items-center gap-2 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider"
+                to="/contact"
+                className="gx-pill-secondary inline-flex min-h-11 items-center gap-2 px-5 text-sm"
               >
-                <Download className="h-4 w-4" />
-                <span>View &amp; Download Résumé</span>
+                <MessageCircle className="h-4 w-4 text-[#2958d4]" aria-hidden="true" />
+                <span>WhatsApp &amp; Mail</span>
               </Link>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#474741]">
               <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("cta_click", { label: "hero_github", location: "hero" })}
-                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
+                href={`mailto:${profile.email}`}
+                onClick={() => trackContactClick("email", "home_bottom")}
+                className="gx-pill-secondary inline-flex h-11 w-11 items-center justify-center p-0"
+                aria-label={`Email ${profile.email}`}
+                title={profile.email}
               >
-                <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#16121c]" aria-hidden="true" />
               </a>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("cta_click", { label: "hero_linkedin", location: "hero" })}
-                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent("Portfolio Inquiry — Mangalam Gaud")}`}
-                onClick={() => trackEvent("cta_click", { label: "hero_mailto", location: "hero" })}
-                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
-              >
-                <span>{profile.email}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <Link
-                to="/projects"
-                onClick={() => {
-                  playClick();
-                  trackEvent("cta_click", { label: "hero_all_projects", location: "hero" });
-                }}
-                className="inline-flex min-h-11 sm:min-h-0 items-center gap-1 font-medium text-[#121210] underline decoration-[#d5d0c5] underline-offset-4 transition-colors hover:text-[#c42f00] hover:decoration-[#c42f00]"
-              >
-                <span>{projects.length} Projects</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-
-            {/* Calibrated Telemetry Strip */}
-            <div className="grid grid-cols-2 gap-4 border-t border-[#d5d0c5] pt-6 sm:grid-cols-4">
-              <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5e5d56]">
-                  KES LMS PORTALS
-                </span>
-                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
-                  3 Portals
-                </span>
-              </div>
-              <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5e5d56]">
-                  PEAK / AVG SGPA
-                </span>
-                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#c42f00]">
-                  9.01 / 8.11
-                </span>
-              </div>
-              <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5e5d56]">
-                  LORA ISM BAND
-                </span>
-                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
-                  865 MHz
-                </span>
-              </div>
-              <div className="min-w-0">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#5e5d56]">
-                  SYSTEMS BUILT
-                </span>
-                <span className="font-mono text-lg sm:text-xl font-bold whitespace-nowrap text-[#121210]">
-                  {projects.length}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Recessed Matte Anodized 3D Hardware Viewport */}
-          <div className="flex justify-center lg:col-span-5">
-            <div className="recessed-viewport relative flex w-full max-w-[500px] flex-col gap-2.5 p-3 sm:p-4">
-              {/* Silkscreened Instrument Header */}
-              <div className="pointer-events-none flex items-center justify-between font-mono text-[9.5px] sm:text-[10px] tracking-widest text-[#d5d0c5]">
-                <span>+ RIG_01 // PCB</span>
-                <span className="rounded-[2px] border border-[#ff3d00]/50 bg-[#ff3d00]/15 px-2 py-0.5 text-[#ff3d00] font-bold">
-                  3D LORA + TOF · RIG
-                </span>
-                <span className="hidden xs:inline sm:inline">SX1276 +</span>
-              </div>
-
-              {/* Interactive 3D Hardware PCB & Sensor Rig */}
-              <div className="relative w-full">
-                <HeroSingularityCanvas />
-              </div>
-
-              {/* Silkscreened Instrument Footer */}
-              <div className="pointer-events-none flex items-center justify-between font-mono text-[10px] tracking-widest text-[#9c9b92]">
-                <span>+ DRAG_TO_ORBIT</span>
-                <span>WEBGL2_CHASSIS +</span>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── SECTION 2: PROVING GROUND ── */}
-      <section id="proving-ground" aria-label="Interactive benchtop hardware lab" className="scroll-mt-28">
-        <ProvingGroundSection />
-      </section>
-
-      {/* ── SECTION 3: SWISS-EDITORIAL FLAGSHIP SHOWCASE ── */}
-      <section aria-label="Flagship systems showcase" className="scroll-mt-28">
-        <FlagshipShowcase />
-      </section>
-
-      {/* ── SECTION 4: TECHNICAL CREED & EXECUTIVE DOSSIER ── */}
-      <section aria-label="Engineering profile and technical stack" className="scroll-mt-28">
-        <TechnicalCreedAndDossier />
-      </section>
+      {modalOpen && (
+        <Suspense fallback={null}>
+          <ResumeDownloadModal open={modalOpen} onClose={() => setModalOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -100,7 +100,13 @@ export function RotaryEncoder({
         className="relative flex h-16 w-16 cursor-ns-resize items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff3d00] [touch-action:none]"
       >
         {/* Perimeter Calibration Scale */}
-        <svg viewBox="0 0 64 64" className="pointer-events-none absolute inset-0 h-full w-full">
+        <svg
+          width="64"
+          height="64"
+          viewBox="0 0 64 64"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
           {ticks.map((deg, idx) => {
             const rad = ((deg - 90) * Math.PI) / 180;
             const x1 = 32 + Math.cos(rad) * 26;
