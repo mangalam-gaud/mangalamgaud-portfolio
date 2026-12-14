@@ -134,7 +134,7 @@ for (const path of prerenderPaths) {
   html = setMeta(html, "name", "twitter:image:alt", meta.imageAlt);
 
   const wave1 = buildWave1Html(path, meta);
-  html = html.replace('<div id="root"></div>', `<div id="root">${wave1}</div>`);
+  html = html.replace("</body>", `<noscript>${wave1}</noscript>\n  </body>`);
 
   const file = path === "/" ? "dist/index.html" : join("dist", path, "index.html");
   await mkdir(dirname(file), { recursive: true });

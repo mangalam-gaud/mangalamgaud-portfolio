@@ -39,8 +39,8 @@ for (const route of prerenderPaths) {
   if (!html.includes('name="google-site-verification"')) {
     throw new Error(`Missing google-site-verification in ${htmlPath}`);
   }
-  if (!html.includes('<div id="root"><main>')) {
-    throw new Error(`Missing Wave-1 semantic HTML in ${htmlPath}`);
+  if (!html.includes('<noscript><main>')) {
+    throw new Error(`Missing <noscript><main> semantic HTML in ${htmlPath}`);
   }
 }
 
