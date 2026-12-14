@@ -131,6 +131,29 @@ export function syncDomUiState(mode = currentMode, labConfig = currentLabConfig)
       meta.setAttribute("content", "#2958d4");
     }
   }
+
+  const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  if (icon) {
+    if (mode === "lab") {
+      icon.setAttribute(
+        "href",
+        "data:image/svg+xml," +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="4" fill="#121210"/><path d="M4 11V5.5H11M25 30.5H31V24" stroke="#ff3d00" stroke-width="2" fill="none"/><text x="18" y="23" text-anchor="middle" fill="#f2efe9" font-family="monospace" font-weight="700" font-size="14">MG</text></svg>'
+          )
+      );
+    } else if (mode === "cli") {
+      icon.setAttribute(
+        "href",
+        "data:image/svg+xml," +
+          encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="4" fill="#000"/><path d="M7 12.5L13 18L7 23.5" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="23" y="22.5" text-anchor="middle" fill="#22c55e" font-family="monospace" font-weight="700" font-size="13">MG</text></svg>'
+          )
+      );
+    } else {
+      icon.setAttribute("href", "/favicon.svg?v=6");
+    }
+  }
 }
 
 if (typeof document !== "undefined") {
