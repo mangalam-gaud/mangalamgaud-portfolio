@@ -1,0 +1,32 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="750" fill="#0B1117"/>
+  <path d="M0 75H1200M0 150H1200M0 225H1200M0 300H1200M0 375H1200M0 450H1200M0 525H1200M0 600H1200M0 675H1200" stroke="#16222E" stroke-width="1"/>
+  <path d="M100 0V750M200 0V750M300 0V750M400 0V750M500 0V750M600 0V750M700 0V750M800 0V750M900 0V750M1000 0V750M1100 0V750" stroke="#16222E" stroke-width="1"/>
+  <rect x="64" y="64" width="1072" height="622" rx="16" fill="#0F1722" stroke="#1E2D3D" stroke-width="2"/>
+  <text x="108" y="126" fill="#FF7A33" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" letter-spacing="2">JAVA 21 · SPRING BOOT 3.5.5 · POSTGRESQL 16+ · DOCKER</text>
+  <text x="108" y="206" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="62" font-weight="800">SamadhanPoint 2.0</text>
+  <text x="108" y="256" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="24">Enterprise Civic Grievance Triage, 24-Ward SLA Engine &amp; SSE Command Platform</text>
+  <rect x="108" y="320" width="236" height="176" rx="10" fill="#131E2B" stroke="#24364A" stroke-width="1.5"/>
+  <text x="130" y="358" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="14" font-weight="700">01 // AUTH &amp; RBAC</text>
+  <text x="130" y="392" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="18" font-weight="700">5 Role Portals</text>
+  <text x="130" y="422" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">PBKDF2-HMAC-SHA256</text>
+  <text x="130" y="446" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">sp_sessions · Rate Limit</text>
+  <rect x="372" y="320" width="236" height="176" rx="10" fill="#131E2B" stroke="#24364A" stroke-width="1.5"/>
+  <text x="394" y="358" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="14" font-weight="700">02 // AI + RULE ENGINE</text>
+  <text x="394" y="392" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Groq + Fallback</text>
+  <text x="394" y="422" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">60s Circuit Breaker</text>
+  <text x="394" y="446" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">EN / HI / MR Triage</text>
+  <rect x="636" y="320" width="236" height="176" rx="10" fill="#131E2B" stroke="#24364A" stroke-width="1.5"/>
+  <text x="658" y="358" fill="#FACC15" font-family="ui-monospace, monospace" font-size="14" font-weight="700">03 // LIVE SLA &amp; SSE</text>
+  <text x="658" y="392" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="18" font-weight="700">24-Ward Command</text>
+  <text x="658" y="422" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">Per-Second Clocks</text>
+  <text x="658" y="446" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">SSE Push + Appeals</text>
+  <rect x="900" y="320" width="192" height="176" rx="10" fill="#131E2B" stroke="#24364A" stroke-width="1.5"/>
+  <text x="922" y="358" fill="#FF7A33" font-family="ui-monospace, monospace" font-size="14" font-weight="700">04 // EXPORTS</text>
+  <text x="922" y="392" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="18" font-weight="700">PDF &amp; CSV</text>
+  <text x="922" y="422" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">OpenStreetMap</text>
+  <text x="922" y="446" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="15">Audit Trail</text>
+  <line x1="108" y1="560" x2="1092" y2="560" stroke="#1E2D3D" stroke-width="1.5"/>
+  <text x="108" y="616" fill="#64748B" font-family="ui-monospace, monospace" font-size="16">github.com/mangalam-gaud/samadhanpoint-java</text>
+  <text x="1092" y="616" text-anchor="end" fill="#FF7A33" font-family="ui-monospace, monospace" font-size="16" font-weight="700">DOCKER COMPOSE READY</text>
+</svg>

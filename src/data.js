@@ -144,6 +144,53 @@ export const projects = [
     ],
   },
   {
+    id: "samadhanpoint-web",
+    title: "SamadhanPoint Web",
+    subtitle: "24-Ward Multilingual Civic Grievance & SLA Platform",
+    stack: ["React 19", "TypeScript", "Express", "PostgreSQL", "Leaflet", "Gemini AI"],
+    image: "/projects/samadhanpoint-web.webp",
+    facts: "24 wards · 8-tier RBAC · 4-language Live Voice",
+    link: "https://github.com/mangalam-gaud/samadhanpoint-web",
+    demo: "https://samadhanpoint.ai.studio/",
+    featured: true,
+    pipeline: [
+      "React 19 + TypeScript Offline PWA (EN · HI · MR · BHO)",
+      "Unified Civic Guide (Live Voice WebSocket + Leaflet Ward Map)",
+      "Express 4 API (JWT · BCrypt · CSRF · 8-Tier RBAC)",
+      "PostgreSQL + Gemini NLP Triage & HMAC Audit Ledger",
+    ],
+    description:
+      "Full-stack civic grievance redressal and municipal operations platform for Mumbai's 24 administrative wards. Features end-to-end multilingual switching across English, Hindi, Marathi, and Bhojpuri, a post-login Live Voice + text Unified Civic Guide, 50-word Gemini NLP complaint refinement, interactive Leaflet GPS/ward minimap, offline IndexedDB auto-sync PWA, and 8-tier RBAC SLA dashboards.",
+    highlights: [
+      "Built 8-tier RBAC portals and 24-ward governance dashboards with HMAC audit ledger and SLA escalation",
+      "Integrated 4-language Live Voice WebSocket assistant, 50-word NLP refinement, and Leaflet/Nominatim ward mapping",
+      "Hardened Express 4 gateway with JWT sessions, BCrypt, CSRF token guard, Helmet headers, and rate limiters",
+    ],
+  },
+  {
+    id: "samadhanpoint-java",
+    title: "SamadhanPoint 2.0 (Java)",
+    subtitle: "Spring Boot Civic Grievance Triage & SLA Command",
+    stack: ["Java 21", "Spring Boot", "PostgreSQL", "SSE", "Groq AI", "Docker"],
+    image: "/projects/samadhanpoint-java.svg",
+    facts: "Java 21 · Spring Boot 3.5.5 · 5 role portals · SSE",
+    link: "https://github.com/mangalam-gaud/samadhanpoint-java",
+    featured: false,
+    pipeline: [
+      "Multilingual Web GUI (EN / HI / MR · Dark/Light · GPS)",
+      "Spring Boot 3.5.5 REST API (PBKDF2 · sp_sessions · Rate Limit)",
+      "Groq AI + Deterministic Java Triage (60s Circuit Breaker)",
+      "PostgreSQL 16+ · Real-Time SSE Push · PDF/CSV Reports",
+    ],
+    description:
+      "Enterprise Java 21 and Spring Boot 3.5.5 municipal grievance management platform with Docker Compose packaging, multilingual intake (English, Hindi, Marathi), OpenStreetMap pincode-to-ward lookup, Groq AI triage with a 60s circuit breaker and deterministic fallback, per-second SLA clocks, real-time SSE notifications, appeals, and multi-page PDF/CSV reporting.",
+    highlights: [
+      "Engineered 5 role portals (Citizen, Department Head, Worker, Admin, Auditor) with 24-ward operations board",
+      "Implemented salted PBKDF2-HMAC-SHA256 auth, DB-persisted hashed sessions, OTP lockout, and immutable audit logs",
+      "Added real-time SSE notification streaming, Groq AI + stopword duplicate detection, and PDF/CSV exports",
+    ],
+  },
+  {
     id: "mg-fi",
     title: "mg-fi",
     subtitle: "Automated Wireless Security Auditing Suite",

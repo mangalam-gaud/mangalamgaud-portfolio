@@ -12,7 +12,7 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
     <img src="https://img.shields.io/badge/Live_Portfolio-mangalamgaud.pages.dev-2958d4?style=for-the-badge&logo=cloudflarepages&logoColor=white" alt="Live Portfolio" />
   </a>
   <a href="https://mangalamgaud.pages.dev/projects">
-    <img src="https://img.shields.io/badge/Systems_Shipped-13-c83200?style=for-the-badge" alt="13 Systems" />
+    <img src="https://img.shields.io/badge/Systems_Shipped-15-c83200?style=for-the-badge" alt="15 Systems" />
   </a>
   <a href="https://mangalamgaud.pages.dev/resume">
     <img src="https://img.shields.io/badge/ATS_Résumé-Download_PDF-16a34a?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="ATS Résumé" />
@@ -27,9 +27,9 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
 
 | Shipped Systems | Peak / Avg SGPA | Live UI Modes | SEO Prerendered Routes |
 | :---: | :---: | :---: | :---: |
-| **`13`** | **`9.01` / `8.11`** | **`3`** *(Arcade · Lab · CLI)* | **`21`** |
+| **`15`** | **`9.01` / `8.11`** | **`3`** *(Arcade · Lab · CLI)* | **`23`** |
 
-[**Overview**](https://mangalamgaud.pages.dev) · [**All 13 Projects**](https://mangalamgaud.pages.dev/projects) · [**Skills**](https://mangalamgaud.pages.dev/skills) · [**Experience**](https://mangalamgaud.pages.dev/experience) · [**Contact**](https://mangalamgaud.pages.dev/contact)
+[**Overview**](https://mangalamgaud.pages.dev) · [**All 15 Projects**](https://mangalamgaud.pages.dev/projects) · [**Skills**](https://mangalamgaud.pages.dev/skills) · [**Experience**](https://mangalamgaud.pages.dev/experience) · [**Contact**](https://mangalamgaud.pages.dev/contact)
 
 </div>
 
@@ -78,18 +78,20 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
 </table>
 
 <details>
-<summary><strong>More Shipped Systems (KES LMS · mg-fi · Mangaud Data Transfer · MANGAUD Chat · +6)</strong></summary>
+<summary><strong>More Shipped Systems (SamadhanPoint Web &amp; Java · KES LMS · mg-fi · +8)</strong></summary>
 
 <br />
 
 | System | Focus | Engineering Summary | Links |
 | :--- | :--- | :--- | :--- |
+| **SamadhanPoint Web** | React 19 · TypeScript · Express · PostgreSQL | Multilingual 24-ward Mumbai civic grievance platform with 4-language Live Voice guide, 50-word Gemini NLP refinement, Leaflet ward map, and 8-tier RBAC. | [Live Demo](https://samadhanpoint.ai.studio/) · [GitHub](https://github.com/mangalam-gaud/samadhanpoint-web) · [Case Study](https://mangalamgaud.pages.dev/projects/samadhanpoint-web) |
+| **SamadhanPoint 2.0 (Java)** | Java 21 · Spring Boot 3.5.5 · PostgreSQL · Docker | Enterprise 5-role municipal grievance triage & SLA command platform with Groq AI circuit-breaker fallback, SSE push, and PDF/CSV reports. | [GitHub](https://github.com/mangalam-gaud/samadhanpoint-java) · [Case Study](https://mangalamgaud.pages.dev/projects/samadhanpoint-java) |
 | **KES LMS** | Full-Stack · PostgreSQL · Redis | Three-portal institutional LMS (Admin, Faculty, Student) with RBAC, 25 automated tests, and offline PWA support. | [Case Study](https://mangalamgaud.pages.dev/projects/kes-lms) |
 | **mg-fi** | Python · Kali Linux · 802.11 | Automated 3-phase wireless auditing loop (`bully`, `reaver`, `airodump-ng`, `ip link` MAC randomization, NetworkManager restore). | [GitHub](https://github.com/mangalam-gaud/mg-fi) · [Case Study](https://mangalamgaud.pages.dev/projects/mg-fi) |
 | **Mangaud Data Transfer** | React · Web Crypto (`AES-256-GCM`) | Client-side air-gapped optical file transfer over compressed QR streams with per-transfer encryption and `CRC32` checks. | [Live Demo](https://mangaud-datatransfer.vercel.app/) · [GitHub](https://github.com/mangalam-gaud/mangaud-datatransfer) |
 | **MANGAUD Chat** | WebRTC · PeerJS · E2EE | Zero-persistence peer-to-peer encrypted messenger over direct WebRTC data channels with zero local storage. | [Case Study](https://mangalamgaud.pages.dev/projects/mangaud-chatting) |
 
-All **13 engineered systems** are documented at **[mangalamgaud.pages.dev/projects](https://mangalamgaud.pages.dev/projects)**.
+All **15 engineered systems** are documented at **[mangalamgaud.pages.dev/projects](https://mangalamgaud.pages.dev/projects)**.
 
 </details>
 
@@ -111,9 +113,9 @@ flowchart LR
   S -->|"Arcade"| A["GrowthX Cobalt + Cream UI"]
   S -->|"Lab"| L["Hardware Bench + 3D WebGL2 Rig"]
   S -->|"CLI"| C["Kali Linux Terminal (mangaud@kali:~$)"]
-  A & L & C --> D["src/data.js (13 Systems · 5 Semesters · 9 Certs)"]
+  A & L & C --> D["src/data.js (15 Systems · 5 Semesters · 9 Certs)"]
   D --> P["jsPDF 1-Page ATS Résumé"]
-  D --> M["21-Route SEO Prerender + Sitemap"]
+  D --> M["23-Route SEO Prerender + Sitemap"]
 ```
 
 <details>
