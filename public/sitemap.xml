@@ -58,7 +58,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://mangalamgaud.pages.dev/projects/restromart.jpg</image:loc>
+      <image:loc>https://mangalamgaud.pages.dev/projects/restromart.webp</image:loc>
       <image:title>RestroMart — Hyperlocal &amp; Bulk B2B Culinary Procurement Network</image:title>
       <image:caption>RestroMart B2B food procurement network built with React 19, TypeScript, Express, Neon PostgreSQL, Gemini Live Voice, and WebSockets.</image:caption>
     </image:image>

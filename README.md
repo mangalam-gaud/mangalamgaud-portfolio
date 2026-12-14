@@ -41,7 +41,7 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
   <tr>
     <td width="33%" align="center" valign="top">
       <a href="https://mangalamgaud.pages.dev/projects/restromart">
-        <img src="./public/projects/restromart.jpg" alt="RestroMart" width="100%" />
+        <img src="./public/projects/restromart.webp" alt="RestroMart" width="100%" />
       </a>
       <br /><br />
       <strong>RestroMart</strong><br />

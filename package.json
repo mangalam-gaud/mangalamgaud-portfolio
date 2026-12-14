@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender-meta.mjs",
     "lint": "eslint src --max-warnings 0",
+    "test": "node scripts/verify-build.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

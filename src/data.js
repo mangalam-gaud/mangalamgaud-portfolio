@@ -65,14 +65,14 @@ export const projects = [
     title: "RestroMart",
     subtitle: "Hyperlocal & Bulk B2B Culinary Procurement Network",
     stack: ["React 19", "TypeScript", "Express", "PostgreSQL", "Gemini AI", "WebSockets"],
-    image: "/projects/restromart.jpg",
+    image: "/projects/restromart.webp",
     gallery: [
       {
         src: "/projects/restromart/architecture-overview.svg",
         label: "End-to-End Architecture — React 19 PWA, Express/SSE/WS, Dual AI + Backup Engine & Neon PostgreSQL",
       },
       {
-        src: "/projects/restromart/culinary-market.jpg",
+        src: "/projects/restromart/culinary-market.webp",
         label: "Mumbai, Vasai-Virar & Vashi APMC Wholesale Buyer & Supplier Workspace",
       },
     ],
