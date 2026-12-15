@@ -78,7 +78,7 @@ export const projects = [
     ],
     facts: "15+ Neon PostgreSQL tables · Live Voice AI + Backup Engine",
     link: "https://github.com/mangalam-gaud/restromart",
-    demo: "https://ais-pre-rh46l7p4vdjabs5zrd35xp-774161828322.asia-southeast1.run.app",
+    demo: "https://restromart.ai.studio/",
     featured: true,
     pipeline: [
       "React 19 + TypeScript PWA (Buyer & Supplier Workspaces)",

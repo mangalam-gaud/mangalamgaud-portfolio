@@ -47,7 +47,7 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
       <strong>RestroMart</strong><br />
       <sub>B2B Culinary Procurement · 15+ Neon PostgreSQL Tables · Gemini Live Voice</sub>
       <br /><br />
-      <a href="https://ais-pre-rh46l7p4vdjabs5zrd35xp-774161828322.asia-southeast1.run.app">Live Demo</a> ·
+      <a href="https://restromart.ai.studio/">Live Demo</a> ·
       <a href="https://mangalamgaud.pages.dev/projects/restromart">Case Study</a> ·
       <a href="https://github.com/mangalam-gaud/restromart">GitHub</a>
     </td>
