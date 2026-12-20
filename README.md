@@ -139,28 +139,29 @@ ui lab              # Switch live between Arcade, Lab, and CLI
 
 - **B.Sc. Information Technology** — K.E.S. Shroff College, Mumbai *(Expected 2027)*  
   `Sem I: 7.45` · `Sem II: 8.01` · `Sem III: 8.09` · **`Sem IV: 9.01 (Peak)`** · `Sem V: 8.00` · **`Avg: 8.11 / 10.00`**
+- **3rd Place (Solo)** — CIIE Hackathon *(Dec 2026)*
 - **1st Place** — CIIE AI Innovation and Sprints *(Drishtipath)*
 - **Finalist** — Avishkar 2025 Research Convention, Engineering & Technology *(Drishtipath)*
 - **Shortlisted (SPOC Round)** — Smart India Hackathon `SIH26025` *(Team Lead, Coal Crushers — Stratavex)*
-- **Core Organising Committee Member** — IndiaNext Hackathon *(2026 – 2027)*
-- **Event Volunteer** — DevFest Mumbai 2026 *(GDG MAD & GDG Cloud Mumbai, Dec 5, 2026)*
+- **Selected Builder (Top 50 in Mumbai)** — GrowthX × AWS OffCampus Mumbai *(250+ pts, Dec 2026)*
+- **Ambassadors & Organising** — Microsoft Student Ambassador · Paytm Campus Ambassador · IndiaNext Hackathon *(2026 – 2027)* · DevFest Mumbai 2026 Volunteer
 
 <details>
-<summary><strong>Technical Stack & Certifications (9)</strong></summary>
+<summary><strong>Technical Stack &amp; Certifications (11)</strong></summary>
 
 <br />
 
-| Domain | Technologies & Tools |
+| Domain | Technologies &amp; Tools |
 | :--- | :--- |
-| **Languages** | Python, Java, C, C++, JavaScript, TypeScript, SQL, PL/SQL |
-| **Web & Backend** | React 19, Node.js, Express.js, JSP, Servlets, JDBC, PHP, REST APIs, Tailwind CSS |
-| **Databases** | PostgreSQL, PostGIS, Redis, MySQL, MongoDB, Oracle SQL, SQLite |
-| **Security & Linux** | Debian/Ubuntu, Kali Linux, `aircrack-ng`, `hashcat`, `hcxtools`, `AES-256-GCM`, Web Crypto API, JWT, RBAC, CSRF |
-| **Embedded & Cloud** | ESP32, RP2040, Sub-GHz LoRa (`SX1276`), BLE, Arduino, AWS (EC2, VPC, IAM), Git, Three.js |
+| **Languages** | Python, Java, C, C++, Rust, Go, JavaScript, TypeScript, SQL, PL/SQL |
+| **Web &amp; Backend** | React 19, Node.js, Express.js, Spring Boot, JSP, Servlets, JDBC, PHP, SSE, REST APIs, Tailwind CSS |
+| **Databases** | PostgreSQL, PostGIS, Redis, MySQL, MongoDB, SQLite, Firebase, Oracle SQL |
+| **Security &amp; Linux** | Debian/Ubuntu, Kali Linux, Parrot OS, `aircrack-ng`, `hashcat`, `hcxtools`, `wifite`, `bettercap`, `wireshark`, `AES-256-GCM`, Web Crypto API, JWT, TOTP 2FA, RBAC, CSRF |
+| **Embedded &amp; Cloud** | ESP32, RP2040, Sub-GHz LoRa (`SX1276`), BLE, Arduino, AWS, Google Cloud Run, Cloudflare Pages, Docker, GitHub Actions, Three.js |
 
-**Certifications (9):**  
-- *Completed:* Ethical Hacking, Robotics Programming & Automation, Arduino Programming *(K.E.S. Shroff College)* · Project Management *(NPTEL · IIT Roorkee)* · DevOps Essentials *(L&T EduTech)* · Security Analyst Certificate Program *(Reliance Foundation Skilling Academy)*  
-- *Pursuing:* Ethical Hacker *(Cisco Networking Academy)* · Blockchain Programming, Generative AI *(K.E.S. Shroff College)*
+**Certifications (11):**  
+- *Completed:* Ethical Hacking, Robotics Programming &amp; Automation, Arduino Programming *(K.E.S. Shroff College)* · Project Management Elite *(NPTEL · IIT Roorkee)* · DevOps Essentials *(L&amp;T EduTech)* · Security Analyst Certificate Program *(Reliance Foundation Skilling Academy)* · Google Cloud &amp; Skills Labs *(100%)* · AWS Builder Center · Ethical Hacker *(Cisco Networking Academy)*  
+- *Pursuing:* Blockchain Programming, Generative AI *(K.E.S. Shroff College)*
 
 </details>
 

@@ -27,34 +27,34 @@ export const profile = {
 export const skills = [
   {
     category: "Programming",
-    items: ["Java", "Python", "C", "C++", "JavaScript", "TypeScript", "SQL", "PL/SQL"],
+    items: ["Java", "Python", "C", "C++", "Rust", "Go", "JavaScript", "TypeScript", "SQL", "PL/SQL"],
   },
   {
     category: "Security",
     items: [
-      "aircrack-ng", "hashcat", "hcxtools", "reaver", "bully", "airodump-ng",
+      "aircrack-ng", "hashcat", "hcxtools", "reaver", "bully", "airodump-ng", "wifite", "bettercap", "wireshark",
       "monitor mode", "packet injection", "MAC randomisation",
-      "AES-256-GCM", "Web Crypto API", "JWT", "RBAC", "CSRF protection", "rate limiting",
+      "AES-256-GCM", "Web Crypto API", "JWT", "TOTP 2FA", "RBAC", "CSRF protection", "rate limiting",
     ],
   },
   {
     category: "Linux & Networking",
     items: [
-      "Debian/Ubuntu", "Kali Linux", "ip link", "NetworkManager", "systemd services",
+      "Debian/Ubuntu", "Kali Linux", "Parrot OS", "ip link", "NetworkManager", "systemd services",
       "VPC subnetting", "NAT", "security groups", "IAM", "STUN/TURN", "WebRTC",
     ],
   },
   {
     category: "Web & Backend",
-    items: ["React", "React 19", "Node.js", "Express.js", "JSP", "Servlets", "JDBC", "PHP", "REST APIs"],
+    items: ["React", "React 19", "Node.js", "Express.js", "Spring Boot", "JSP", "Servlets", "JDBC", "PHP", "SSE", "Tailwind CSS", "REST APIs"],
   },
   {
     category: "Databases",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Oracle SQL", "SQL*Plus"],
+    items: ["PostgreSQL", "PostGIS", "MySQL", "MongoDB", "Redis", "SQLite", "Firebase", "Oracle SQL", "SQL*Plus"],
   },
   {
     category: "Cloud & Tools",
-    items: ["AWS EC2", "AWS VPC", "Git", "GitHub", "Tomcat", "Apache/XAMPP", "VirtualBox", "VS Code", "Arduino IDE"],
+    items: ["AWS EC2", "AWS VPC", "Google Cloud Run", "Cloudflare Pages", "Docker", "GitHub Actions", "Git", "GitHub", "Tomcat", "Apache/XAMPP", "VirtualBox", "VS Code", "Arduino IDE"],
   },
 ];
 
@@ -456,11 +456,25 @@ export const experience = [
       "Teach SSC Mathematics, Science, and FYJC/SYJC Information Technology; help students debug code, understand SQL/databases, and build problem-solving habits.",
   },
   {
+    role: "Microsoft Student Ambassador (Registered Member)",
+    org: "Microsoft",
+    period: "Dec 2026 – Present",
+    description:
+      "Community influencer sharing Microsoft Learn, Azure, Fabric, and Copilot developer resources.",
+  },
+  {
+    role: "Campus Ambassador",
+    org: "Paytm",
+    period: "Jul 2026 – Present",
+    description:
+      "Promote digital payment adoption and manage student referral campaigns across Mumbai.",
+  },
+  {
     role: "Core Organising Committee Member",
     org: "IndiaNext Hackathon",
     period: "2026 – 2027",
     description:
-      "Handled event logistics, participant registration, and mentor coordination during the hackathon.",
+      "Handled event logistics, participant registration, and mentor coordination during the national-level hackathon at K.E.S. Shroff College.",
   },
   {
     role: "Event Volunteer",
@@ -471,10 +485,10 @@ export const experience = [
   },
   {
     role: "Civil Defence Corps Volunteer",
-    org: "K.E.S. Shroff College / Community",
-    period: "2025",
+    org: "Civil Defence Zone 4, Kandivali Sub-Control Centre",
+    period: "2025 – Present",
     description:
-      "Participated in campus emergency readiness and community service alongside B.Sc. IT studies.",
+      "Appointed disaster management and relief volunteer (Capacity Building Course) alongside B.Sc. IT & NSS studies.",
   },
 ];
 
@@ -514,6 +528,16 @@ export const education = [
  */
 export const participation = [
   {
+    event: "CIIE Hackathon",
+    outcome: "3rd Place (Solo)",
+    note: "Dec 2026",
+  },
+  {
+    event: "GrowthX × AWS OffCampus Mumbai",
+    outcome: "Selected Builder (1 of 50 in Mumbai · 250+ pts)",
+    note: "Dec 2026",
+  },
+  {
     event: "Smart India Hackathon 2026",
     outcome: "Shortlisted — SPOC round · Idea submitted (awaiting results)",
     note: "SIH26025",
@@ -525,7 +549,7 @@ export const participation = [
   },
   {
     event: "CIIE AI Innovation and Sprints",
-    outcome: "First place",
+    outcome: "1st Place",
     note: "Drishtipath",
   },
   {
@@ -546,9 +570,11 @@ export const participation = [
 ];
 
 export const awards = [
+  "3rd Place (Solo) — CIIE Hackathon (Dec 2026)",
   "1st Place — CIIE AI Innovation and Sprints (Drishtipath Assistive Vision)",
   "Finalist — Avishkar 2025 Research Convention, Engineering & Technology (Drishtipath)",
   "Shortlisted (SPOC Round · Idea Submitted, Awaiting Results) — Smart India Hackathon 2026 SIH26025 (Stratavex)",
+  "Selected Builder (Top 50 in Mumbai · 250+ Points) — GrowthX × AWS OffCampus Mumbai (Dec 2026)",
   "Participant — Student Research Conference 2025",
 ];
 
@@ -560,14 +586,16 @@ export const certifications = [
     status: "completed",
   },
   { name: "Arduino Programming", issuer: "K.E.S. Shroff College", status: "completed" },
-  { name: "Project Management", issuer: "NPTEL · IIT Roorkee", status: "completed" },
-  { name: "DevOps Essentials", issuer: "L&T EduTech", status: "completed" },
+  { name: "Project Management (Elite · 69%)", issuer: "NPTEL · IIT Roorkee", status: "completed" },
+  { name: "DevOps Essentials (23 hrs)", issuer: "L&T EduTech", status: "completed" },
   {
     name: "Security Analyst Certificate Program",
     issuer: "Reliance Foundation Skilling Academy",
     status: "completed",
   },
-  { name: "Ethical Hacker", issuer: "Cisco Networking Academy", status: "pursuing" },
+  { name: "Google Cloud & Skills Labs (ADK, Go Cloud Run, Ops Agent — 100%)", issuer: "Google Cloud", status: "completed" },
+  { name: "AWS Builder Center (Student Builder)", issuer: "Amazon Web Services", status: "completed" },
+  { name: "Ethical Hacker", issuer: "Cisco Networking Academy", status: "completed" },
   { name: "Blockchain Programming", issuer: "K.E.S. Shroff College", status: "pursuing" },
   { name: "Generative AI", issuer: "K.E.S. Shroff College", status: "pursuing" },
   { name: "Hindi Journalist", issuer: "K.E.S. Shroff College", status: "completed", showInResume: false },
