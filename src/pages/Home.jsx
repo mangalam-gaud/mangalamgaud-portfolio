@@ -66,8 +66,8 @@ const RECEIPT_DECK = [
   {
     bg: "bg-[#b9a2ff] text-[#16121c]",
     rotate: -2,
-    title: "1st Place at CIIE AI Innovation",
-    desc: "Built Drishtipath wearable & reached Avishkar 2025 Research Finals.",
+    title: "1st & 3rd (Solo) at CIIE Hackathons",
+    desc: "Won 1st Place with Drishtipath & 3rd Place (Solo) with Mangaud-FoodHelp.",
     icon: "bolt",
   },
   {
@@ -205,7 +205,7 @@ export default function Home() {
     : "9.01";
 
   const tickerText =
-    "DRISHTIPATH · 1ST PLACE CIIE   ✦   STRATAVEX · SIH 2026 SPOC   ✦   RESTROMART · 15+ POSTGRES TABLES   ✦   KES LMS · 3 PORTALS   ✦   MG-FI · KALI WIRELESS SUITE   ✦   MANGAUD CHAT · ZERO PERSISTENCE   ✦   PEAK 9.01 SGPA · MUMBAI   ✦   ";
+    "DRISHTIPATH · 1ST PLACE CIIE   ✦   MANGAUD-FOODHELP · 3RD PLACE SOLO CIIE   ✦   STRATAVEX · SIH 2026 SPOC   ✦   RESTROMART · 15+ POSTGRES TABLES   ✦   KES LMS · 3 PORTALS   ✦   MG-FI · KALI WIRELESS SUITE   ✦   MANGAUD CHAT · ZERO PERSISTENCE   ✦   PEAK 9.01 SGPA · MUMBAI   ✦   ";
 
   return (
     <div ref={scopeRef} className="w-full overflow-x-clip">

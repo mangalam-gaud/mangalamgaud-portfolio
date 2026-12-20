@@ -40,7 +40,7 @@ const SHORT_ROLE_LABELS = {
 
 export default function Resume() {
   const [roleFocus, setRoleFocus] = useState("general");
-  const [includePhoto, setIncludePhoto] = useState(true);
+  const [includePhoto, setIncludePhoto] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState(null);

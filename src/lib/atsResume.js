@@ -20,16 +20,37 @@ export const ROLE_PROJECT_IDS = {
 
 export const ROLE_SUMMARIES = {
   general:
-    "Final-year B.Sc. IT student in Mumbai (Peak 9.01 SGPA, 8.11/10 Avg) seeking Software, Full-Stack, Security, Database, or IoT roles. Built RestroMart (B2B PostgreSQL/SSE + Voice AI), 3-portal KES LMS, and Drishtipath (1st Place CIIE).",
+    "B.Sc. IT engineer in Mumbai (8.11/10 Avg, 9.01 Peak SGPA) focused on full-stack web systems and production databases. Shipped multi-portal React 19, TypeScript, Express, and PostgreSQL platforms with real-time SSE/WebSockets and automated testing.",
   security:
-    "Final-year B.Sc. IT student and security developer (Kali Linux, Python, AES-256-GCM, WebRTC, JWT/RBAC). Built mg-fi (automated 802.11 wireless auditing suite), client-side encrypted QR file transfer, and zero-storage P2P chat.",
+    "Security-focused B.Sc. IT developer working with Kali Linux, Python, AES-256-GCM, WebRTC, and RBAC hardening. Built automated 802.11 wireless auditing loops, air-gapped encrypted optical transfer, and zero-persistence P2P messaging.",
   fullstack:
-    "Final-year B.Sc. IT student and full-stack developer (React 19, TypeScript, Node.js, Express, PostgreSQL, Redis). Built RestroMart (B2B procurement PWA with SSE, WebSockets & Voice AI) and 3-portal KES LMS (RBAC, offline PWA).",
+    "Full-stack React 19, TypeScript, Node.js, Express, and PostgreSQL/Redis developer (8.11/10 Avg SGPA). Built B2B procurement PWAs with live SSE/WebSocket updates, 3-portal RBAC college platforms, and multilingual civic grievance systems.",
   iot:
-    "Final-year B.Sc. IT student and embedded hardware lead (ESP32, RP2040, Sub-GHz LoRa SX127x, VL53L0X/L1X ToF). Built Drishtipath assistive wearable (1st Place CIIE, Avishkar 2025 Finalist) and Stratavex LoRa mine mesh (SIH26025, SPOC Shortlisted).",
+    "Embedded IoT & hardware systems lead working with ESP32, RP2040, Sub-GHz LoRa (SX127x), BLE, and VL53L1X Time-of-Flight sensors. Led Drishtipath assistive navigation and Stratavex underground mine LoRa mesh monitoring.",
   database:
-    "Final-year B.Sc. IT student focused on relational and spatial databases (PostgreSQL, PostGIS, Neon, Redis, MySQL, MongoDB, Oracle SQL). Built data layers for RestroMart (15+ tables), KES LMS (3 portals), and Stratavex mine telemetry.",
+    "Database-oriented B.Sc. IT developer experienced with PostgreSQL, PostGIS, Neon, Redis, MySQL, MongoDB, and Oracle SQL. Designed normalized 15+ table schemas, spatial telemetry pipelines, Redis caching, and automated backups.",
 };
+
+const PROJECT_YEARS = {
+  restromart: "2026",
+  mangaudfoodhelp: "2026",
+  stratavex: "2026",
+  "samadhanpoint-web": "2026",
+  "samadhanpoint-java": "2026",
+  datatransfer: "2026",
+  "kes-lms": "2025",
+  drishtipath: "2025 – 2026",
+  "mg-fi": "2025",
+  "mangaud-chatting": "2025",
+  "support-system": "2025",
+};
+
+const PDF_EXPERIENCE_ROLES = [
+  "Open-Source Developer",
+  "Team Lead",
+  "Technical & Academic Tutor",
+  "Core Organising Committee Member",
+];
 
 export const ROLE_SKILL_ORDER = {
   general: ["Programming", "Security", "Web & Backend", "Linux & Networking", "Databases", "Cloud & Tools"],
@@ -108,8 +129,9 @@ async function loadPhoto() {
  * 2026 ATS-Compliant & Human-Readable Single-Column PDF Resume Builder.
  * Supports 5 tailored engineering tracks and optional portrait toggle.
  */
-export async function buildAtsResumePdf(roleFocus = "general", includePhoto = true) {
-  const photo = includePhoto ? await loadPhoto().catch(() => null) : null;
+export async function buildAtsResumePdf(roleFocus = "general", includePhoto = false) {
+  const canFetchPhoto = includePhoto && typeof window !== "undefined" && typeof fetch === "function";
+  const photo = canFetchPhoto ? await loadPhoto().catch(() => null) : null;
   const doc = new jsPDF({ unit: "pt", format: "a4", compress: false });
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
@@ -236,17 +258,17 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = tr
   section("Technical Skills");
   ink();
   orderedSkills.forEach((group) => {
-    set(8.4, "bold");
+    set(8.3, "bold");
     const lead = `${group.category}: `;
     const leadW = doc.getTextWidth(lead);
-    set(8.4);
-    const lines = doc.splitTextToSize(group.items.join(", "), CW - leadW);
-    ensure(lines.length * 10.4);
-    set(8.4, "bold");
+    set(8.3);
+    const lines = doc.splitTextToSize(group.items.slice(0, 8).join(", "), CW - leadW);
+    ensure(lines.length * 10.1);
+    set(8.3, "bold");
     doc.text(lead, M, y);
-    set(8.4);
+    set(8.3);
     doc.text(lines, M + leadW, y);
-    y += lines.length * 10.4;
+    y += lines.length * 10.1;
   });
 
   // Tailored Projects (top 3 for crisp 1-page fit, natural 3/2/2 bullet cadence)
@@ -259,41 +281,51 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = tr
   section("Projects");
   ink();
   finalProjects.forEach((p, idx) => {
-    set(8.9, "bold");
-    const headingLines = doc.splitTextToSize(`${p.title} \u00b7 ${p.subtitle}`, CW);
-    set(7.9);
+    const yearLabel = PROJECT_YEARS[p.id] || "";
+    const titleMaxW = yearLabel ? CW - 54 : CW;
+    set(8.8, "bold");
+    const headingLines = doc.splitTextToSize(`${p.title} \u00b7 ${p.subtitle}`, titleMaxW);
+    set(7.8);
     const stack = doc.splitTextToSize(`${p.stack.join(", ")}  |  ${p.facts}`, CW);
-    ensure(headingLines.length * 10.5 + stack.length * 9.5 + 14);
+    ensure(headingLines.length * 10.3 + stack.length * 9.3 + 12);
 
-    set(8.9, "bold");
+    set(8.8, "bold");
     ink();
     const projectUrl = ("demo" in p && p.demo) || p.link;
     if (projectUrl) {
       headingLines.forEach((line, lineIdx) => {
-        doc.textWithLink(line, M, y + lineIdx * 10.5, { url: projectUrl });
+        doc.textWithLink(line, M, y + lineIdx * 10.3, { url: projectUrl });
       });
     } else {
       doc.text(headingLines, M, y);
     }
-    y += headingLines.length * 10.5;
+    if (yearLabel) {
+      set(8.0, "normal");
+      grey();
+      doc.text(yearLabel, pageW - M, y, { align: "right" });
+    }
+    y += headingLines.length * 10.3;
 
-    set(7.9);
+    set(7.8);
     grey();
     doc.text(stack, M, y);
-    y += stack.length * 9.5 + 2;
+    y += stack.length * 9.3 + 1.5;
     ink();
     const bulletLimit = idx === 0 ? 3 : 2;
-    p.highlights.slice(0, bulletLimit).forEach((h) => bullet(h, 8.5, 10.6));
-    y += 3.5;
+    p.highlights.slice(0, bulletLimit).forEach((h) => bullet(h, 8.4, 10.3));
+    y += 2.5;
   });
 
-  // Experience (top 4 relevant technical/teaching roles for 1-page fit)
+  // Experience (curated top 4 technical/leadership roles for 1-page fit)
+  const pdfExperience = PDF_EXPERIENCE_ROLES
+    .map((role) => experience.find((e) => e.role === role))
+    .filter(Boolean);
   section("Experience");
   ink();
-  experience.slice(0, 4).forEach((exp) => {
-    inlineSplit(`${exp.role}  |  ${exp.org}`, exp.period, 8.6, 10.4);
-    wrapped(exp.description, 8.3, "normal", 0, 10.2);
-    y += 3;
+  (pdfExperience.length ? pdfExperience : experience.slice(0, 4)).forEach((exp) => {
+    inlineSplit(`${exp.role}  |  ${exp.org}`, exp.period, 8.5, 10.2);
+    wrapped(exp.description, 8.2, "normal", 0, 10.0);
+    y += 2.5;
   });
 
   // Education (Primary degree + compact secondary line)
@@ -318,10 +350,10 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = tr
     ink();
   }
 
-  // Awards (top 3 engineering awards)
+  // Awards (all 4 core engineering recognitions)
   section("Awards & Recognition");
   ink();
-  awards.slice(0, 3).forEach((a) => bullet(a, 8.3, 10.2));
+  awards.slice(0, 4).forEach((a) => bullet(a, 8.2, 10.0));
 
   // Certifications (exclude non-technical items marked showInResume: false)
   const resumeCerts = certifications.filter((c) => c.showInResume !== false);
@@ -334,10 +366,10 @@ export async function buildAtsResumePdf(roleFocus = "general", includePhoto = tr
     .filter((c) => c.status === "pursuing")
     .map((c) => `${c.name} (${c.issuer})`);
   if (completedCerts.length) {
-    bullet(`Completed: ${completedCerts.join(" \u00b7 ")}`, 8.1, 10.0);
+    bullet(`Completed: ${completedCerts.join(" \u00b7 ")}`, 8.0, 9.7);
   }
   if (pursuingCerts.length) {
-    bullet(`Pursuing: ${pursuingCerts.join(" \u00b7 ")}`, 8.1, 10.0);
+    bullet(`Pursuing: ${pursuingCerts.join(" \u00b7 ")}`, 8.0, 9.7);
   }
 
   return doc;

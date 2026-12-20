@@ -12,7 +12,7 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
     <img src="https://img.shields.io/badge/Live_Portfolio-mangalamgaud.pages.dev-2958d4?style=for-the-badge&logo=cloudflarepages&logoColor=white" alt="Live Portfolio" />
   </a>
   <a href="https://mangalamgaud.pages.dev/projects">
-    <img src="https://img.shields.io/badge/Systems_Shipped-15-c83200?style=for-the-badge" alt="15 Systems" />
+    <img src="https://img.shields.io/badge/Systems_Shipped-16-c83200?style=for-the-badge" alt="16 Systems" />
   </a>
   <a href="https://mangalamgaud.pages.dev/resume">
     <img src="https://img.shields.io/badge/ATS_Résumé-Download_PDF-16a34a?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="ATS Résumé" />
@@ -27,9 +27,9 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
 
 | Shipped Systems | Peak / Avg SGPA | Live UI Modes | SEO Prerendered Routes |
 | :---: | :---: | :---: | :---: |
-| **`15`** | **`9.01` / `8.11`** | **`3`** *(Arcade · Lab · CLI)* | **`23`** |
+| **`16`** | **`9.01` / `8.11`** | **`3`** *(Arcade · Lab · CLI)* | **`24`** |
 
-[**Overview**](https://mangalamgaud.pages.dev) · [**All 15 Projects**](https://mangalamgaud.pages.dev/projects) · [**Skills**](https://mangalamgaud.pages.dev/skills) · [**Experience**](https://mangalamgaud.pages.dev/experience) · [**Contact**](https://mangalamgaud.pages.dev/contact)
+[**Overview**](https://mangalamgaud.pages.dev) · [**All 16 Projects**](https://mangalamgaud.pages.dev/projects) · [**Skills**](https://mangalamgaud.pages.dev/skills) · [**Experience**](https://mangalamgaud.pages.dev/experience) · [**Contact**](https://mangalamgaud.pages.dev/contact)
 
 </div>
 
@@ -78,12 +78,13 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
 </table>
 
 <details>
-<summary><strong>More Shipped Systems (SamadhanPoint Web &amp; Java · KES LMS · mg-fi · +8)</strong></summary>
+<summary><strong>More Shipped Systems (Mangaud-FoodHelp · SamadhanPoint · KES LMS · +9)</strong></summary>
 
 <br />
 
 | System | Focus | Engineering Summary | Links |
 | :--- | :--- | :--- | :--- |
+| **Mangaud-FoodHelp** | React 19 · Express · Neon · Gemini Live | Real-time Mumbai surplus food rescue network (`3rd Place Solo — CIIE Hackathon`) with TOTP 2FA, atomic 7m/20m stock locks, and 4-language Voice AI. | [Live Demo](https://mangaudfoodhelp.ai.studio/) · [GitHub](https://github.com/mangalam-gaud/mangaudfoodhelp) · [Case Study](https://mangalamgaud.pages.dev/projects/mangaudfoodhelp) |
 | **SamadhanPoint Web** | React 19 · TypeScript · Express · PostgreSQL | Multilingual 24-ward Mumbai civic grievance platform with 4-language Live Voice guide, 50-word Gemini NLP refinement, Leaflet ward map, and 8-tier RBAC. | [Live Demo](https://samadhanpoint.ai.studio/) · [GitHub](https://github.com/mangalam-gaud/samadhanpoint-web) · [Case Study](https://mangalamgaud.pages.dev/projects/samadhanpoint-web) |
 | **SamadhanPoint 2.0 (Java)** | Java 21 · Spring Boot 3.5.5 · PostgreSQL · Docker | Enterprise 5-role municipal grievance triage & SLA command platform with Groq AI circuit-breaker fallback, SSE push, and PDF/CSV reports. | [GitHub](https://github.com/mangalam-gaud/samadhanpoint-java) · [Case Study](https://mangalamgaud.pages.dev/projects/samadhanpoint-java) |
 | **KES LMS** | Full-Stack · PostgreSQL · Redis | Three-portal institutional LMS (Admin, Faculty, Student) with RBAC, 25 automated tests, and offline PWA support. | [Case Study](https://mangalamgaud.pages.dev/projects/kes-lms) |
@@ -91,7 +92,7 @@ B.Sc. Information Technology *(Expected 2027)* · Mumbai, India
 | **Mangaud Data Transfer** | React · Web Crypto (`AES-256-GCM`) | Client-side air-gapped optical file transfer over compressed QR streams with per-transfer encryption and `CRC32` checks. | [Live Demo](https://mangaud-datatransfer.vercel.app/) · [GitHub](https://github.com/mangalam-gaud/mangaud-datatransfer) |
 | **MANGAUD Chat** | WebRTC · PeerJS · E2EE | Zero-persistence peer-to-peer encrypted messenger over direct WebRTC data channels with zero local storage. | [Case Study](https://mangalamgaud.pages.dev/projects/mangaud-chatting) |
 
-All **15 engineered systems** are documented at **[mangalamgaud.pages.dev/projects](https://mangalamgaud.pages.dev/projects)**.
+All **16 engineered systems** are documented at **[mangalamgaud.pages.dev/projects](https://mangalamgaud.pages.dev/projects)**.
 
 </details>
 
@@ -113,9 +114,9 @@ flowchart LR
   S -->|"Arcade"| A["GrowthX Cobalt + Cream UI"]
   S -->|"Lab"| L["Hardware Bench + 3D WebGL2 Rig"]
   S -->|"CLI"| C["Kali Linux Terminal (mangaud@kali:~$)"]
-  A & L & C --> D["src/data.js (15 Systems · 5 Semesters · 9 Certs)"]
+  A & L & C --> D["src/data.js (16 Systems · 5 Semesters · 11 Certs)"]
   D --> P["jsPDF 1-Page ATS Résumé"]
-  D --> M["23-Route SEO Prerender + Sitemap"]
+  D --> M["24-Route SEO Prerender + Sitemap"]
 ```
 
 <details>
@@ -139,7 +140,7 @@ ui lab              # Switch live between Arcade, Lab, and CLI
 
 - **B.Sc. Information Technology** — K.E.S. Shroff College, Mumbai *(Expected 2027)*  
   `Sem I: 7.45` · `Sem II: 8.01` · `Sem III: 8.09` · **`Sem IV: 9.01 (Peak)`** · `Sem V: 8.00` · **`Avg: 8.11 / 10.00`**
-- **3rd Place (Solo)** — CIIE Hackathon *(Dec 2026)*
+- **3rd Place (Solo)** — CIIE Hackathon *(Mangaud-FoodHelp, Dec 2026)*
 - **1st Place** — CIIE AI Innovation and Sprints *(Drishtipath)*
 - **Finalist** — Avishkar 2025 Research Convention, Engineering & Technology *(Drishtipath)*
 - **Shortlisted (SPOC Round)** — Smart India Hackathon `SIH26025` *(Team Lead, Coal Crushers — Stratavex)*

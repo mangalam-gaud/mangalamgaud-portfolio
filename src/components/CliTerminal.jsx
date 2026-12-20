@@ -21,7 +21,7 @@ const INITIAL_LINES = [
   { type: "text", text: "  cat <project-id>    inspect architecture, stack & live links" },
   { type: "text", text: "  nmap                scan exposed engineering services & ports" },
   { type: "text", text: "  sgpa                B.Sc. IT Sem I-V academic progression" },
-  { type: "text", text: "  awards              CIIE 1st Place, Avishkar 2025 & SIH 2026" },
+  { type: "text", text: "  awards              CIIE 1st & 3rd (Solo), Avishkar 2025 & SIH 2026" },
   { type: "text", text: "  skills [domain]     stack across software, security & embedded IoT" },
   { type: "text", text: "  resume [--pdf]      compile 1-page ATS PDF or open /resume" },
   { type: "text", text: "  contact             WhatsApp, mail, GitHub & LinkedIn" },

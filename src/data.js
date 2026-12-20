@@ -95,6 +95,30 @@ export const projects = [
     ],
   },
   {
+    id: "mangaudfoodhelp",
+    title: "Mangaud-FoodHelp",
+    subtitle: "Real-Time Surplus Food Rescue & RBAC Trust Network",
+    stack: ["React 19", "TypeScript", "Express", "Neon PostgreSQL", "Drizzle ORM", "Gemini Live"],
+    image: "/projects/mangaudfoodhelp.webp",
+    facts: "3rd Place (Solo) CIIE Hackathon · TOTP 2FA · 4-lang Voice AI",
+    link: "https://github.com/mangalam-gaud/mangaudfoodhelp",
+    demo: "https://mangaudfoodhelp.ai.studio/",
+    featured: true,
+    pipeline: [
+      "React 19 + Vite PWA (EN · HI · MR · GU + Offline QR Passes)",
+      "Express Trust Engine (scrypt · RFC 6238 TOTP 2FA · RBAC Guard)",
+      "Atomic 7m/20m Stock Lock + SSE Live Batch Sync",
+      "Neon PostgreSQL (Drizzle ORM) + Gemini Live Bidirectional Voice",
+    ],
+    description:
+      "Free, multilingual surplus food rescue network for Mumbai (Kandivali, Borivali, Malad, Andheri East, BKC) connecting hotels, canteens, donors, NGOs, and residents. Combines urgency-sorted batch discovery, atomic stock locking (7-min check-in / 20-min arrival), single-use QR pickup passes, private service-gate RBAC redaction, RFC 6238 TOTP 2FA, and bidirectional Gemini Live voice/text assistance across English, Hindi, Marathi, and Gujarati. Won 3rd Place (Solo) at the CIIE Hackathon.",
+    highlights: [
+      "Won 3rd Place (Solo) at the CIIE Hackathon building an end-to-end zero-leakage RBAC food rescue network",
+      "Implemented RFC 6238 TOTP 2FA, scrypt backup recovery codes, atomic stock locks, and SSE live batch sync",
+      "Integrated 4-language Gemini Live WebSocket voice concierge, offline QR pass caching, and Neon/Drizzle storage",
+    ],
+  },
+  {
     id: "stratavex",
     title: "Stratavex",
     subtitle: "Wireless Mine Strata Monitoring & Early Warning",
@@ -530,7 +554,7 @@ export const participation = [
   {
     event: "CIIE Hackathon",
     outcome: "3rd Place (Solo)",
-    note: "Dec 2026",
+    note: "Mangaud-FoodHelp · Dec 2026",
   },
   {
     event: "GrowthX × AWS OffCampus Mumbai",
@@ -570,7 +594,7 @@ export const participation = [
 ];
 
 export const awards = [
-  "3rd Place (Solo) — CIIE Hackathon (Dec 2026)",
+  "3rd Place (Solo) — CIIE Hackathon (Mangaud-FoodHelp, Dec 2026)",
   "1st Place — CIIE AI Innovation and Sprints (Drishtipath Assistive Vision)",
   "Finalist — Avishkar 2025 Research Convention, Engineering & Technology (Drishtipath)",
   "Shortlisted (SPOC Round · Idea Submitted, Awaiting Results) — Smart India Hackathon 2026 SIH26025 (Stratavex)",

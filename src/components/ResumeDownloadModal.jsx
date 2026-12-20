@@ -28,7 +28,7 @@ const ROLE_ICONS = {
 
 export function ResumeDownloadModal({ open, onClose }) {
   const [selectedRole, setSelectedRole] = useState("general");
-  const [includePhoto, setIncludePhoto] = useState(true);
+  const [includePhoto, setIncludePhoto] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState(null);
   const dialogRef = useRef(null);

@@ -1035,7 +1035,7 @@ function TechnicalCreedAndDossier() {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-4 w-4 text-[#ff3d00] shrink-0" />
                 <span>
-                  <strong>Awards:</strong> CIIE 1st Place &amp; Avishkar 2025 Finalist
+                  <strong>Awards:</strong> CIIE 1st &amp; 3rd (Solo) Place · Avishkar 2025 Finalist
                 </span>
               </div>
               <div className="flex items-center gap-3">

@@ -48,7 +48,7 @@ const MAN_PAGES = {
   },
   awards: {
     synopsis: "awards",
-    desc: "List competition honors including CIIE 1st Place, Avishkar 2025 Finalist, and SIH 2026.",
+    desc: "List competition honors including CIIE 1st & 3rd (Solo) Place, Avishkar 2025, and SIH 2026.",
   },
   skills: {
     synopsis: "skills [category]",
@@ -113,7 +113,7 @@ export async function executeCliCommand(rawInput) {
         { type: "info", text: "│ ls [iot|security]   List all 13 shipped repositories                   │" },
         { type: "info", text: "│ cat <project-id>    Inspect architecture, pipeline & live demo links   │" },
         { type: "info", text: "│ sgpa                B.Sc. IT Sem I–V progress meters (Peak 9.01)       │" },
-        { type: "info", text: "│ awards              CIIE 1st Place, Avishkar 2025 & SIH 2026 honors    │" },
+        { type: "info", text: "│ awards              CIIE 1st & 3rd (Solo), Avishkar & SIH 2026 │" },
         { type: "info", text: "│ skills [category]   Technical stack across 6 domains                   │" },
         { type: "info", text: "│ resume [--pdf]      Compile 1-page ATS PDF or open /resume             │" },
         { type: "info", text: "│ contact             WhatsApp, Mail, GitHub & LinkedIn endpoints        │" },
@@ -163,7 +163,7 @@ export async function executeCliCommand(rawInput) {
         { type: "kali", text: "            .';;;:::;,,.x,                          Kernel:   B.Sc. IT · Peak 9.01 SGPA" },
         { type: "info", text: `       ..'''.            0Xxoc:,.  ...              Shell:    zsh 5.9 + portfolio-tui` },
         { type: "info", text: `   ....                ,ONkc;,;cokOdc',.            Systems:  ${projects.length} Shipped Repositories` },
-        { type: "info", text: `  .                   OMo           ':ddo.          Honors:   CIIE 1st · Avishkar · SIH 2026` },
+        { type: "info", text: `  .                   OMo           ':ddo.          Honors:   CIIE 1st & 3rd · Avishkar · SIH` },
         { type: "success", text: `                      dMc               :OO;        Stack:    React · Postgres · Kali · ESP32` },
       ],
     };
