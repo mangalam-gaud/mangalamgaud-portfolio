@@ -12,9 +12,9 @@ Final-year B.Sc. Information Technology student at K.E.S. Shroff College, Mumbai
 
 - `/`: Overview, interactive hardware/system labs, featured work, and navigation
 - `/about`: Biography, hackathons & competitions, awards, and certifications
-- `/projects`: Complete catalogue of 13 software, security, and IoT projects
+- `/projects`: Complete catalogue of 16 software, security, and IoT projects
 - `/projects/:id`: Detailed architecture, pipeline, highlights, and links for each project
-- `/skills`: Categorized technical skills across programming, security, Linux/networking, web/backend, databases, and cloud/tools
+- `/skills`: Categorized technical skills across programming, embedded & IoT, security, Linux/networking, web/backend, databases, and cloud/tools
 - `/experience`: Open-source development, SIH 2026 Team Lead, tutoring, and committee roles
 - `/education`: Academic history and semester-wise B.Sc. IT SGPA breakdown
 - `/resume`: Print-ready résumé view and summary
@@ -23,20 +23,24 @@ Final-year B.Sc. Information Technology student at K.E.S. Shroff College, Mumbai
 ## Flagship Projects
 
 - **RestroMart** (`/projects/restromart`): Full-stack hyperlocal B2B culinary procurement platform for Mumbai, Vasai-Virar & Vashi APMC built with React 19, TypeScript, Express, Neon PostgreSQL (15+ tables), SSE, WebSockets, and a dual-engine multilingual Gemini Live Voice + DB-backed Backup Command Desk.
+- **Mangaud-FoodHelp** (`/projects/mangaudfoodhelp`): Real-time surplus food rescue and RBAC trust network (3rd Place Solo, CIIE Hackathon) built with React 19, TypeScript, Express, Neon PostgreSQL (Drizzle ORM), RFC 6238 TOTP 2FA, atomic stock locking, and 4-language Gemini Live voice assistance.
 - **Stratavex** (`/projects/stratavex`): Wireless mine strata monitoring & early warning platform for Smart India Hackathon 2026 (SIH26025, Team Coal Crushers). RP2040 edge nodes, Sub-GHz LoRa 865–867 MHz, Raspberry Pi 5 gateway with local ML risk scoring & 12 V siren, and PostgreSQL/PostGIS dashboard.
 - **KES LMS** (`/projects/kes-lms`): 3-portal institutional learning management system (Admin, Faculty, Student) built for K.E.S. Shroff College with React 18, TypeScript, Express, PostgreSQL, Redis caching, RBAC, and offline PWA support.
-- **mg-fi** (`/projects/mg-fi`): Automated Python wireless security auditing suite on Kali Linux with `ip link` MAC randomisation, monitor-mode setup, 60-second `airodump-ng` CSV discovery, 3-phase audit loop (`bully`, `reaver`, handshake capture) with `aircrack-ng`/`hashcat`, and clean NetworkManager restore.
-- **Drishtipath** (`/projects/drishtipath`): Assistive spatial navigation wearable for Divyangjan (1st Place at CIIE AI Innovation and Sprints; Finalist at Avishkar 2025). Evolved from V1 (ESP32 BLE beacons) to V2 (ESP32-C3 Mini, LoRa SX127x RFM95, VL53L1X ToF), with V3 in progress on nRF.
+- **SamadhanPoint Web** (`/projects/samadhanpoint-web`): 24-ward multilingual civic grievance & SLA platform for Mumbai with React 19, TypeScript, Express, PostgreSQL, 8-tier RBAC, HMAC audit ledger, Leaflet ward mapping, and 4-language Live Voice assistant.
+- **SamadhanPoint 2.0 (Java)** (`/projects/samadhanpoint-java`): Enterprise Java 21 & Spring Boot 3.5.5 civic grievance triage and SLA command platform with salted PBKDF2-HMAC-SHA256 auth, Groq AI 60s circuit breaker, real-time SSE, and Docker Compose packaging.
+- **mg-fi** (`/projects/mg-fi`): Automated Python wireless security auditing suite on Kali Linux for authorized penetration testing, with `ip link` MAC randomisation, monitor-mode setup, 60-second `airodump-ng` CSV discovery, 3-phase audit loop (`bully`, `reaver`, handshake capture) with `aircrack-ng`/`hashcat`, and clean NetworkManager restore.
+- **Drishtipath** (`/projects/drishtipath`): Assistive spatial navigation wearable for visually impaired users (1st Place at CIIE AI Innovation and Sprints; Finalist at Avishkar 2025 Engineering & Technology). Evolved from V1 (ESP32 BLE beacons) to V2 (ESP32-C3 Mini, LoRa SX127x RFM95, VL53L1X ToF), with V3 in progress on nRF.
 - **Mangaud Data Transfer** (`/projects/datatransfer`): 100% client-side air-gapped optical file transfer protocol using React 19, TypeScript, per-transfer AES-256-GCM encryption, CRC32 integrity checks, and chunked animated QR streaming.
 
 ## Verified Skills
 
-- **Programming**: Java, Python, C, C++, JavaScript, TypeScript, SQL, PL/SQL
-- **Security**: `aircrack-ng`, `hashcat`, `hcxtools`, `reaver`, `bully`, `airodump-ng`, monitor mode, packet injection, MAC randomisation, AES-256-GCM, Web Crypto API, JWT, RBAC, CSRF protection, rate limiting
-- **Linux & Networking**: Debian/Ubuntu, Kali Linux, `ip link`, NetworkManager, `systemd` services, VPC subnetting, NAT, security groups, IAM, STUN/TURN, WebRTC
-- **Web & Backend**: React, React 19, Node.js, Express.js, JSP, Servlets, JDBC, PHP, REST APIs
-- **Databases**: PostgreSQL, MySQL, MongoDB, Redis, Oracle SQL, SQL*Plus
-- **Cloud & Tools**: AWS EC2, AWS VPC, Git, GitHub, Tomcat, Apache/XAMPP, VirtualBox, VS Code, Arduino IDE
+- **Programming**: Java, Python, C, C++, Go, JavaScript, TypeScript, SQL, PL/SQL
+- **Embedded & IoT**: ESP32, ESP32-C3, RP2040, Sub-GHz LoRa, BLE, VL53L1X/L0X ToF, ADXL345, BME280, Raspberry Pi 5, I2C/SPI/UART
+- **Security**: `aircrack-ng`, `hashcat`, `hcxtools`, `reaver`, `bully`, `airodump-ng`, `wifite`, `bettercap`, `wireshark`, monitor mode, packet injection, MAC randomisation, AES-256-GCM, Web Crypto API, JWT, TOTP 2FA, RBAC, CSRF protection, rate limiting
+- **Linux & Networking**: Debian/Ubuntu, Kali Linux, Parrot OS, `ip link`, NetworkManager, `systemd` services, VPC subnetting, NAT, security groups, IAM, STUN/TURN, WebRTC
+- **Web & Backend**: React, Node.js, Express.js, Spring Boot, JSP, Servlets, JDBC, PHP, SSE, Tailwind CSS, REST APIs
+- **Databases**: PostgreSQL, PostGIS, MySQL, MongoDB, Redis, SQLite, Firebase, Oracle SQL, SQL*Plus
+- **Cloud & Tools**: AWS EC2, AWS VPC, Google Cloud Run, Cloudflare Pages, Docker, GitHub Actions, Git, GitHub, Tomcat, Apache/XAMPP, VirtualBox, VS Code, Arduino IDE
 
 ## Education
 

@@ -27,7 +27,14 @@ export const profile = {
 export const skills = [
   {
     category: "Programming",
-    items: ["Java", "Python", "C", "C++", "Rust", "Go", "JavaScript", "TypeScript", "SQL", "PL/SQL"],
+    items: ["Java", "Python", "C", "C++", "Go", "JavaScript", "TypeScript", "SQL", "PL/SQL"],
+  },
+  {
+    category: "Embedded & IoT",
+    items: [
+      "ESP32", "ESP32-C3", "RP2040", "Sub-GHz LoRa", "BLE",
+      "VL53L1X/L0X ToF", "ADXL345", "BME280", "Raspberry Pi 5", "I2C/SPI/UART",
+    ],
   },
   {
     category: "Security",
@@ -46,7 +53,7 @@ export const skills = [
   },
   {
     category: "Web & Backend",
-    items: ["React", "React 19", "Node.js", "Express.js", "Spring Boot", "JSP", "Servlets", "JDBC", "PHP", "SSE", "Tailwind CSS", "REST APIs"],
+    items: ["React", "Node.js", "Express.js", "Spring Boot", "JSP", "Servlets", "JDBC", "PHP", "SSE", "Tailwind CSS", "REST APIs"],
   },
   {
     category: "Databases",
@@ -63,6 +70,7 @@ export const projects = [
   {
     id: "restromart",
     title: "RestroMart",
+    year: "2026",
     subtitle: "Hyperlocal & Bulk B2B Culinary Procurement Network",
     stack: ["React 19", "TypeScript", "Express", "PostgreSQL", "Gemini AI", "WebSockets"],
     image: "/projects/restromart.webp",
@@ -93,10 +101,16 @@ export const projects = [
       "Engineered dual-mode RestroBot Voice + Trade Desk (9 languages) with confirmation-gated Postgres backup failover",
       "Secured auth with bcrypt (>= 12), HttpOnly refresh rotation, 409 session isolation, and SSE live updates",
     ],
+    roleHighlightOrder: {
+      general: [0, 1, 2],
+      fullstack: [0, 1, 2],
+      database: [1, 0, 2],
+    },
   },
   {
     id: "mangaudfoodhelp",
     title: "Mangaud-FoodHelp",
+    year: "2026",
     subtitle: "Real-Time Surplus Food Rescue & RBAC Trust Network",
     stack: ["React 19", "TypeScript", "Express", "Neon PostgreSQL", "Drizzle ORM", "Gemini Live"],
     image: "/projects/mangaudfoodhelp.webp",
@@ -117,10 +131,16 @@ export const projects = [
       "Implemented RFC 6238 TOTP 2FA, scrypt backup recovery codes, atomic stock locks, and SSE live batch sync",
       "Integrated 4-language Gemini Live WebSocket voice concierge, offline QR pass caching, and Neon/Drizzle storage",
     ],
+    roleHighlightOrder: {
+      fullstack: [0, 1, 2],
+      security: [1, 0, 2],
+      database: [2, 1, 0],
+    },
   },
   {
     id: "stratavex",
     title: "Stratavex",
+    year: "2026",
     subtitle: "Wireless Mine Strata Monitoring & Early Warning",
     stack: ["RP2040", "LoRa 865 MHz", "ADXL345", "VL53L0X", "Raspberry Pi 5", "PostGIS"],
     image: "/projects/stratavex.jpg",
@@ -144,10 +164,15 @@ export const projects = [
       "Set up a Raspberry Pi 5 gateway for local ML risk scoring and a 12 V siren relay, keeping 0% packet loss with SQLite store-and-forward",
       "Backed the dashboard with PostgreSQL/PostGIS enforcing DGMS 30 m spacing and 10 mm/m strain limits",
     ],
+    roleHighlightOrder: {
+      database: [4, 3, 2, 0, 1],
+      iot: [2, 3, 0, 1, 4],
+    },
   },
   {
     id: "kes-lms",
     title: "KES LMS",
+    year: "2025",
     subtitle: "College Learning Management System",
     stack: ["React 18", "TypeScript", "Express", "PostgreSQL", "Redis"],
     image: "/projects/kes-lms.jpg",
@@ -166,10 +191,16 @@ export const projects = [
       "Built admin, faculty, and student portals with role-based access control, real-time notifications, and offline PWA support",
       "Set up automated PostgreSQL backups, Redis caching, and 25 automated tests on Debian/Ubuntu bare metal",
     ],
+    roleHighlightOrder: {
+      general: [0, 1],
+      fullstack: [0, 1],
+      database: [1, 0],
+    },
   },
   {
     id: "samadhanpoint-web",
     title: "SamadhanPoint Web",
+    year: "2026",
     subtitle: "24-Ward Multilingual Civic Grievance & SLA Platform",
     stack: ["React 19", "TypeScript", "Express", "PostgreSQL", "Leaflet", "Gemini AI"],
     image: "/projects/samadhanpoint-web.webp",
@@ -190,10 +221,15 @@ export const projects = [
       "Integrated 4-language Live Voice WebSocket assistant, 50-word NLP refinement, and Leaflet/Nominatim ward mapping",
       "Hardened Express 4 gateway with JWT sessions, BCrypt, CSRF token guard, Helmet headers, and rate limiters",
     ],
+    roleHighlightOrder: {
+      security: [2, 0, 1],
+      fullstack: [0, 1, 2],
+    },
   },
   {
     id: "samadhanpoint-java",
     title: "SamadhanPoint 2.0 (Java)",
+    year: "2026",
     subtitle: "Spring Boot Civic Grievance Triage & SLA Command",
     stack: ["Java 21", "Spring Boot", "PostgreSQL", "SSE", "Groq AI", "Docker"],
     image: "/projects/samadhanpoint-java.svg",
@@ -217,10 +253,11 @@ export const projects = [
   {
     id: "mg-fi",
     title: "mg-fi",
-    subtitle: "Automated Wireless Security Auditing Suite",
+    year: "2025",
+    subtitle: "Authorized Wireless Security Auditing Suite",
     stack: ["Python", "Kali Linux", "aircrack-ng", "hashcat"],
     image: "/projects/mg-fi.jpg",
-    facts: "3-phase attack loop · 60s discovery scan",
+    facts: "3-phase audit loop · 60s discovery scan",
     link: "https://github.com/mangalam-gaud/mg-fi",
     featured: true,
     pipeline: [
@@ -230,17 +267,22 @@ export const projects = [
       "aircrack-ng / hashcat + NetworkManager Restore",
     ],
     description:
-      "Python wireless security auditing suite built on Kali Linux for authorised penetration testing, automating discovery, handshake capture, and offline key recovery from a single terminal interface. Automates monitor-mode setup and MAC randomisation via ip link, ranks nearby access points from 60-second airodump-ng CSV scans, executes a 3-phase audit loop (bully, reaver, handshake capture) with hashcat/aircrack-ng, and cleanly restores NetworkManager on exit.",
+      "Python wireless security auditing suite built on Kali Linux for authorized penetration testing, automating discovery, handshake capture, and offline key recovery from a single terminal interface. Automates monitor-mode setup and MAC randomisation via ip link, ranks nearby access points from 60-second airodump-ng CSV scans, executes a 3-phase audit loop (bully, reaver, handshake capture) with hashcat/aircrack-ng, and cleanly restores NetworkManager on exit.",
     highlights: [
-      "Wrote a 3-phase wireless audit loop (bully, reaver, handshake capture) in Python with live cracking progress",
-      "Parsed airodump-ng CSV output into a ranked target table after a 60-second scan",
-      "Added MAC randomisation via ip link, monitor-mode setup, and clean NetworkManager restore on exit",
+      "Built a 3-phase authorized wireless auditing loop (bully, reaver, handshake capture) in Python with live key-recovery progress",
+      "Parsed airodump-ng CSV output into a ranked target table after a 60-second discovery scan",
+      "Automated MAC randomisation via ip link, monitor-mode setup, and clean NetworkManager restore on exit",
     ],
+    roleHighlightOrder: {
+      security: [0, 1, 2],
+      iot: [2, 0, 1],
+    },
   },
   {
     id: "drishtipath",
     title: "Drishtipath",
-    subtitle: "Assistive Navigation for Divyangjan",
+    year: "2025 – 2026",
+    subtitle: "Assistive Navigation for Visually Impaired Users",
     stack: ["ESP32", "BLE", "LoRa SX127x", "VL53L1X", "nRF (V3)"],
     image: "/projects/drishtipath/drishtipath-v2.jpeg",
     localVideo: "/projects/drishtipath/drishtipath-v2.mp4",
@@ -254,7 +296,7 @@ export const projects = [
         label: "Version 1 — ESP32 BLE & Ultrasonic Wrist Wearable Prototype",
       },
     ],
-    facts: "First place, CIIE · Avishkar Cat. 5 finalist",
+    facts: "1st Place, CIIE · Avishkar 2025 Engineering & Technology Finalist",
     link: "https://github.com/mangalam-gaud/drishtipath",
     featured: true,
     pipeline: [
@@ -263,16 +305,21 @@ export const projects = [
       "V3: Compact Modular Wearable on nRF (In Progress)",
     ],
     description:
-      "Assistive spatial navigation platform for Divyangjan (persons with disabilities) designed to help users identify locations and navigate unfamiliar public spaces such as railway stations, campuses, and hospitals independently. Led from V1 (ESP32 BLE beacons, RSSI proximity estimation, wearable buzzer alerts) to V2 (ESP32-C3 Mini, LoRa SX127x RFM95 transceivers, VL53L1X time-of-flight distance sensing), with V3 in development on nRF. Won 1st Place at CIIE AI Innovation and reached the Avishkar 2025 Research Convention Finals.",
+      "Assistive spatial navigation platform for visually impaired users (Divyangjan) designed to help users identify locations and navigate unfamiliar public spaces such as railway stations, campuses, and hospitals independently. Led from V1 (ESP32 BLE beacons, RSSI proximity estimation, wearable buzzer alerts) to V2 (ESP32-C3 Mini, LoRa SX127x RFM95 transceivers, VL53L1X time-of-flight distance sensing), with V3 in development on nRF. Won 1st Place at CIIE AI Innovation and reached the Avishkar 2025 Research Convention Finals.",
     highlights: [
       "Won 1st Place at CIIE AI Innovation and reached Avishkar 2025 Finals (Engineering & Technology, Undergraduate)",
       "Built V1 on ESP32 using BLE beacons, RSSI proximity estimation, and wearable buzzer alerts for railway coach detection",
       "Upgraded V2 to LoRa SX127x (RFM95) links with ESP32-C3 Mini and VL53L1X time-of-flight distance sensing; V3 in progress on nRF",
     ],
+    roleHighlightOrder: {
+      general: [0, 2, 1],
+      iot: [2, 1, 0],
+    },
   },
   {
     id: "datatransfer",
     title: "Mangaud Data Transfer",
+    year: "2026",
     subtitle: "Air-Gapped Optical Transfer Protocol",
     stack: ["React 19", "TypeScript", "AES-256-GCM", "QR streaming"],
     image: "/projects/datatransfer.jpg",
@@ -292,10 +339,14 @@ export const projects = [
       "Built 100% client-side AES-256-GCM encryption with per-transfer keys and CRC32 checks — nothing leaves browser memory",
       "Added chunked, compressed QR streaming with a pre-rendered frame cache for steady optical transfer speed",
     ],
+    roleHighlightOrder: {
+      security: [0, 1],
+    },
   },
   {
     id: "support-system",
     title: "Mangaud Support System",
+    year: "2025",
     subtitle: "Student Support Ticket Platform",
     stack: ["MongoDB", "Express", "React", "Node.js"],
     image: "/projects/support-system.jpg",
@@ -311,14 +362,15 @@ export const projects = [
     description:
       "MERN-stack student support-desk platform enabling students to raise tickets with image attachments (up to 3 MB) and staff to resolve them through role-based Worker and Admin portals with completion proof. Hardened with JWT authentication, RBAC, bcrypt password hashing, CSRF checks, Helmet headers, rate limiting, and 15-minute idle logout, plus a Groq/Llama 3.3 assistant with an offline FAQ fallback.",
     highlights: [
-      "JWT auth, RBAC, bcrypt hashing, CSRF checks, Helmet headers, rate limiting and 15-minute idle logout",
-      "AI chatbot (Groq / Llama 3.3) with an offline FAQ fallback and persistent conversation history",
-      "Attachment uploads up to 3 MB with worker completion proof",
+      "Engineered 3-role support portals (Student, Worker, Admin) with JWT, RBAC, bcrypt, CSRF, Helmet, rate limiting, and 15-min idle logout",
+      "Integrated Groq/Llama 3.3 AI triage assistant with offline FAQ fallback and persistent MongoDB conversation history",
+      "Built 3 MB image attachment uploads and worker completion-proof workflows for verifiable ticket resolution",
     ],
   },
   {
     id: "mangaud-chatting",
     title: "MANGAUD Chat",
+    year: "2025",
     subtitle: "Encrypted Peer-to-Peer Messenger",
     stack: ["JavaScript", "WebRTC", "PeerJS", "Web Crypto"],
     image: "/projects/mangaud-chatting.jpg",
@@ -335,14 +387,15 @@ export const projects = [
     description:
       "Browser-based encrypted peer-to-peer messenger built with WebRTC (PeerJS) and the browser Web Crypto API for private, ephemeral rooms with zero server-side persistence. Every message is encrypted end-to-end with AES-256-GCM and a per-message random IV over direct STUN/TURN-traversed data channels, keeping zero localStorage, IndexedDB, or cookie history so closing the tab permanently clears the session.",
     highlights: [
-      "Direct WebRTC data channels via PeerJS with STUN/TURN NAT traversal",
-      "Per-message random IVs; no localStorage, IndexedDB or cookies — closing the tab destroys history",
-      "Host controls for a live user list, IP blocking and host transfer; installable as a PWA",
+      "Established direct P2P WebRTC data channels via PeerJS with STUN/TURN NAT traversal for serverless messaging",
+      "Implemented client-side AES-256-GCM encryption with per-message random IVs and zero browser storage, wiping history on tab close",
+      "Built host moderation controls (live roster, IP blocking, host transfer) packaged as an installable zero-persistence PWA",
     ],
   },
   {
     id: "collegehub",
     title: "Mangaud CollegeHub",
+    year: "2025",
     subtitle: "College Management System",
     stack: ["Java", "JSP", "Servlets", "JDBC", "MySQL", "Tomcat"],
     image: "/projects/collegehub.jpg",
@@ -358,14 +411,15 @@ export const projects = [
     description:
       "Multi-role college management application with modules covering academics, attendance, marks, fees, library, hostel, transport, leave, messaging and grievances.",
     highlights: [
-      "JDBC-based database access with prepared statements and role-based access",
-      "Session protections, CSRF checks and login rate limiting",
-      "Windows launch workflow: database prep, WAR build/deploy to Tomcat, health check",
+      "Built a 10-module college ERP using Java, JSP, Servlets, and prepared-statement JDBC queries against MySQL",
+      "Hardened multi-role authentication with session protections, CSRF validation, and login rate limiting",
+      "Automated Windows WAR build, Apache Tomcat deployment, database initialization, and health-check scripts",
     ],
   },
   {
     id: "banking-console",
     title: "Mangaud Banking Console",
+    year: "2025",
     subtitle: "Full-Stack Banking Demonstration",
     stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
     image: "/projects/banking-console.jpg",
@@ -381,14 +435,15 @@ export const projects = [
     description:
       "Full-stack banking demonstration with role-specific dashboards and workflows for accounts, cards, loans, deposits, payments and notifications.",
     highlights: [
-      "JWT-based authentication, permission checks and request validation",
-      "Audit logging and automated test/build workflows",
-      "Portfolio demonstration only — not a production banking system",
+      "Engineered 6-domain React/TypeScript banking dashboards backed by Express, MongoDB, and JWT RBAC",
+      "Implemented server-side request validation, immutable audit logging, and automated test/build workflows",
+      "Designed end-to-end simulated workflows for accounts, cards, loans, deposits, and payments as a portfolio demo",
     ],
   },
   {
     id: "smart-influencing",
     title: "Smart-Influencing",
+    year: "2025",
     subtitle: "Brand & Creator Marketplace · AWS VPC Architecture",
     stack: ["PHP", "MySQL", "JavaScript", "AWS EC2", "VPC", "IAM"],
     image: "/projects/smart-influencing.jpg",
@@ -411,6 +466,7 @@ export const projects = [
   {
     id: "keshavi",
     title: "Keshavi Tutorial Website",
+    year: "2024",
     subtitle: "Tutorial Class Website",
     stack: ["HTML", "CSS", "JavaScript"],
     image: "/projects/keshavi.jpg",
@@ -424,11 +480,15 @@ export const projects = [
     ],
     description:
       "Tutorial-class website built and deployed as a college community-engagement project.",
-    highlights: ["Lightweight front end", "Clear navigation using core web technologies"],
+    highlights: [
+      "Built and deployed a responsive multi-page tutorial class website using semantic HTML5, CSS3, and vanilla JavaScript",
+      "Streamlined course discovery and student navigation on Netlify for a college community-engagement initiative",
+    ],
   },
   {
     id: "age-calculator",
     title: "Age Calculator",
+    year: "2024",
     subtitle: "Age & Milestone Calculator",
     stack: ["HTML", "CSS", "JavaScript", "GSAP"],
     image: "/projects/age-calculator.jpg",
@@ -444,9 +504,9 @@ export const projects = [
     description:
       "Static age calculator that reports exact age down to the second, plus life statistics, planetary ages, milestone cards and a countdown to the next birthday.",
     highlights: [
-      "Live age breakdown with next-birthday countdown, life-progress ring and solar-system ages",
-      "Shareable age-card image generated in-canvas with theme and message options",
-      "Accessibility-first vanilla build: skip link, live regions, keyboard shortcuts and multi-language speech output",
+      "Built a real-time age and milestone calculator in vanilla JS and GSAP with planetary ages and birthday countdowns",
+      "Implemented HTML5 Canvas export for customizable, shareable milestone cards with theme and message presets",
+      "Engineered WCAG-aligned accessibility with skip links, ARIA live regions, keyboard shortcuts, and multi-language Web Speech API",
     ],
   },
 ];
@@ -470,14 +530,14 @@ export const experience = [
     org: "Coal Crushers — Smart India Hackathon 2026",
     period: "2026 – Present",
     description:
-      "Lead team Coal Crushers for Smart India Hackathon 2026 (SIH26025), building Stratavex: an underground mine strata monitoring platform using Sub-GHz LoRa sensors and local ML risk scoring. Shortlisted in the SPOC round; idea submitted and awaiting results.",
+      "Lead team Coal Crushers for Smart India Hackathon 2026 (SIH26025), architecting Stratavex: an underground mine strata monitoring platform using RP2040, Sub-GHz LoRa sensors, and local Raspberry Pi 5 ML risk scoring; shortlisted in the SPOC round.",
   },
   {
     role: "Technical & Academic Tutor",
     org: "Keshavi Tutorial",
     period: "2024 – Present",
     description:
-      "Teach SSC Mathematics, Science, and FYJC/SYJC Information Technology; help students debug code, understand SQL/databases, and build problem-solving habits.",
+      "Teach SSC Mathematics, Science, and FYJC/SYJC Information Technology; mentor students in debugging, SQL/database design, and algorithmic problem-solving.",
   },
   {
     role: "Microsoft Student Ambassador (Registered Member)",
@@ -498,7 +558,7 @@ export const experience = [
     org: "IndiaNext Hackathon",
     period: "2026 – 2027",
     description:
-      "Handled event logistics, participant registration, and mentor coordination during the national-level hackathon at K.E.S. Shroff College.",
+      "Coordinated event logistics, participant registration, and mentor scheduling for the national-level hackathon at K.E.S. Shroff College.",
   },
   {
     role: "Event Volunteer",
@@ -563,7 +623,7 @@ export const participation = [
   },
   {
     event: "Smart India Hackathon 2026",
-    outcome: "Shortlisted — SPOC round · Idea submitted (awaiting results)",
+    outcome: "Shortlisted — SPOC round · Idea submitted",
     note: "SIH26025",
   },
   {
@@ -594,10 +654,10 @@ export const participation = [
 ];
 
 export const awards = [
+  "1st Place — CIIE AI Innovation and Sprints (Drishtipath Assistive Navigation)",
   "3rd Place (Solo) — CIIE Hackathon (Mangaud-FoodHelp, Dec 2026)",
-  "1st Place — CIIE AI Innovation and Sprints (Drishtipath Assistive Vision)",
   "Finalist — Avishkar 2025 Research Convention, Engineering & Technology (Drishtipath)",
-  "Shortlisted (SPOC Round · Idea Submitted, Awaiting Results) — Smart India Hackathon 2026 SIH26025 (Stratavex)",
+  "Shortlisted (SPOC Round) — Smart India Hackathon 2026 SIH26025 (Stratavex)",
   "Selected Builder (Top 50 in Mumbai · 250+ Points) — GrowthX × AWS OffCampus Mumbai (Dec 2026)",
   "Participant — Student Research Conference 2025",
 ];
@@ -610,15 +670,15 @@ export const certifications = [
     status: "completed",
   },
   { name: "Arduino Programming", issuer: "K.E.S. Shroff College", status: "completed" },
-  { name: "Project Management (Elite · 69%)", issuer: "NPTEL · IIT Roorkee", status: "completed" },
-  { name: "DevOps Essentials (23 hrs)", issuer: "L&T EduTech", status: "completed" },
+  { name: "Project Management (Elite)", issuer: "NPTEL · IIT Roorkee", status: "completed" },
+  { name: "DevOps Essentials", issuer: "L&T EduTech", status: "completed" },
   {
-    name: "Security Analyst Certificate Program",
+    name: "Security Analyst",
     issuer: "Reliance Foundation Skilling Academy",
     status: "completed",
   },
-  { name: "Google Cloud & Skills Labs (ADK, Go Cloud Run, Ops Agent — 100%)", issuer: "Google Cloud", status: "completed" },
-  { name: "AWS Builder Center (Student Builder)", issuer: "Amazon Web Services", status: "completed" },
+  { name: "Google Cloud Skills Labs (ADK, Go Cloud Run, Ops Agent)", issuer: "Google Cloud", status: "completed" },
+  { name: "AWS Builder Center (Student Builder)", issuer: "Amazon Web Services", status: "completed", showInResume: false },
   { name: "Ethical Hacker", issuer: "Cisco Networking Academy", status: "completed" },
   { name: "Blockchain Programming", issuer: "K.E.S. Shroff College", status: "pursuing" },
   { name: "Generative AI", issuer: "K.E.S. Shroff College", status: "pursuing" },

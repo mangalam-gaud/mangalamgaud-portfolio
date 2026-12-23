@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
 import {
   Mail,
   Phone,
@@ -145,13 +146,13 @@ export default function Contact() {
   })();
 
   const downloadPdf = async () => {
-    trackResumeDownload("pdf", "general", "contact_photo");
+    trackResumeDownload("pdf", "general", "contact_text");
     setDownloading(true);
     setPdfError(null);
     try {
       const { buildAtsResumePdf } = await import("@/lib/atsResume.js");
-      const pdf = await buildAtsResumePdf("general");
-      pdf.save("Mangalam-Gaud-Resume-GENERAL-Photo.pdf");
+      const pdf = await buildAtsResumePdf("general", false);
+      pdf.save("Mangalam-Gaud-Resume-GENERAL.pdf");
     } catch (err) {
       console.error("PDF download failed", err);
       setPdfError("Unable to generate PDF right now. Please try again or visit the Résumé page.");
@@ -308,11 +309,20 @@ export default function Contact() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-display text-base font-extrabold text-[#16121c] break-all">
-                      Mangalam-Gaud-Resume-GENERAL-Photo.pdf
+                      Mangalam-Gaud-Resume-GENERAL.pdf
                     </h3>
                     <p className="font-mono text-xs text-[#4f4759]">
-                      ATS-Ready 1-Page PDF · {certifications.filter((c) => c.showInResume !== false).length} Technical Certifications
+                      ATS-Strict 1-Page PDF ·{" "}
+                      {certifications.filter((c) => c.showInResume !== false && c.status !== "pursuing").length}{" "}
+                      Completed Certifications
                     </p>
+                    <Link
+                      to="/resume"
+                      className="mt-1 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#2958d4] hover:underline"
+                    >
+                      <span>Customize track or photo on /resume</span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
 

@@ -1,5 +1,6 @@
 import { access, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { inflateSync } from "node:zlib";
 import { createServer } from "vite";
 
 const assertExists = async (path) => {
@@ -9,7 +10,9 @@ const assertExists = async (path) => {
 const server = await createServer({ server: { middlewareMode: true }, appType: "custom" });
 const { projects, siteUrl } = await server.ssrLoadModule("/src/data.js");
 const { prerenderPaths } = await server.ssrLoadModule("/src/lib/meta.js");
-const { buildAtsResumePdf, ROLE_PROJECT_IDS } = await server.ssrLoadModule("/src/lib/atsResume.js");
+const { buildAtsResumePdf, buildResumeViewModel, ROLE_PROJECT_IDS } = await server.ssrLoadModule(
+  "/src/lib/atsResume.js"
+);
 await server.close();
 
 // 1. Verify all project images, videos, and gallery files exist in public/
@@ -49,16 +52,93 @@ await assertExists("dist/robots.txt");
 await assertExists("dist/sitemap.xml");
 await assertExists("dist/googled91033921b1bb8ef.html");
 
-// 3. Verify all 5 ATS PDF resume tracks fit strictly on 1 page
+// 3. Verify all 10 ATS PDF resume variants (5 tracks x photo false/true)
+function inspectPdfStreams(pdfBuffer) {
+  const raw = Buffer.from(pdfBuffer).toString("latin1");
+  const uris = [...raw.matchAll(/\/URI\s*\(([^)]+)\)/g)].map((m) => m[1]);
+  const streamMatches = raw.match(/stream\r?\n([\s\S]*?)\r?\nendstream/g) || [];
+  let minX = Infinity;
+  let maxBaselineY = -Infinity;
+  const textChunks = [];
+
+  for (const st of streamMatches) {
+    const inner = st.replace(/^stream\r?\n/, "").replace(/\r?\nendstream$/, "");
+    let decoded = inner;
+    try {
+      decoded = inflateSync(Buffer.from(inner, "latin1")).toString("latin1");
+    } catch {
+      // Uncompressed or image stream; keep raw
+    }
+    if (/BT[\s\S]*ET/.test(decoded)) {
+      textChunks.push(decoded);
+      for (const td of decoded.matchAll(/([\d.-]+)\s+([\d.-]+)\s+Td/g)) {
+        const x = parseFloat(td[1]);
+        const y = 841.89 - parseFloat(td[2]);
+        if (x < minX) minX = x;
+        if (y > maxBaselineY) maxBaselineY = y;
+      }
+    }
+  }
+
+  return { uris, minX, maxBaselineY, textStream: textChunks.join("\n") };
+}
+
 const tracks = Object.keys(ROLE_PROJECT_IDS);
+let pdfChecks = 0;
+
 for (const track of tracks) {
-  const doc = await buildAtsResumePdf(track, false);
-  const pages = doc.getNumberOfPages();
-  if (pages !== 1) {
-    throw new Error(`ATS PDF track "${track}" spilled onto ${pages} pages (expected 1)`);
+  for (const includePhoto of [false, true]) {
+    const label = `${track} (photo=${includePhoto})`;
+    const vm = buildResumeViewModel(track, includePhoto);
+    const doc = await buildAtsResumePdf(track, includePhoto);
+    const pages = doc.getNumberOfPages();
+    if (pages !== 1) {
+      throw new Error(`ATS PDF ${label} spilled onto ${pages} pages (expected 1)`);
+    }
+
+    const buf = doc.output("arraybuffer");
+    const sizeLimit = includePhoto ? 100 * 1024 : 25 * 1024;
+    if (buf.byteLength >= sizeLimit) {
+      throw new Error(
+        `ATS PDF ${label} exceeded size budget: ${buf.byteLength} bytes (limit ${sizeLimit})`
+      );
+    }
+
+    const { uris, minX, maxBaselineY, textStream } = inspectPdfStreams(buf);
+    if (!Number.isFinite(maxBaselineY) || maxBaselineY > 770) {
+      throw new Error(
+        `ATS PDF ${label} maxBaselineY=${maxBaselineY.toFixed(2)}pt exceeds 770pt`
+      );
+    }
+    if (!Number.isFinite(minX) || minX < 40) {
+      throw new Error(`ATS PDF ${label} minX=${minX.toFixed(2)}pt violates 40pt left margin`);
+    }
+    if (/\b(NaN|undefined)\b/.test(textStream)) {
+      throw new Error(`ATS PDF ${label} contains NaN or undefined in text stream`);
+    }
+    if (!textStream.includes("[GitHub]")) {
+      throw new Error(`ATS PDF ${label} missing visible [GitHub] link text`);
+    }
+
+    const expectedUris = [
+      vm.header.links.email.url,
+      vm.header.links.phone.url,
+      vm.header.links.portfolio.url,
+      vm.header.links.github.url,
+      vm.header.links.linkedin.url,
+      ...vm.projects.map((p) => p.githubUrl),
+      ...vm.projects.filter((p) => p.liveUrl).map((p) => p.liveUrl),
+    ];
+    for (const url of expectedUris) {
+      if (!uris.includes(url)) {
+        throw new Error(`ATS PDF ${label} missing /URI annotation for ${url}`);
+      }
+    }
+
+    pdfChecks++;
   }
 }
 
 console.log(
-  `verify-build: OK (${assetChecks} public assets verified, ${prerenderPaths.length} prerendered routes + SEO files verified, ${tracks.length} 1-page ATS PDF tracks verified)`
+  `verify-build: OK (${assetChecks} public assets verified, ${prerenderPaths.length} prerendered routes + SEO files verified, ${pdfChecks} 1-page ATS PDF variants verified)`
 );

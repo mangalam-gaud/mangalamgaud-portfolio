@@ -13,8 +13,25 @@ import {
   ExternalLink,
   UserCheck,
   Database,
+  Copy,
+  Check,
 } from "lucide-react";
-import { buildAtsResumePdf, ROLE_METADATA } from "@/lib/atsResume.js";
+import {
+  profile,
+  skills,
+  projects,
+  education,
+  awards,
+  certifications,
+} from "@/data.js";
+import {
+  buildAtsResumePdf,
+  getResumeExperience,
+  ROLE_METADATA,
+  ROLE_PROJECT_IDS,
+  ROLE_SKILL_ORDER,
+  ROLE_SUMMARIES,
+} from "@/lib/atsResume.js";
 import { playClick, playPulse } from "@/lib/sound.js";
 import { trackEvent, trackResumeDownload } from "@/lib/analytics.js";
 
@@ -26,14 +43,94 @@ const ROLE_ICONS = {
   database: Database,
 };
 
-export function ResumeDownloadModal({ open, onClose }) {
-  const [selectedRole, setSelectedRole] = useState("general");
-  const [includePhoto, setIncludePhoto] = useState(false);
+function buildAtsPlainText(roleFocus) {
+  const selectedProjectIds = ROLE_PROJECT_IDS[roleFocus] || ROLE_PROJECT_IDS.general;
+  const tailoredProjects = selectedProjectIds
+    .map((id) => projects.find((p) => p.id === id))
+    .filter(Boolean);
+  const orderedSkillCategories = ROLE_SKILL_ORDER[roleFocus] || ROLE_SKILL_ORDER.general;
+  const orderedSkills = orderedSkillCategories
+    .map((cat) => skills.find((s) => s.category === cat))
+    .filter(Boolean);
+  const resumeCertifications = certifications.filter(
+    (c) => c.showInResume !== false && c.status !== "pursuing"
+  );
+  const resumeExperience = getResumeExperience();
+
+  return [
+    profile.name,
+    profile.title,
+    `${profile.location} | ${profile.phone} | ${profile.email}`,
+    `https://mangalamgaud.pages.dev | ${profile.github} | ${profile.linkedin}`,
+    "",
+    "SUMMARY",
+    ROLE_SUMMARIES[roleFocus] || profile.resumeSummary,
+    "",
+    "EDUCATION",
+    ...education.slice(0, 1).map((ed) => {
+      const line = `${ed.degree} · ${ed.org} (${ed.period})`;
+      if (!ed.semesters) return `${line}\n${ed.details}`;
+      const sems = ed.semesters.map((s) => `${s.label}: ${s.sgpa.toFixed(2)}`).join(" | ");
+      return `${line}\n${sems}`;
+    }),
+    "",
+    "TECHNICAL SKILLS",
+    ...orderedSkills.map((g) => `${g.category}: ${g.items.join(", ")}`),
+    "",
+    "PROJECTS",
+    ...tailoredProjects.slice(0, 3).flatMap((p) => {
+      const projectUrl = p.demo || p.link;
+      return [
+        `${p.title} · ${p.subtitle} (${p.facts})${projectUrl ? ` | ${projectUrl}` : ""}`,
+        `Stack: ${p.stack.join(", ")}`,
+        ...p.highlights.slice(0, 2).map((h) => `- ${h}`),
+        "",
+      ];
+    }),
+    "EXPERIENCE",
+    ...resumeExperience.map((e) => `${e.role} | ${e.org} (${e.period})\n- ${e.description}`),
+    "",
+    "HONORS & AWARDS",
+    ...awards.map((a) => `- ${a}`),
+    "",
+    "CERTIFICATIONS",
+    ...resumeCertifications.map((c) => `- ${c.name} · ${c.issuer}`),
+  ].join("\n");
+}
+
+export function ResumeDownloadModal({
+  open,
+  onClose,
+  initialRole = "general",
+  initialPhoto = false,
+  hideWebLink = false,
+}) {
+  const [selectedRole, setSelectedRole] = useState(initialRole);
+  const [includePhoto, setIncludePhoto] = useState(initialPhoto);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState(null);
+  const [copiedText, setCopiedText] = useState(false);
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    if (open) {
+      setSelectedRole(initialRole || "general");
+      setIncludePhoto(Boolean(initialPhoto));
+      setDownloadError(null);
+      setCopiedText(false);
+    }
+  }, [open, initialRole, initialPhoto]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -102,6 +199,40 @@ export function ResumeDownloadModal({ open, onClose }) {
     }
   };
 
+  const handleCopyText = async () => {
+    playClick();
+    setDownloadError(null);
+    const plain = buildAtsPlainText(selectedRole);
+    try {
+      await navigator.clipboard.writeText(plain);
+      trackResumeDownload("txt_copy", selectedRole, "modal_copy");
+      setCopiedText(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => {
+        setCopiedText(false);
+        copyTimerRef.current = null;
+      }, 2200);
+    } catch {
+      setDownloadError("Clipboard permission denied. Use Download .TXT instead.");
+    }
+  };
+
+  const handleDownloadTxt = () => {
+    playClick();
+    setDownloadError(null);
+    const plain = buildAtsPlainText(selectedRole);
+    const blob = new Blob([plain], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Mangalam-Gaud-Resume-${selectedRole.toUpperCase()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    trackResumeDownload("txt", selectedRole, "modal_txt");
+  };
+
   return (
     <div
       role="dialog"
@@ -150,7 +281,7 @@ export function ResumeDownloadModal({ open, onClose }) {
           <label
             id="role-focus-label"
             htmlFor="role-focus-general"
-            className="block font-mono text-[11px] uppercase tracking-wider text-[#121210] font-bold"
+            className="block font-mono text-[11px] uppercase tracking-wider text-[#16121c] font-bold"
           >
             1. Select Role Focus
           </label>
@@ -200,11 +331,11 @@ export function ResumeDownloadModal({ open, onClose }) {
         </div>
 
         {/* 2. Format Compliance Option */}
-        <div className="mt-6 border-t border-[#d5d0c5] pt-5">
+        <div className="mt-6 border-t border-[#16121c]/15 pt-5">
           <label
             id="format-mode-label"
             htmlFor="format-mode-text"
-            className="block font-mono text-[11px] uppercase tracking-wider text-[#121210] font-bold"
+            className="block font-mono text-[11px] uppercase tracking-wider text-[#16121c] font-bold"
           >
             2. Format &amp; Compliance Mode
           </label>
@@ -269,35 +400,62 @@ export function ResumeDownloadModal({ open, onClose }) {
         {downloadError && (
           <p
             role="alert"
-            className="mt-5 rounded-[4px] border border-[#ff3d00] bg-[#ff3d00]/10 px-3.5 py-2.5 font-mono text-xs font-bold text-[#ff3d00]"
+            className="mt-5 rounded-xl border-2 border-[#16121c] bg-[#ff6fb1]/35 px-3.5 py-2.5 font-sans text-xs font-bold text-[#16121c]"
           >
             {downloadError}
           </p>
         )}
 
         {/* 3. Action Buttons */}
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t-2 border-[#16121c] pt-5">
-          <Link
-            to="/resume"
-            onClick={() => {
-              trackEvent("resume_web_printable_click", { role: selectedRole, context: "resume_modal" });
-              onClose();
-            }}
-            className="flex min-h-11 items-center gap-1.5 font-mono text-xs font-medium text-[#2958d4] transition-colors hover:underline"
-          >
-            <span>Or read web-printable résumé</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
+        <div className="mt-8 flex flex-col gap-3 border-t-2 border-[#16121c] pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopyText}
+                className="gx-pill-secondary inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 text-xs"
+              >
+                {copiedText ? <Check className="h-3.5 w-3.5 text-[#2958d4]" /> : <Copy className="h-3.5 w-3.5" />}
+                <span>{copiedText ? "Copied ATS Text!" : "Copy ATS Text"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadTxt}
+                className="gx-pill-secondary inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 text-xs"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                <span>Download .TXT</span>
+              </button>
+            </div>
 
-          <button
-            type="button"
-            onClick={handleDownload}
-            disabled={downloading}
-            className="gx-pill-btn flex min-h-[44px] items-center justify-center gap-2 px-6 py-2.5 text-xs uppercase tracking-wider disabled:opacity-50"
-          >
-            <Download className="h-4 w-4" />
-            <span>{downloading ? "Compiling PDF..." : `Download ${selectedRole.toUpperCase()} Résumé (PDF)`}</span>
-          </button>
+            <button
+              type="button"
+              onClick={handleDownload}
+              disabled={downloading}
+              className="gx-pill-btn flex min-h-[44px] items-center justify-center gap-2 px-6 py-2.5 text-xs uppercase tracking-wider disabled:opacity-50"
+            >
+              <Download className="h-4 w-4" />
+              <span>{downloading ? "Compiling PDF..." : `Download ${selectedRole.toUpperCase()} (PDF)`}</span>
+            </button>
+          </div>
+
+          {!hideWebLink && (
+            <Link
+              to={`/resume?role=${encodeURIComponent(selectedRole)}&photo=${includePhoto ? "1" : "0"}`}
+              onClick={() => {
+                trackEvent("resume_web_printable_click", {
+                  role: selectedRole,
+                  include_photo: includePhoto,
+                  context: "resume_modal",
+                });
+                onClose();
+              }}
+              className="flex min-h-10 items-center gap-1.5 self-start font-mono text-xs font-medium text-[#2958d4] transition-colors hover:underline"
+            >
+              <span>Or read web-printable résumé</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
       </div>
     </div>

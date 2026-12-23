@@ -71,11 +71,22 @@
     outline-offset: 2px;
   }
 
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
   @media print {
     html,
     body {
       background: #ffffff !important;
       color: #000000 !important;
+    }
+
+    html[data-ui="lab"][data-lab-grid="on"] body::before,
+    body::before {
+      display: none !important;
+      content: none !important;
     }
   }
 }
@@ -586,131 +597,155 @@ html[data-ui="lab"] .lab-workbench .border-\[\#121210\] {
   border-color: var(--lab-border) !important;
 }
 
-/* Lab Mode Global Route Bridge (applies Lab theme & customizer to all subpages) */
-html[data-ui="lab"] main .bg-\[\#2958d4\] {
-  background-color: var(--lab-card-2) !important;
-  color: var(--lab-ink) !important;
-  border-color: var(--lab-border) !important;
-}
+/* Lab Mode Global Route Bridge (applies Lab theme & customizer to all subpages on screen only) */
+@media screen {
+  html[data-ui="lab"] main .bg-\[\#2958d4\] {
+    background-color: var(--lab-card-2) !important;
+    color: var(--lab-ink) !important;
+    border-color: var(--lab-border) !important;
+  }
 
-html[data-ui="lab"] main .bg-\[\#2958d4\] .text-\[\#fff4c1\] {
-  color: var(--lab-ink) !important;
-}
+  html[data-ui="lab"] main .bg-\[\#2958d4\] .text-\[\#fff4c1\] {
+    color: var(--lab-ink) !important;
+  }
 
-html[data-ui="lab"] main .bg-\[\#2958d4\] .text-\[\#dbeafe\],
-html[data-ui="lab"] main .bg-\[\#2958d4\] .text-\[\#eef2ff\],
-html[data-ui="lab"] main .bg-\[\#2958d4\] .text-\[\#dce4ff\] {
-  color: var(--lab-muted) !important;
-}
+  html[data-ui="lab"] main .bg-\[\#2958d4\] .text-\[\#dbeafe\],
+  html[data-ui="lab"] main .bg-\[\#2958d4\] .text-\[\#eef2ff\],
+  html[data-ui="lab"] main .bg-\[\#2958d4\] .text-\[\#dce4ff\] {
+    color: var(--lab-muted) !important;
+  }
 
-html[data-ui="lab"] main .bg-\[\#fff4c1\] {
-  background-color: transparent !important;
-}
+  html[data-ui="lab"] main .bg-\[\#fff4c1\] {
+    background-color: transparent !important;
+  }
 
-html[data-ui="lab"] main .bg-\[\#f9eecf\],
-html[data-ui="lab"] main .bg-\[\#fffcf0\],
-html[data-ui="lab"] main .bg-white {
-  background-color: var(--lab-card) !important;
-  color: var(--lab-ink) !important;
-}
+  html[data-ui="lab"] main .bg-\[\#f9eecf\],
+  html[data-ui="lab"] main .bg-\[\#fffcf0\],
+  html[data-ui="lab"] main .bg-white:not(.resume-paper) {
+    background-color: var(--lab-card) !important;
+    color: var(--lab-ink) !important;
+  }
 
-html[data-ui="lab"] main .gx-card,
-html[data-ui="lab"] main .gx-card-lg {
-  background-color: var(--lab-card) !important;
-  color: var(--lab-ink) !important;
-  border: 1.5px solid var(--lab-border) !important;
-  border-radius: 8px !important;
-  box-shadow: none !important;
-}
+  html[data-ui="lab"] main .gx-card:not(.resume-paper),
+  html[data-ui="lab"] main .gx-card-lg:not(.resume-paper) {
+    background-color: var(--lab-card) !important;
+    color: var(--lab-ink) !important;
+    border: 1.5px solid var(--lab-border) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
 
-html[data-ui="lab"] main .gx-card-hover:hover,
-html[data-ui="lab"] main .gx-card:hover {
-  border-color: var(--lab-accent, #c83200) !important;
-  transform: translateY(-2px);
-}
+  html[data-ui="lab"] main .gx-card-hover:hover,
+  html[data-ui="lab"] main .gx-card:not(.resume-paper):hover {
+    border-color: var(--lab-accent, #c83200) !important;
+    transform: translateY(-2px);
+  }
 
-html[data-ui="lab"] main .gx-pill-btn {
-  background-color: var(--lab-accent, #c83200) !important;
-  color: #ffffff !important;
-  border: 1.5px solid var(--lab-ink) !important;
-  border-radius: 6px !important;
-  box-shadow: 0 2px 0 var(--lab-ink) !important;
-}
+  html[data-ui="lab"] main .gx-pill-btn {
+    background-color: var(--lab-accent, #c83200) !important;
+    color: #ffffff !important;
+    border: 1.5px solid var(--lab-ink) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 2px 0 var(--lab-ink) !important;
+  }
 
-html[data-ui="lab"] main .gx-pill-secondary {
-  background-color: var(--lab-card-2) !important;
-  color: var(--lab-ink) !important;
-  border: 1.5px solid var(--lab-border) !important;
-  border-radius: 6px !important;
-  box-shadow: none !important;
-}
+  html[data-ui="lab"] main .gx-pill-secondary {
+    background-color: var(--lab-card-2) !important;
+    color: var(--lab-ink) !important;
+    border: 1.5px solid var(--lab-border) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
 
-html[data-ui="lab"] main .gx-pill-secondary:hover {
-  border-color: var(--lab-accent, #c83200) !important;
-}
+  html[data-ui="lab"] main .gx-pill-secondary:hover {
+    border-color: var(--lab-accent, #c83200) !important;
+  }
 
-html[data-ui="lab"] main .gx-tag {
-  background-color: var(--lab-card-2) !important;
-  color: var(--lab-accent, #c83200) !important;
-  border: 1px solid var(--lab-border) !important;
-  border-radius: 4px !important;
-  box-shadow: none !important;
-}
+  html[data-ui="lab"] main .gx-tag {
+    background-color: var(--lab-card-2) !important;
+    color: var(--lab-accent, #c83200) !important;
+    border: 1px solid var(--lab-border) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+  }
 
-html[data-ui="lab"] main .text-\[\#16121c\] {
-  color: var(--lab-ink) !important;
-}
+  html[data-ui="lab"] main .text-\[\#16121c\] {
+    color: var(--lab-ink) !important;
+  }
 
-html[data-ui="lab"] main .text-\[\#4f4759\] {
-  color: var(--lab-muted) !important;
-}
+  html[data-ui="lab"] main .text-\[\#4f4759\] {
+    color: var(--lab-muted) !important;
+  }
 
-html[data-ui="lab"] main .text-\[\#2958d4\] {
-  color: var(--lab-accent, #c83200) !important;
-}
+  html[data-ui="lab"] main .text-\[\#2958d4\] {
+    color: var(--lab-accent, #c83200) !important;
+  }
 
-html[data-ui="lab"] main .border-\[\#16121c\] {
-  border-color: var(--lab-border) !important;
-}
+  html[data-ui="lab"] main .border-\[\#16121c\] {
+    border-color: var(--lab-border) !important;
+  }
 
-html[data-ui="lab"] main .bg-\[\#ffe24d\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl),
-html[data-ui="lab"] main .bg-\[\#3ed598\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl),
-html[data-ui="lab"] main .bg-\[\#ffe24d\].text-\[\#16121c\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl),
-html[data-ui="lab"] main .bg-\[\#3ed598\].text-\[\#16121c\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl) {
-  background-color: var(--lab-accent, #c83200) !important;
-  color: #ffffff !important;
-  border-color: var(--lab-ink) !important;
-}
+  html[data-ui="lab"] main .bg-\[\#ffe24d\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl),
+  html[data-ui="lab"] main .bg-\[\#3ed598\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl),
+  html[data-ui="lab"] main .bg-\[\#ffe24d\].text-\[\#16121c\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl),
+  html[data-ui="lab"] main .bg-\[\#3ed598\].text-\[\#16121c\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl) {
+    background-color: var(--lab-accent, #c83200) !important;
+    color: #ffffff !important;
+    border-color: var(--lab-ink) !important;
+  }
 
-html[data-ui="lab"] main .rounded-2xl.bg-\[\#ffe24d\],
-html[data-ui="lab"] main .rounded-2xl.bg-\[\#3ed598\] {
-  background-color: var(--lab-card-2) !important;
-  color: var(--lab-ink) !important;
-  border-color: var(--lab-border) !important;
-  box-shadow: none !important;
-}
+  html[data-ui="lab"] main .rounded-2xl.bg-\[\#ffe24d\],
+  html[data-ui="lab"] main .rounded-2xl.bg-\[\#3ed598\] {
+    background-color: var(--lab-card-2) !important;
+    color: var(--lab-ink) !important;
+    border-color: var(--lab-border) !important;
+    box-shadow: none !important;
+  }
 
-html[data-ui="lab"] main .bg-\[\#ffe24d\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl) .text-\[\#16121c\],
-html[data-ui="lab"] main .bg-\[\#3ed598\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl) .text-\[\#16121c\] {
-  color: #ffffff !important;
-}
+  html[data-ui="lab"] main .bg-\[\#ffe24d\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl) .text-\[\#16121c\],
+  html[data-ui="lab"] main .bg-\[\#3ed598\]:not(.gx-card):not(.gx-card-lg):not(.rounded-2xl) .text-\[\#16121c\] {
+    color: #ffffff !important;
+  }
 
-html[data-ui="lab"] main .bg-\[\#b9a2ff\],
-html[data-ui="lab"] main .bg-\[\#e9ff57\],
-html[data-ui="lab"] main .bg-\[\#e4f25c\],
-html[data-ui="lab"] main .bg-\[\#ff6fb1\] {
-  background-color: var(--lab-card-2) !important;
-  color: var(--lab-ink) !important;
-  border-color: var(--lab-accent, #c83200) !important;
-}
+  html[data-ui="lab"] main .bg-\[\#b9a2ff\],
+  html[data-ui="lab"] main .bg-\[\#e9ff57\],
+  html[data-ui="lab"] main .bg-\[\#e4f25c\],
+  html[data-ui="lab"] main .bg-\[\#ff6fb1\] {
+    background-color: var(--lab-card-2) !important;
+    color: var(--lab-ink) !important;
+    border-color: var(--lab-accent, #c83200) !important;
+  }
 
-html[data-ui="lab"] main .text-white {
-  color: #ffffff !important;
-}
+  html[data-ui="lab"] main .text-white {
+    color: #ffffff !important;
+  }
 
-html[data-ui="lab"] main .bg-\[\#16121c\] {
-  background-color: #111317 !important;
-  border-color: var(--lab-border) !important;
+  html[data-ui="lab"] main .bg-\[\#16121c\] {
+    background-color: #111317 !important;
+    border-color: var(--lab-border) !important;
+  }
+
+  /* Exempt .resume-paper so /resume keeps #ffffff paper and #121210 ink in Lab Light & Dark */
+  html[data-ui="lab"] main .resume-paper,
+  html[data-ui="lab"] main article.resume-paper {
+    background-color: #ffffff !important;
+    color: #121210 !important;
+    border-color: #121210 !important;
+  }
+
+  html[data-ui="lab"] main .resume-paper .bg-white {
+    background-color: #ffffff !important;
+  }
+
+  html[data-ui="lab"] main .resume-paper .text-\[\#121210\],
+  html[data-ui="lab"] main .resume-paper .text-\[\#16121c\] {
+    color: #121210 !important;
+  }
+
+  html[data-ui="lab"] main .resume-paper .border-\[\#121210\],
+  html[data-ui="lab"] main .resume-paper .border-\[\#16121c\] {
+    border-color: #121210 !important;
+  }
 }
 
 html[data-ui="cli"] {

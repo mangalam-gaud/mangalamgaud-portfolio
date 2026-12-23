@@ -1,5 +1,6 @@
 import { profile, projects, skills, education, awards } from "@/data.js";
 import { setUiMode } from "@/lib/uiMode.js";
+import { trackResumeDownload } from "@/lib/analytics.js";
 
 export const CLI_COMMAND_NAMES = [
   "help",
@@ -55,8 +56,8 @@ const MAN_PAGES = {
     desc: "Print verified programming, security, Linux/networking, web, database, and cloud tools.",
   },
   resume: {
-    synopsis: "resume [--pdf] [--open]",
-    desc: "Open printable web résumé or compile an ATS-ready 1-page PDF directly in browser.",
+    synopsis: "resume [--pdf] [general|security|fullstack|iot|database] [--photo|--no-photo]",
+    desc: "Open printable web résumé or compile an ATS-ready 1-page PDF for a target track.",
   },
   contact: {
     synopsis: "contact",
@@ -110,7 +111,7 @@ export async function executeCliCommand(rawInput) {
         { type: "heading", text: "┌─ MANGALAM TUI COMMAND REFERENCE ───────────────────────────────────────┐" },
         { type: "info", text: "│ neofetch            Render system banner & key metrics                 │" },
         { type: "info", text: "│ whoami              Engineer bio, college & role availability          │" },
-        { type: "info", text: "│ ls [iot|security]   List all 13 shipped repositories                   │" },
+        { type: "info", text: `│ ls [iot|security]   List all ${String(projects.length).padStart(2)} shipped repositories                   │` },
         { type: "info", text: "│ cat <project-id>    Inspect architecture, pipeline & live demo links   │" },
         { type: "info", text: "│ sgpa                B.Sc. IT Sem I–V progress meters (Peak 9.01)       │" },
         { type: "info", text: "│ awards              CIIE 1st & 3rd (Solo), Avishkar & SIH 2026 │" },
@@ -324,21 +325,34 @@ export async function executeCliCommand(rawInput) {
   }
 
   if (cmd === "resume") {
-    if (args.includes("--pdf") || args.includes("-p") || args.includes("pdf")) {
+    const validRoles = ["general", "security", "fullstack", "iot", "database"];
+    const lowerArgs = args.map((a) => a.toLowerCase());
+    const matchedRole =
+      lowerArgs
+        .map((a) => a.replace(/^--/, ""))
+        .find((a) => validRoles.includes(a)) || "general";
+    const includePhoto = lowerArgs.includes("--photo") && !lowerArgs.includes("--no-photo");
+    const wantsPdf =
+      lowerArgs.includes("--pdf") || lowerArgs.includes("-p") || lowerArgs.includes("pdf");
+
+    if (wantsPdf) {
       const { buildAtsResumePdf } = await import("@/lib/atsResume.js");
-      const doc = await buildAtsResumePdf("general", true);
-      doc.save("Mangalam-Gaud-Resume-GENERAL-Photo.pdf");
+      trackResumeDownload("pdf", matchedRole, includePhoto ? "cli_photo" : "cli_text");
+      const doc = await buildAtsResumePdf(matchedRole, includePhoto);
+      const filename = `Mangalam-Gaud-Resume-${matchedRole.toUpperCase()}${
+        includePhoto ? "-Photo" : ""
+      }.pdf`;
+      doc.save(filename);
       return {
         action: "download_pdf",
-        lines: [
-          { type: "success", text: "Compiled & saved Mangalam-Gaud-Resume-GENERAL-Photo.pdf" },
-        ],
+        lines: [{ type: "success", text: `Compiled & saved ${filename}` }],
       };
     }
+    const route = `/resume?role=${encodeURIComponent(matchedRole)}&photo=${includePhoto ? "1" : "0"}`;
     return {
       action: "navigate",
-      route: "/resume",
-      lines: [{ type: "success", text: "Opening Printable ATS Résumé sheet -> /resume" }],
+      route,
+      lines: [{ type: "success", text: `Opening Printable ATS Résumé sheet -> ${route}` }],
     };
   }
 

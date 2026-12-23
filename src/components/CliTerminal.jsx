@@ -17,7 +17,7 @@ const INITIAL_LINES = [
   { type: "text", text: "" },
   { type: "text", text: "  neofetch            system summary, SGPA (9.01 peak) & repository telemetry" },
   { type: "text", text: "  whoami              engineer profile, college & role focus" },
-  { type: "text", text: "  ls [iot|security]   list all 13 shipped repositories" },
+  { type: "text", text: "  ls [iot|security]   list all 16 shipped repositories" },
   { type: "text", text: "  cat <project-id>    inspect architecture, stack & live links" },
   { type: "text", text: "  nmap                scan exposed engineering services & ports" },
   { type: "text", text: "  sgpa                B.Sc. IT Sem I-V academic progression" },
@@ -170,7 +170,9 @@ export default function CliTerminal() {
 
     if (res.action === "navigate" && res.route) {
       navigate(res.route);
-      setUiMode("arcade");
+      if (!res.route.startsWith("/resume")) {
+        setUiMode("arcade");
+      }
     }
   };
 
@@ -254,7 +256,9 @@ export default function CliTerminal() {
                       if (item.href) {
                         window.open(item.href, "_blank", "noopener,noreferrer");
                       } else if (item.route) {
-                        setUiMode("arcade");
+                        if (!item.route.startsWith("/resume")) {
+                          setUiMode("arcade");
+                        }
                         navigate(item.route);
                       }
                     }}
