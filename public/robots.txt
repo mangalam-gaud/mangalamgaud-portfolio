@@ -1,4 +1,10 @@
+# robots.txt — Mangalam Rajkeshkar Gaud (https://mangalamgaud.pages.dev)
+# Search engines & AI search crawlers are welcome to index all public portfolio routes.
+
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
@@ -10,19 +16,31 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+User-agent: Yandex
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 User-agent: *

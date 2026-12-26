@@ -1,36 +1,49 @@
-# Mangalam Rajkeshkar Gaud
+# Mangalam Rajkeshkar Gaud (MANGAUD)
 
-> Portfolio and technical dossier of Mangalam Rajkeshkar Gaud — Systems, Security, Full-Stack & Embedded IoT Developer based in Kandivali East, Mumbai, India.
+> Official technical portfolio and engineering dossier of Mangalam Rajkeshkar Gaud — Systems, Cybersecurity, Full-Stack & Embedded IoT Engineer based in Kandivali East, Mumbai, India.
 
 Canonical URL: https://mangalamgaud.pages.dev
+Sitemap: https://mangalamgaud.pages.dev/sitemap.xml
 
 ## Overview
 
-Final-year B.Sc. Information Technology student at K.E.S. Shroff College, Mumbai (Expected 2027 · Peak 9.01 SGPA, 8.11 Avg). Focused on full-stack web engineering, Linux wireless security auditing, encrypted peer-to-peer / air-gapped protocols, and Sub-GHz LoRa / ESP32 embedded IoT hardware.
+Third-year B.Sc. Information Technology undergraduate at K.E.S. Shroff College, Mumbai (Expected 2027 · Peak 9.01 SGPA in Sem IV, 8.11 / 10 cumulative average across Sem I–V). Builds across full-stack web engineering (React, TypeScript, Node.js, Java/Spring Boot, Go, Neon PostgreSQL, Redis), Linux wireless security auditing, encrypted peer-to-peer / air-gapped optical protocols, and Sub-GHz LoRa / ESP32 / RP2040 embedded IoT hardware.
 
 ## Primary Routes
 
-- `/`: Overview, interactive hardware/system labs, featured work, and navigation
-- `/about`: Biography, hackathons & competitions, awards, and certifications
-- `/projects`: Complete catalogue of 16 software, security, and IoT projects
+- `/`: Overview, interactive hardware/system labs, featured work, and Tri-Mode switcher (Arcade, Lab, Kali CLI)
+- `/about`: Biography, hackathons & competitions, awards, and verified certifications
+- `/projects`: Complete catalogue of 16 software, security, database, and embedded IoT systems
 - `/projects/:id`: Detailed architecture, pipeline, highlights, and links for each project
-- `/skills`: Categorized technical skills across programming, embedded & IoT, security, Linux/networking, web/backend, databases, and cloud/tools
-- `/experience`: Open-source development, SIH 2026 Team Lead, tutoring, and committee roles
+- `/skills`: Categorized technical matrix across programming, embedded & IoT, security, Linux/networking, web/backend, databases, and cloud/tools
+- `/experience`: SIH 2026 Team Lead, Keshavi Tutorial tutoring, IndiaNext Hackathon Core Organising Committee, GDG DevFest Mumbai 2026, ambassadors, and Civil Defence Corps
 - `/education`: Academic history and semester-wise B.Sc. IT SGPA breakdown
-- `/resume`: Print-ready résumé view and summary
-- `/contact`: Direct contact channels and inquiry form
+- `/resume`: 2027 ATS-compliant 1-page résumé builder with 5 tailored role tracks (General, Security, Full-Stack, IoT, Database), photo toggle, print view, and PDF/TXT download
+- `/contact`: Direct inquiry form, verified endpoints, and quick ATS PDF download
 
-## Flagship Projects
+## Flagship & All 16 Projects
 
-- **RestroMart** (`/projects/restromart`): Full-stack hyperlocal B2B culinary procurement platform for Mumbai, Vasai-Virar & Vashi APMC built with React 19, TypeScript, Express, Neon PostgreSQL (15+ tables), SSE, WebSockets, and a dual-engine multilingual Gemini Live Voice + DB-backed Backup Command Desk.
-- **Mangaud-FoodHelp** (`/projects/mangaudfoodhelp`): Real-time surplus food rescue and RBAC trust network (3rd Place Solo, CIIE Hackathon) built with React 19, TypeScript, Express, Neon PostgreSQL (Drizzle ORM), RFC 6238 TOTP 2FA, atomic stock locking, and 4-language Gemini Live voice assistance.
-- **Stratavex** (`/projects/stratavex`): Wireless mine strata monitoring & early warning platform for Smart India Hackathon 2026 (SIH26025, Team Coal Crushers). RP2040 edge nodes, Sub-GHz LoRa 865–867 MHz, Raspberry Pi 5 gateway with local ML risk scoring & 12 V siren, and PostgreSQL/PostGIS dashboard.
-- **KES LMS** (`/projects/kes-lms`): 3-portal institutional learning management system (Admin, Faculty, Student) built for K.E.S. Shroff College with React 18, TypeScript, Express, PostgreSQL, Redis caching, RBAC, and offline PWA support.
-- **SamadhanPoint Web** (`/projects/samadhanpoint-web`): 24-ward multilingual civic grievance & SLA platform for Mumbai with React 19, TypeScript, Express, PostgreSQL, 8-tier RBAC, HMAC audit ledger, Leaflet ward mapping, and 4-language Live Voice assistant.
+- **RestroMart** (`/projects/restromart`): Hyperlocal & bulk B2B culinary procurement network for Mumbai, Vasai-Virar & Vashi APMC built with React, TypeScript, Express, Neon PostgreSQL (15+ tables), SSE, WebSockets, Khata ledger, 4-digit handover PINs, and a multilingual Gemini Live Voice agent. Live: https://restromart.ai.studio/
+- **Mangaud-FoodHelp** (`/projects/mangaudfoodhelp`): Real-time surplus food rescue and RBAC trust network (3rd Place Solo, CIIE Hackathon) built with React, TypeScript, Express, Neon PostgreSQL (Drizzle ORM), RFC 6238 TOTP 2FA, atomic stock locking, and 4-language Gemini Live voice assistance. Live: https://mangaudfoodhelp.ai.studio/
+- **Stratavex** (`/projects/stratavex`): Wireless coal mine strata monitoring & early-warning mesh for Smart India Hackathon 2026 (SIH26025, Team Coal Crushers — SPOC Shortlisted Lead). RP2040 nodes, Sub-GHz LoRa 865–867 MHz, Raspberry Pi 5 gateway with local ML risk scoring & 12 V siren, SQLite store-and-forward, and PostgreSQL/PostGIS dashboard.
+- **KES LMS** (`/projects/kes-lms`): 3-portal institutional learning management system (Admin, Faculty, Student) for K.E.S. Shroff College with React, TypeScript, Express, PostgreSQL, Redis caching, RBAC, and offline PWA support.
+- **SamadhanPoint Web** (`/projects/samadhanpoint-web`): 24-ward multilingual civic grievance & SLA platform for Mumbai with React, TypeScript, Express, PostgreSQL, 8-tier RBAC, HMAC audit ledger, Leaflet ward mapping, and 4-language Live Voice assistant. Live: https://samadhanpoint.ai.studio/
 - **SamadhanPoint 2.0 (Java)** (`/projects/samadhanpoint-java`): Enterprise Java 21 & Spring Boot 3.5.5 civic grievance triage and SLA command platform with salted PBKDF2-HMAC-SHA256 auth, Groq AI 60s circuit breaker, real-time SSE, and Docker Compose packaging.
 - **mg-fi** (`/projects/mg-fi`): Automated Python wireless security auditing suite on Kali Linux for authorized penetration testing, with `ip link` MAC randomisation, monitor-mode setup, 60-second `airodump-ng` CSV discovery, 3-phase audit loop (`bully`, `reaver`, handshake capture) with `aircrack-ng`/`hashcat`, and clean NetworkManager restore.
 - **Drishtipath** (`/projects/drishtipath`): Assistive spatial navigation wearable for visually impaired users (1st Place at CIIE AI Innovation and Sprints; Finalist at Avishkar 2025 Engineering & Technology). Evolved from V1 (ESP32 BLE beacons) to V2 (ESP32-C3 Mini, LoRa SX127x RFM95, VL53L1X ToF), with V3 in progress on nRF.
-- **Mangaud Data Transfer** (`/projects/datatransfer`): 100% client-side air-gapped optical file transfer protocol using React 19, TypeScript, per-transfer AES-256-GCM encryption, CRC32 integrity checks, and chunked animated QR streaming.
+- **Mangaud Data Transfer** (`/projects/datatransfer`): 100% client-side air-gapped optical file transfer protocol using React, TypeScript, per-transfer AES-256-GCM encryption, CRC32 integrity checks, and chunked animated QR streaming.
+- **Additional Systems**: **Mangaud Support System** (`/projects/support-system`), **Mangaud Chatting** (`/projects/mangaud-chatting`), **CollegeHub** (`/projects/collegehub`), **Mangaud Banking Console** (`/projects/banking-console`), **Smart-Influencing** (`/projects/smart-influencing`), **Keshavi Tutorial Website** (`/projects/keshavi`), and **Age Calculator** (`/projects/age-calculator`).
+
+## Honors, Leadership & Certifications
+
+- **1st Place** — CIIE AI Innovation and Sprints (Drishtipath)
+- **3rd Place (Solo)** — CIIE Hackathon (Mangaud-FoodHelp, Dec 2026)
+- **Finalist** — Avishkar 2025 Research Convention, Engineering & Technology (University of Mumbai)
+- **Shortlisted Team Lead (SPOC Round)** — Smart India Hackathon 2026 (`SIH26025`, Team Coal Crushers)
+- **Selected Builder (Top 50 in Mumbai)** — GrowthX × AWS OffCampus Mumbai (Dec 2026)
+- **Core Organising Committee Member** — IndiaNext Hackathon (`2026 – 2027`)
+- **Event Volunteer** — GDG DevFest Mumbai 2026 · **Volunteer** — Civil Defence Corps Mumbai · **Ambassadors** — Microsoft Student Ambassador, Paytm Campus Ambassador
+- **Certifications**: NPTEL Project Management (Elite, IIT Roorkee) · L&T EduTech DevOps Essentials · Google Cloud Skills Labs (ADK/A2A, Go + Cloud Run, Ops Agent) · Cisco Ethical Hacker · Reliance Security Analyst · K.E.S. Shroff College (Ethical Hacking, Robotics & Automation, Arduino Programming)
 
 ## Verified Skills
 
@@ -48,6 +61,10 @@ Final-year B.Sc. Information Technology student at K.E.S. Shroff College, Mumbai
   - Peak SGPA: 9.01 (Sem IV) · Average SGPA: 8.11 (Sem I: 7.45, Sem II: 8.01, Sem III: 8.09, Sem IV: 9.01, Sem V: 8.00)
 - **HSC** — Durgadevi Saraf Junior College, Maharashtra State Board (2024 · 68.04%)
 - **SSC** — D.V.M. High School & Junior College (2022 · 81.60%)
+
+## Aliases & Search Topics
+
+Mangalam Gaud, Manglam Gaud, Mangalam Rajkeshkar Gaud, Mangalam Rajkeshar Gaud, MANGAUD, Software Engineer Mumbai, Full-Stack Developer India, Cybersecurity Intern, Ethical Hacker India, Embedded Systems & IoT Engineer, React & Node.js Developer, Java Spring Boot Developer, PostgreSQL Developer, Kali Linux, ESP32, LoRa, K.E.S. Shroff College, Kandivali East Mumbai.
 
 ## Résumé & Contact Endpoints
 

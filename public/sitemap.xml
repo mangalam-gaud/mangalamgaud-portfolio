@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mangalamgaud.pages.dev/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://mangalamgaud.pages.dev/about</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -24,25 +24,25 @@
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
-  <url><loc>https://mangalamgaud.pages.dev/projects</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/skills</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/experience</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/education</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mangalamgaud.pages.dev/projects</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mangalamgaud.pages.dev/skills</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mangalamgaud.pages.dev/experience</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mangalamgaud.pages.dev/education</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://mangalamgaud.pages.dev/resume</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://mangalamgaud.pages.dev/mangalam-gaud.webp</image:loc>
-      <image:title>Mangalam Rajkeshkar Gaud — Résumé Portrait</image:title>
-      <image:caption>Official résumé portrait of Mangalam Rajkeshkar Gaud (Manglam Gaud), B.Sc. IT student at K.E.S. Shroff College, Kandivali, Mumbai.</image:caption>
+      <image:title>Mangalam Rajkeshkar Gaud — ATS Résumé &amp; CV</image:title>
+      <image:caption>Official 1-page ATS résumé and portrait of Mangalam Rajkeshkar Gaud (Manglam Gaud), B.Sc. IT student at K.E.S. Shroff College, Kandivali, Mumbai.</image:caption>
       <image:geo_location>Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://mangalamgaud.pages.dev/contact</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -54,28 +54,155 @@
   </url>
   <url>
     <loc>https://mangalamgaud.pages.dev/projects/restromart</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://mangalamgaud.pages.dev/projects/restromart.webp</image:loc>
       <image:title>RestroMart — Hyperlocal &amp; Bulk B2B Culinary Procurement Network</image:title>
-      <image:caption>RestroMart B2B food procurement network built with React 19, TypeScript, Express, Neon PostgreSQL, Gemini Live Voice, and WebSockets.</image:caption>
+      <image:caption>RestroMart B2B food procurement network built with React, TypeScript, Express, Neon PostgreSQL, Gemini Live Voice, and WebSockets.</image:caption>
     </image:image>
   </url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/stratavex</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/kes-lms</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/samadhanpoint-web</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/samadhanpoint-java</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/mangaudfoodhelp</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/datatransfer</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/mangaud-chatting</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/drishtipath</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/mg-fi</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/support-system</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/collegehub</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/banking-console</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/smart-influencing</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/keshavi</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://mangalamgaud.pages.dev/projects/age-calculator</loc><lastmod>2026-11-18</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/mangaudfoodhelp</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/mangaudfoodhelp.webp</image:loc>
+      <image:title>Mangaud-FoodHelp — Civic Surplus Food Rescue Platform</image:title>
+      <image:caption>Mangaud-FoodHelp (3rd Place Solo, CIIE Hackathon) built with React, TypeScript, Express, Neon PostgreSQL, TOTP 2FA, and Gemini Live.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/stratavex</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/stratavex.jpg</image:loc>
+      <image:title>Stratavex — Wireless Mine Strata Monitoring (SIH 2026)</image:title>
+      <image:caption>Stratavex Sub-GHz LoRa and RP2040 underground mine strata monitoring system for Smart India Hackathon 2026 (SIH26025).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/kes-lms</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/kes-lms.jpg</image:loc>
+      <image:title>KES LMS — 3-Portal College Learning Management System</image:title>
+      <image:caption>KES LMS built with React, TypeScript, Express, PostgreSQL, Redis caching, and offline PWA support.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/samadhanpoint-web</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/samadhanpoint-web.webp</image:loc>
+      <image:title>SamadhanPoint Web — 24-Ward Civic Grievance Platform</image:title>
+      <image:caption>SamadhanPoint multilingual civic grievance platform for Mumbai with 8-tier RBAC and HMAC audit ledger.</image:caption>
+    </image:image>
+  </url>
+  <url><loc>https://mangalamgaud.pages.dev/projects/samadhanpoint-java</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/drishtipath</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/drishtipath/drishtipath-v2.jpeg</image:loc>
+      <image:title>Drishtipath — Assistive IoT Wearable (1st Place CIIE)</image:title>
+      <image:caption>Drishtipath ESP32-C3 Mini, LoRa SX127x, and VL53L1X Time-of-Flight wearable for visually impaired users.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/mg-fi</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/mg-fi.jpg</image:loc>
+      <image:title>mg-fi — Automated Python Wireless Security Auditing Suite</image:title>
+      <image:caption>mg-fi Kali Linux wireless auditing tool using airodump-ng, aircrack-ng, bully, reaver, and hashcat.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/datatransfer</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/datatransfer.jpg</image:loc>
+      <image:title>Mangaud Data Transfer — Air-Gapped Optical QR Protocol</image:title>
+      <image:caption>Client-side AES-256-GCM encrypted optical QR file transfer protocol.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/mangaud-chatting</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/mangaud-chatting.jpg</image:loc>
+      <image:title>Mangaud Chatting — Encrypted P2P WebRTC Messenger</image:title>
+      <image:caption>Zero-storage serverless WebRTC peer-to-peer ephemeral messenger.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/support-system</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.6</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/support-system.jpg</image:loc>
+      <image:title>Mangaud Support System — MERN Ticketing &amp; AI Triage</image:title>
+      <image:caption>Full-stack MERN support ticket platform with Groq/Llama AI assistant.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/collegehub</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.6</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/collegehub.jpg</image:loc>
+      <image:title>CollegeHub — Jakarta EE College Management System</image:title>
+      <image:caption>Java Jakarta EE, JSP, Servlets, and MySQL college management system.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/banking-console</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.6</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/banking-console.jpg</image:loc>
+      <image:title>Mangaud Banking Console — Fintech &amp; RBAC Simulation</image:title>
+      <image:caption>Full-stack React, TypeScript, Express, and MongoDB banking simulation.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/smart-influencing</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.6</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/smart-influencing.jpg</image:loc>
+      <image:title>Smart-Influencing — Creator Marketplace on AWS VPC</image:title>
+      <image:caption>Two-sided PHP &amp; MySQL creator marketplace deployed on isolated AWS EC2/VPC subnets.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/keshavi</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.5</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/keshavi.jpg</image:loc>
+      <image:title>Keshavi Tutorial — Responsive Institute Website</image:title>
+      <image:caption>Static responsive web presence for Keshavi Tutorial in Kandivali East, Mumbai.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://mangalamgaud.pages.dev/projects/age-calculator</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq><priority>0.5</priority>
+    <image:image>
+      <image:loc>https://mangalamgaud.pages.dev/projects/age-calculator.jpg</image:loc>
+      <image:title>Age Calculator — Precision Date &amp; Leap-Year Utility</image:title>
+      <image:caption>Client-side JavaScript age and leap-year date utility.</image:caption>
+    </image:image>
+  </url>
 </urlset>
